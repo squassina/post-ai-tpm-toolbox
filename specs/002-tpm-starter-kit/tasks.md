@@ -22,6 +22,20 @@ fictional material.
 - Paths are relative to the repository root. `data-model.md`, `research.md`, `quickstart.md` and
   `contracts/skills.md` mean the files in `specs/002-tpm-starter-kit/`
 
+## Where this stands (2026-12-03)
+
+Pull request 2 is merged, so stories 1 and 2 are done and the kit can be used. To continue:
+
+1. Create a new branch from `main`. The remaining changes need the owner's reading before merge.
+2. Run `/speckit-implement T031-T032`. Neither needs the owner.
+3. OWNER: choose a test email account and a test GitHub repository for T033. Then do T034 to T037.
+4. OWNER: ask a TPM who has not seen the guide for T039. The same person can do T026 of the
+   [first feature](../001-post-ai-tpm-guide/tasks.md), if they do it before T039. T025 there is also open.
+
+Not tested: macOS, Windows and ARM machines.
+
+---
+
 ## Phase 1: Setup
 
 No setup tasks. `starter/` is created with its first file, and the container is added in T017 and T018.
