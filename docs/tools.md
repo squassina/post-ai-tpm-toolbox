@@ -15,6 +15,9 @@ use with it, when each one helps, and what you may share with them.
 
 Start with Claude alone. Add another tool when you have the problem it solves.
 
+Run these tools in a container, not on your machine. [Set up a project](setup.md) shows how to start Claude
+Code and how to add or remove the others.
+
 ## Data rules
 
 Read these before you share anything.
@@ -59,6 +62,26 @@ Claude is an AI assistant. Claude Code is the version that works inside a projec
 - **Checked with**: Claude Code 2.1.335
 - **Source**: [documentation](https://code.claude.com/docs/en/overview)
 
+### Choosing a model
+
+Claude comes in several models. Smaller ones are faster, and larger ones handle harder and less clear work.
+Which model fits which TPM task is my opinion, not a measured result.
+
+| Work | Start with | Change when |
+| --- | --- | --- |
+| Clean up notes, short summaries | `haiku` | It misses points that are in the source: use `sonnet` |
+| Pitches, status updates, themes in feedback | `sonnet` | It has the facts and still reasons badly: use `opus` |
+| Game plan, comparing pitches, sprint package | `opus` | The work turns out to be routine: use `sonnet` |
+| A long, unclear problem that `opus` could not solve | `fable` | The problem is clear again: go back to `opus` |
+
+- **Switch** by typing `/model sonnet` in Claude Code. It also becomes the default for new sessions.
+- **When an answer is wrong, check what you gave it first.** A larger model does not fix a missing file or a
+  vague request.
+- **These names follow the newest version.** Your plan decides which ones you can use, and `fable` can be billed
+  separately.
+- **Sources**: [model settings](https://code.claude.com/docs/en/model-config) and
+  [Anthropic's advice on choosing a model](https://claude.com/blog/claude-model-and-effort-level-in-claude-code)
+
 ## spec-kit
 
 A set of commands that guide an AI assistant from a description to a specification, a plan and a task
@@ -85,13 +108,11 @@ A Claude Code add-on that makes answers short and puts the answer first.
 
 - **Problem it solves**: long answers hide the part you need.
 - **Use it when**: you ask many quick questions and read the answers yourself.
-- **Do not use it when**: you write for a customer, or someone needs the full reasoning. Once
-  installed, it is on in every session, so turn it off first.
-- **Example**: install it, then switch it on and off in Claude Code:
+- **Do not use it when**: you write for a customer, or someone needs the full reasoning. It is
+  off in the starter kit. If you install it another way, it is on in every session.
+- **Example**: it comes with the [starter kit](setup.md#add-ons). Switch it on and off in Claude Code:
 
   ```text
-  /plugin marketplace add JuliusBrussee/caveman
-  /plugin install caveman@caveman
   /caveman
   stop caveman
   ```
@@ -102,7 +123,7 @@ A Claude Code add-on that makes answers short and puts the answer first.
   those for short answers.
 - **Good to know**: its author reports only a small median saving over simply asking the AI to be
   concise. Try that first.
-- **Checked with**: caveman 4.2.0
+- **Checked with**: caveman 4.2.0 in use, and the installation and documentation of 5.1.0
 - **Source**: [repository](https://github.com/JuliusBrussee/caveman)
 
 ## ponytail
@@ -114,11 +135,9 @@ change or a whole project.
 - **Use it when**: the Devs build with AI, or you want a plain-language list of problems before a Game
   Plan or a Refresh.
 - **Do not use it when**: you need a formal security or compliance review. It does not replace one.
-- **Example**: install it, then audit the project in Claude Code:
+- **Example**: it comes with the [starter kit](setup.md#add-ons). Audit the project in Claude Code:
 
   ```text
-  /plugin marketplace add DietrichGebert/ponytail
-  /plugin install ponytail@ponytail
   /ponytail-audit
   ```
 
@@ -129,6 +148,20 @@ change or a whole project.
   turned off, and a name can be the first thing you typed.
 - **Checked with**: ponytail 5.3.3
 - **Source**: [repository](https://github.com/DietrichGebert/ponytail)
+
+## If you use another assistant
+
+The process does not depend on Claude. I have not tested the [starter kit](setup.md) with another assistant.
+This is what to expect:
+
+| Part of the kit | With another assistant |
+| --- | --- |
+| Templates in `tpm/templates/` | Work as they are. They are plain text |
+| `AGENTS.md` | Some assistants read it. If yours does not, paste it into the chat first |
+| Commands in `.claude/skills/` | May work if your assistant supports [Agent Skills](https://agentskills.io). If not, paste the steps |
+| `.claude/settings.json` | Does not work. **You lose the blocked files and the approval questions**, so set up the same limits in your assistant |
+| Container | Has only Claude Code and spec-kit. Add your assistant to `.docker/Dockerfile` |
+| spec-kit | Supports other assistants. Replace `claude` in `--integration claude` |
 
 ## Keeping this page current
 

@@ -85,7 +85,7 @@ Nobody is full time in two phases that run together.
 Each phase ends with a prompt you can adapt to any AI assistant. Give the assistant the phase's
 inputs along with the prompt. First, confirm that your customer agreement allows you to share project
 material with it. See [Tools and data rules](docs/tools.md) for what never to share and which tools
-can help.
+can help. To start with ready-made templates and commands, see [Set up a project](docs/setup.md).
 
 ### Game Plan
 

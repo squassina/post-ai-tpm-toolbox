@@ -1,0 +1,165 @@
+# Research: TPM Starter Kit
+
+Checked on 2026-12-03 with Claude Code 2.1.335 and spec-kit 1.4.7.
+
+## 1. How the kit is delivered
+
+- **Decision**: A `starter/` folder that the reader copies into an empty project folder.
+- **Rationale**: One copy gives a working project. One folder per customer also keeps material apart.
+- **Alternatives considered**: A GitHub template repository would also copy `specs/` and the history. A
+  plugin is easier to update but harder to read and change, and the user chose the kit over it.
+
+## 2. Project instructions
+
+- **Decision**: One `AGENTS.md`, with no `CLAUDE.md`. Each skill also reads `AGENTS.md` itself.
+- **Rationale**: Claude Code 2.1.277 and later reads `AGENTS.md` when there is no `CLAUDE.md` in the
+  folder or above it. Other assistants can use the same file. Setup must warn that an existing
+  `CLAUDE.md` or `CLAUDE.local.md` replaces it. The skills read the file because the data rules must hold
+  then too.
+- **Checked**: `/context all` lists `AGENTS.md` as loaded in a normal folder. Claude Code loaded no project
+  instructions at all in a session's own scratch folder, so do not test there.
+- **Alternatives considered**: Two files with the same content would drift apart.
+- **Source**: [memory documentation](https://code.claude.com/docs/en/memory#agents-md)
+
+## 3. New skills
+
+- **Decision**: `tpm-notes`, `tpm-game-plan`, `tpm-shape`, `tpm-bet` and `tpm-refresh`, started only by the
+  user (`disable-model-invocation: true`).
+- **Rationale**: These are the gaps left by spec-kit, which starts after a bet is approved. The TPM
+  decides when a phase document is drafted. Claude Code skills follow the open
+  [Agent Skills](https://agentskills.io) standard, but the field that stops automatic use belongs to
+  Claude Code.
+- **Alternatives considered**: One large skill is harder to review. Spike and Build Sprint skills would
+  repeat the spike prompt, spec-kit and ponytail.
+- **Source**: [skills documentation](https://code.claude.com/docs/en/skills)
+
+## 4. Templates
+
+- **Decision**: Keep them in `tpm/templates/`, outside the skills.
+- **Rationale**: People without AI, or with another assistant, can find and use them.
+- **Alternatives considered**: A template inside each skill is hidden in a dot folder, and the spike
+  template has no skill.
+
+## 5. Third-party skills
+
+- **Decision**: Build spec-kit, caveman and ponytail into the image. The owner asked for this on 2026-12-03. It
+  replaces the first decision, which was that readers install each one.
+  - caveman and ponytail go into a plugin seed folder, from their release tags. `enabledPlugins` in
+    `settings.json` turns them on, and two environment variables keep their modes off.
+  - `specify init` runs during the build. The project folder does not exist then, so the entrypoint copies the
+    result into a project that has no `.specify/`, and never replaces a file.
+- **Rationale**: Setup has fewer steps, and everyone gets the same versions. With the modes off, customer
+  documents keep normal prose.
+- **Checked** in the container, without signing in:
+  - The first session lists 10 spec-kit commands, the caveman and ponytail commands and the caveman agents.
+    This needs the list of add-on sources in new storage. Without it, they appear only in the second session.
+  - No kit file changes, and a second start keeps edits.
+  - The start hooks add no instructions with the modes off, and do with them on.
+  - A new version in the Dockerfile is used with existing storage.
+  - Disabling caveman removes its commands. Removed spec-kit commands stay removed while `.specify/` exists.
+- **Limits**: Storage made by an older image lists the add-ons only from its second session.
+- **Alternatives considered**: Copies in the kit would go out of date.
+- **Source**: [plugins in containers](https://code.claude.com/docs/en/plugins/org#seed-containers-and-ci)
+
+## 6. Safe defaults
+
+- **Decision**: `deny` rules for reading `.env` files, key files and a `secrets/` folder. `ask` rules for
+  sending mail, changing events, sharing files and creating issues.
+- **Rationale**: Deny rules block in every mode, and tools matched by an ask rule still prompt in auto
+  mode. Both apply before the folder is trusted.
+- **Limits**: These rules cover the assistant's file tools and the named connector tools. They are not a
+  security boundary: a script can still read a file. Tool names can change, so they are checked on each
+  update. The data rules still tell readers to keep secrets out of the folder.
+- **Source**: [permissions documentation](https://code.claude.com/docs/en/permissions)
+
+## 7. Models
+
+- **Decision**: Recommend by kind of work and use the aliases `haiku`, `sonnet`, `opus` and `fable`. Do not
+  set a model in the kit or in a skill.
+
+  | Work | Start with | Change when |
+  | --- | --- | --- |
+  | Clean up notes, short summaries | `haiku` | It misses points that are in the source |
+  | Pitches, status updates, feedback themes | `sonnet` | It has the facts and still reasons badly |
+  | Game plan, bet comparison, sprint package | `opus` | The work is routine, so `sonnet` is enough |
+  | A long, unclear problem that `opus` could not solve | `fable` | The problem is clear again |
+
+- **Rationale**: Anthropic advises smaller models for routine work and larger ones for complex or unclear
+  work, with the default effort. Check the context first when a result is wrong. The mapping to TPM
+  work is our opinion and will be marked as such. Aliases follow new versions. Plans differ, and Fable
+  can be billed separately, so a fixed model could fail or cost more.
+- **Alternatives considered**: Exact model names go out of date. A comparison of providers was not
+  chosen by the user and would need constant testing.
+- **Sources**: [model configuration](https://code.claude.com/docs/en/model-config),
+  [choosing a model and effort level](https://claude.com/blog/claude-model-and-effort-level-in-claude-code)
+
+## 8. Other assistants
+
+- **Decision**: One short section. Templates and `AGENTS.md` are plain Markdown and carry over. Skills may
+  carry over where the assistant supports Agent Skills. `settings.json` does not, so its protections are
+  lost. spec-kit supports other assistants through `--integration`.
+- **Rationale**: This is useful without promising what was not tested. The section will say "not tested".
+
+## 9. Work tracking
+
+- **Decision**: GitHub Issues through spec-kit's optional extension: `specify extension add github`, then
+  `/speckit-github-taskstoissues`.
+- **Rationale**: spec-kit removed this command from its core. The extension stops if the remote is not
+  GitHub, and skips task IDs that already have an issue, open or closed.
+- **Checked**: The extension installs in a scratch project. Creating issues was not tested.
+- **Risk**: It matches issues by task ID alone, and each sprint package starts again at `T001`. In a
+  repository used for several sprints, a new `T001` can be skipped because an old one exists. Test this
+  in step 7 of the plan. If it is confirmed, document one way around it, such as continuing the task numbers.
+- **Needs**: The GitHub MCP server and an access token. Setup uses a token limited to one repository and
+  stored in the container's own storage, outside the project folder.
+- **Alternatives considered**: Our own export skill would repeat a maintained tool.
+- **Source**: [extension documentation](https://github.com/github/spec-kit/tree/v1.4.7/extensions/github)
+
+## 10. Meeting notes, documents, email and calendar
+
+- **Decision**: Use claude.ai connectors (Fathom, Google Drive, Gmail, Google Calendar), connected by each
+  person. The kit has no `.mcp.json`. Every skill also accepts a local file.
+- **Rationale**: Connectors belong to a person's account and reach Claude Code automatically after a
+  claude.ai login. Gmail and Google Calendar do not support sign-in from a project file.
+- **Limits**: Connectors do not load with an API key or a third-party provider. They can reach the whole
+  account, not only one customer, so requests must name the customer, meeting or file.
+- **Alternatives considered**: A shared `.mcp.json` would prompt everyone to connect tools they may not
+  use.
+- **Source**: [connector documentation](https://code.claude.com/docs/en/mcp#use-mcp-servers-from-claude-ai)
+
+## 11. Docker instead of local installs
+
+- **Decision**: `starter/compose.yaml` and `starter/.docker/Dockerfile`. The image holds Claude Code and the
+  add-ons from section 5 at fixed versions. Readers run `docker compose run --rm claude`, and put a command after it to run
+  something else.
+- **Rationale**: Two files work with any editor and on any system with Docker. The build uses only the
+  `.docker/` folder, so customer files never enter the image. The container gets the project folder and one
+  volume. `STORAGE_NAME` in `.env` names the volume, so each project has its own sign-in and session history.
+- **Checked** in a prototype with Docker 29.10.1 and Compose 5.8.1:
+  - It runs as a non-root user and has no Docker socket or host credentials.
+  - Files it creates belong to the host user, whose ID is 1000.
+  - `AGENTS.md` loads.
+  - This repository's word, JSON, Git and link checks run in it, with the repository mounted read-only.
+- **Not checked**: sign-in, which needs a person, and Docker on macOS or Windows.
+- **Limits**:
+  - The image takes about 1.9 GB.
+  - On Linux, a user whose ID is not 1000 cannot write files with the default build. Tested with ID 1234:
+    deleting the volume and rebuilding with `HOST_UID` fixes it.
+  - The container can reach the whole internet, and every file in the project folder. Permission rules
+    and data rules still apply.
+  - Claude Code does not update itself there. A new version is a change to the Dockerfile.
+  - Copying `.env` to another project shares its storage. Setup says not to.
+  - The base image has a digest and system packages come from a dated Debian snapshot, so security fixes arrive
+    only when someone changes both.
+- **Alternatives considered**:
+  - A Dockerfile inside `compose.yaml` would be one file, but it failed without the `buildx` plugin.
+  - A dev container is documented by Anthropic, but needs an editor that supports it. It also installs the
+    latest Claude Code, not a fixed version.
+  - A firewall in the container needs extra permissions and a list of allowed sites to maintain.
+- **Where the rule lives**: principle VI of the constitution. A short root `AGENTS.md` points to it, because
+  assistants read the constitution only during Spec Kit commands.
+- **Source**: [Claude Code in containers](https://code.claude.com/docs/en/devcontainer)
+
+## Open items
+
+No clarification is open. The task ID risk in section 9 needs a test during implementation.

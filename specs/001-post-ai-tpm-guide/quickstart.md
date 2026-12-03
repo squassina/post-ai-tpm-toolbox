@@ -1,6 +1,7 @@
 # Quickstart: Validate the Guide
 
-Run from the repository root after the guide is written. Needs Python 3, `curl` and a GitHub preview.
+Run after the guide is written, in the container shown in the root [AGENTS.md](../../AGENTS.md). The reading
+checks also need a GitHub preview.
 
 ## Automatic checks
 

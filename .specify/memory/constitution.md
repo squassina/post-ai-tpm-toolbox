@@ -44,6 +44,20 @@ Rationale: tools change faster than the way teams agree on and deliver work.
 
 Rationale: a guide that nobody finishes reading changes nothing.
 
+### VI. Docker, Not Local Installs
+
+- Every tool that the guide, the kit or this repository's checks need MUST run in a container. Steps
+  MUST NOT ask anyone to install it on their own machine. Docker, Git, an editor and a browser are the
+  only exceptions.
+- Container files MUST pin the version of each tool they install, and MUST NOT contain credentials.
+- A container MUST get only the project folder and its own storage. It MUST NOT get the home folder, host
+  credentials or the Docker socket.
+- A tool that cannot run in a container needs a stated reason in the plan, approved by the repository
+  owner.
+
+Rationale: everyone gets the same versions, a tool is easy to remove, and an AI assistant sees one project
+instead of the whole machine.
+
 ## Content Constraints
 
 - Content is Markdown that renders on GitHub without a build step.
@@ -70,4 +84,4 @@ Versions follow semantic versioning: MAJOR for removed or redefined principles, 
 principles or sections, PATCH for clarifications. Every plan MUST include a Constitution Check, and
 any violation MUST be justified in the plan or removed.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-03 | **Last Amended**: 2026-12-03
+**Version**: 1.1.0 | **Ratified**: 2026-12-03 | **Last Amended**: 2026-12-03

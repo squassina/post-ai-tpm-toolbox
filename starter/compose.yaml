@@ -1,0 +1,17 @@
+services:
+  claude:
+    build:
+      context: .docker
+      args:
+        HOST_UID: ${HOST_UID:-1000}
+    environment:
+      CLAUDE_CONFIG_DIR: /home/node/.claude
+      DISABLE_AUTOUPDATER: "1"
+    volumes:
+      - .:/project
+      - claude-config:/home/node/.claude
+
+# Sign-in, tokens and session history. The name in .env keeps each project's storage separate.
+volumes:
+  claude-config:
+    name: ${STORAGE_NAME:?Create the .env file first. See "Set up a project"}
