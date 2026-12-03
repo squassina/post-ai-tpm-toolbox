@@ -83,7 +83,7 @@ T001 to T016 were built before the Docker rule. These tasks correct them. The ru
 - [X] T040 [US1] Build spec-kit, caveman and ponytail into the image in `starter/.docker/Dockerfile`, following `Container.Tools`, `Container.First start` and `Container.Modes` in `data-model.md`, and turn them on in `starter/.claude/settings.json` with `Settings.enabledPlugins` in `data-model.md` (FR-009). Update `docs/` and the design documents. Replaces the install steps from T002 and T015
 - [X] T041 [US1] Fix the base image and system packages in `starter/.docker/Dockerfile` as `Container.Updates` in `data-model.md` says, and give each project its own storage in `starter/compose.yaml` as `Container.Storage` says. Update `docs/setup.md` and the check commands, then run checks 1 to 5, 11 to 13, 19 and 20 in `quickstart.md` (FR-016, FR-017)
 - [X] T024 [US1] OWNER: follow `docs/setup.md` from an empty folder and sign in inside the container. Then run checks 6 to 9 in `quickstart.md` with the assistant, except `/tpm-notes`, and test the `@AGENTS.md` advice. Fix what fails in `docs/setup.md` or `starter/`
-  - Passed on 2026-12-03 in a signed-in container. The storage came from an older image, so the add-ons appeared in the second session. Not tested: the first signed-in session on new storage. T039 covers it
+  - Passed on 2026-12-03 in a signed-in container. The owner then repeated the setup from a GitHub clone with new storage, and everything worked in the first session
 
 **Checkpoint**: The kit works with only Docker and Git on the machine. This is the MVP
 
@@ -139,7 +139,8 @@ invitation. A person is asked before each one leaves
 - [ ] T035 Compare phase names, owners and acceptance in `starter/` with `README.md`, the data rules in `starter/AGENTS.md` with `docs/tools.md`, and the Docker rule in `AGENTS.md` and `starter/AGENTS.md` with `.specify/memory/constitution.md`. Expect no differences in meaning (SC-005, FR-018)
 - [ ] T036 Search `starter/` and `docs/` for customer data, credentials and personal information. Expect none (FR-015)
 - [ ] T037 Run checks 1 to 13, 19 and 20 in `quickstart.md` again on the final files, and fix what fails. `docs/setup.md` has at most 1,000 words (SC-006), and every step and check works with only Docker and Git (SC-007)
-- [ ] T038 OWNER: read the full change in `starter/`, `docs/`, `README.md`, `AGENTS.md` and `.specify/memory/constitution.md` before merge, as the constitution requires
+- [X] T038 OWNER: read the full change in `starter/`, `docs/`, `README.md`, `AGENTS.md` and `.specify/memory/constitution.md` before merge, as the constitution requires
+  - Done for pull request 2. Changes from the tasks that are still open need their own reading before merge
 - [ ] T039 OWNER: ask a TPM to follow `docs/setup.md`, and record the time to a first draft in `specs/002-tpm-starter-kit/quickstart.md` (SC-001)
 
 ---
