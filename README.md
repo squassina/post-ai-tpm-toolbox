@@ -1,158 +1,233 @@
-# tpm-toolbox
+# Post-AI TPM Toolbox
 
-## Introduction
+A guide for Technical Project Managers (TPMs) who deliver customer projects with a small development
+team and AI.
 
-This repository describes a proposal process for a project delivery.
+AI makes drafts cheap: a design option, a specification or a task list can be ready for review soon
+after you ask for it. Deciding what is worth building, and agreeing on it with the customer, is still
+work for people. This guide is built on that split: **AI drafts, people decide.**
 
-After delivering a number of engagements, and studying about different approaches,
-I compiled a proposal that unites what is best, IMHO, from each one and created
-this document.
+The process mixes ideas from three sources:
 
-It's basically the Shape Up toolbox, with added process from the CSE Code With PlayBook
-and Agile.
+- [Shape Up](https://basecamp.com/shapeup): shaping, betting and fixed time with flexible scope.
+- [Microsoft's engineering playbook](https://microsoft.github.io/code-with-engineering-playbook/):
+  game plans (high-level designs) and spikes (short experiments).
+- [The Agile Manifesto](https://agilemanifesto.org/): working closely with the customer and adapting
+  to change.
 
-It's not, in any means, finished and polished to be directly applied anywhere, but
-may give some light on how to improve the felling that the project is evolving and
-providing value to the customer.
+The three-week cycle is my proposal, and what I say about saving time with AI is my opinion. Neither is
+a measured result. Try the process, then adjust it to your project.
+The playbook also notes that some teams
+[plan in shorter or continuous cycles](https://microsoft.github.io/code-with-engineering-playbook/agile-development/ceremonies/)
+to match the speed of AI tools, and tells teams to always validate AI drafts together.
 
-Further documentation you may want to read:
+## The cycle
 
-[Code With Engineering PlayBook](https://microsoft.github.io/code-with-engineering-playbook/)  
-[Agile](https://agilemanifesto.org/)  
-[Shape Up](https://basecamp.com/shapeup)  
+```mermaid
+flowchart LR
+    subgraph start["Once, at the start"]
+        GP["Game Plan"] --> S1["First Shape<br/>2 weeks"]
+        S1 --> B1["First Bet<br/>1 week"]
+        SP["Spike<br/>until the first Build Sprint"] -->|answers| B1
+    end
+    subgraph cycle["Repeats every three weeks"]
+        BS["Build Sprint<br/>weeks 1-2"] --> R["Refresh<br/>week 3"]
+        SH["Shape<br/>weeks 1-2"] --> B["Bet<br/>week 3"]
+    end
+    B1 --> BS
+    SP -->|team is ready| BS
+    B1 --> SH
+    B -->|next cycle| BS
+    R -->|feedback| SH
+```
 
-## The TPM Toolbox
+**At the start**, the length of the Game Plan depends on the project. The first Shape takes two weeks
+and the first Bet takes one. The Spike starts during the Game Plan and runs until the first Build
+Sprint, so the Devs learn the technology before they build with it.
 
-Here's where I started mixing everything, and creating a foundation about how one
-could deliver an engagement where we have well defined goals and not only sprints
-that will, eventually, deliver what was requested by the customer in the first place.
+**Then the three-week cycle repeats:**
 
-![TPM Toolbox diagram](./assets/tpm-toolbox.svg)
+- **Weeks 1-2:** the Devs build what was agreed in the last Bet. At the same time, the TPM, the Dev
+  Lead and the customer shape what could come next.
+- **Week 3, days 1-2:** the customer and the team agree on the next bet.
+- **Week 3, days 3-5:** AI drafts the sprint package from that bet, and people review it.
+- **All of week 3:** the Devs refresh. They fix, learn and prepare.
 
-The boxes can be described as:
+A **bet** is a piece of work that the customer and the team agree to deliver in one Build Sprint. The
+**sprint package** is its specification, plan and task list.
 
-- Game Plan: create a high level architecture and design, including technologies,
-  languages and products to complete engagement objective
-- Shape: from the game plan break the work to be done in the build sprints.
-- Bet: decide what will be built
-- Spike: based on what is being planned to be delivered, prepare the team to use
-  the tech - cloud services, programming language, data bases, infrastructure, etc..
-- Build Sprints: time for the team to implement what was defined in the shape phase
-- Refresh: review what's delivered and prepare for the next build sprint
+## Who takes part
 
-Teams:
-
-- Customer: is any individual - person, area, organization - that has a need that
-  would be solved when we deliver this solution
-- TPM: or Technical Project Manager, is the person responsible for the communication
-with the customer and the dev crew. The TPM will challenge the Dev Lead with questions
-about the design and process regarding the solution the dev crew will build
-- Dev Lead: a Senior developer acting as the technical advocate during the shape
-phase. Their position is not to be the manager of the team, but a peer that the
-team has confidence in and are open to discuss various approaches. From what I
-noticed, when the manager is the Dev Lead, the team tends to simply accept what
-is being proposed, without further discussion, if the proposal comes from a peer,
-the discussions are much richer
-- SME: or Subject Matter Expert, is the person that has deep knowledge in a given
-technology that will help the dev crew unblock the issues we are facing
-
-The matrix below provides a view where each role applies:
+- **Customer**: the person, area or organization with the need. They approve bets and accept the
+  result.
+- **TPM**: connects the customer and the team, and challenges the design and the process with
+  questions.
+- **Dev Lead**: a senior developer and the team's technical voice. They are a peer, not the team's
+  manager, because people question a peer's ideas more openly.
+- **Dev**: builds and tests the solution.
+- **SME** (Subject Matter Expert): knows one technology deeply and helps when the team is stuck.
 
 | Phase | Customer | TPM | Dev Lead | Dev | SME |
 | --- | :---: | :---: | :---: | :---: | :---: |
-| Game Plan | P | F | F | F | S |
-| Shape | P | F | F | | S |
-| Bet | F | F | F | F | |
-| Build Sprints | | S | S | F | S |
-| Refresh | | | | F | |
+| Game Plan | P | F | F | S | S |
+| Spike | - | S | S | F | S |
+| Shape | P | F | F | - | S |
+| Bet | F | F | F | P | - |
+| Build Sprint | P | S | S | F | S |
+| Refresh | P | P | P | F | S |
 
-> **F**: Full time  
-> **P**: Part time  
-> **S**: Support  
+**F**: full time. **P**: part time. **S**: support when asked. **-**: not involved.
 
-## The proposal
+Nobody is full time in two phases that run together.
 
-Each phase is well defined in their respective documentation, so I'm focusing more on how I would use it in an engagement.
+## The phases
 
-The phase-to-document is as follows:
+Each phase ends with a prompt you can adapt to any AI assistant. Give the assistant the phase's
+inputs along with the prompt. First, confirm that your customer agreement allows you to share project
+material with it. See [Tools and data rules](docs/tools.md) for what never to share and which tools
+can help.
 
-- Game Plan: [High Level / Game Plan Design Recipe](https://microsoft.github.io/code-with-engineering-playbook/design/design-reviews/recipes/high-level-design-recipe/)  
-- Shape: [Shape Up Part 1: Shaping](https://basecamp.com/shapeup/1.1-chapter-02)  
-- Bet: [Shape Up Part 2: Betting](https://basecamp.com/shapeup/2.1-chapter-07)  
-- Build [Shape Up Part 3: Building](https://basecamp.com/shapeup/3.1-chapter-10)  
-- Refresh:
-  - [Shape Up Cool-down
-](https://basecamp.com/shapeup/2.2-chapter-08#cool-down)  
-  - [Technical Spike](https://microsoft.github.io/code-with-engineering-playbook/design/design-reviews/recipes/technical-spike/)  
-- Build Sprints: [Structure of a Sprint](https://microsoft.github.io/code-with-engineering-playbook/SPRINT-STRUCTURE/)  
+### Game Plan
 
-The initiator is the customer, that comes with a `request`. We analyze the `request`
-and create a `Game Plan` from it. The development of the `Game Plan` would take
-some time, but as we refine it we know the high level architecture, the technology,
-the infrastructure we would need to support the solution, the programing language,
-the database, and so on. So the dev crew can start their `spikes`, where we will
-go deeper in the area we will focus in the project, but learning and experimenting
-with the technology.
+Agree on the goal and the high-level design. See the playbook's
+[design recipe](https://microsoft.github.io/code-with-engineering-playbook/design/design-reviews/recipes/high-level-design-recipe/).
 
-By the time the `Game Plan` is approved, and while the dev crew are doing the `spikes`,
-the TPM, the Dev Lead and the customer, start thinking about how we want to deliver.
-From the `Game Plan` we have a macro view of the engagement until the final product
-is delivered, but what's in between? So we start to `Shape` the project.
+- **Inputs**: the customer's request.
+- **Steps**: clarify the goal and its limits, compare design options, choose one, and list what is
+  still unknown.
+- **Outputs**: high-level design and goals.
+- **Owner**: TPM.
+- **Done when**: the customer approves it.
+- **AI drafts**: design options, risks and open questions.
+- **Accepted by**: TPM and Dev Lead, then the customer.
 
-***"Shaping is creative and integrative. It requires combining interface ideas with
-technical possibilities with business priorities."***
+> Read this customer request. Give me three design options with the main trade-off of each, the top
+> risks, and the questions we must ask the customer. Mark every assumption you make.
 
-We will **not** review the architecture and we will **not** define how the team will
-deliver. we will **not** create mockups, as this may lead to biased opinions. It's
-about going deeper on what we have in the `Game Plan`, but it's not the final definition.
-We will start breaking the project, describing the problem and outlining a solution,
-reviewing the risks, and discussing *why* we want that part implemented. Also, remember
-we can build-up the pieces of the solution, so we don't need to build everything
-just yet. We have a "time-boxed" build phase, remember?
+### Spike
 
-With the `shape` complete, when we are able to answer the *why's* to ourselves,
-we will start the `bet`. In the `bet` phase we will agree on what we will deliver.
-This involves the customer, as the most interested party, but the dev crews as well.
-The team will discuss and give weights on what is to be delivered, not based on
-effort we will spend, but the value added to the final solution. We also invite
-the dev crew so we can have the ideas clear to everyone. If we feel one idea isn't
-clear, and need more discussion, this is the time.
+Learn the technology and answer open questions before the Build Sprint starts. See the playbook's
+[technical spike](https://microsoft.github.io/code-with-engineering-playbook/design/design-reviews/recipes/technical-spike/).
 
-It's possible that not all the ideas proposed in the `shape` phase are accepted,
-or pass the `bet` phase, there is always a possibility we propose that idea again,
-if we refine and re-shape it, unless we find the idea not to be really important,
-and we could move on to other.
+- **Inputs**: the technology in the Game Plan and the technical unknowns.
+- **Steps**: let the Devs practice with the technology, turn each unknown into a question, run the
+  smallest experiment that answers it, and write down the answer. Answers that a bet depends on come
+  before that Bet.
+- **Outputs**: findings, and Devs who have used the technology.
+- **Owner**: Dev Lead.
+- **Done when**: each unknown is answered or becomes a stated risk, and the Devs have tried the
+  technology they will build with.
+- **AI drafts**: experiments and a summary of the findings.
+- **Accepted by**: Dev Lead.
 
-***"...ideas are cheap. They come up all the time and accumulate into big piles.
-Really important ideas will come back to you."***
+> We need to know whether [technology] can do [need]. Propose the smallest experiment that would
+> prove it cannot. List what to measure and what result means "no".
 
-Now we defined what we will build, we enter the `build sprints` phase. This is when
-the dev crew will self organize to deliver what was agreed. In the Engineering PlayBook
-we have a definition of a [sprint structure](https://microsoft.github.io/code-with-engineering-playbook/SPRINT-STRUCTURE/).
-If we use only this, we can spend a long time planing and a short time coding -
-just think about working with teams spread over different timezones and we *waste*
-some ours waiting on others to wake up after a well deserved night of sleep. So,
-using a longer time box we can, proportionally, give more time to code. We'll have
-the tasks written in the board, and we have the daily scrum so we can check on each
-other, but that won't take long. And we will focus on what really matters in the
-end.
+### Shape
 
-Notice that we won't have the sprint planning, as this was done in the `bet` phase,
-nor would we have a backlog refinement as there is no backlog. There are only the
-`user stories` and the related `tasks` to deliver what was decided in the `bet`
-phase. This was thought so the developers don’t need to worry about the next `shape`
-and its `build sprints`. When we finish the `build sprints` phase we would have
-delivered value to the solution.
+Turn a need into a **pitch**: the problem, an outline of a solution, the risks, and the reason it
+matters. Leave out detailed designs and tasks. See
+[Shaping](https://basecamp.com/shapeup/1.1-chapter-02).
 
-***"When you make a bet, you honor it. We do not allow the team to be interrupted
-or pulled away to do other things."***
+- **Inputs**: the Game Plan and feedback from earlier cycles.
+- **Steps**: describe the problem, outline a solution that fits two weeks, look for risks, and cut
+  what is not needed.
+- **Outputs**: pitches.
+- **Owner**: TPM.
+- **Done when**: each pitch can explain why it matters.
+- **AI drafts**: pitches and challenges to your assumptions.
+- **Accepted by**: TPM.
 
-When we completed the `build sprints` phase we restart the circle, with a `refresh`
-phase that will work as a slow down period, when the team can prepare for the next
-phase.
+> Act as a skeptical customer. Read this pitch and tell me which part does not solve the stated
+> problem, what could take longer than two weeks, and what we could remove.
 
-In this process we tried to be as inclusive as possible, giving voice to every participant
-of the engagement, at the same time that we allowed them to focus where they provide
-the most value, being in the definition of the scope, being in the creation of the
-solution, but we participate in the end-to-end. Creating the blocks that we will
-stack until we have the final solution implemented.
+### Bet
+
+Decide what to build next by its value to the customer, not by the effort. See
+[Betting](https://basecamp.com/shapeup/2.1-chapter-07).
+
+- **Inputs**: pitches.
+- **Steps**: compare the pitches, agree on one bet, draft the sprint package, and review each part
+  before drafting the next.
+- **Outputs**: an approved bet and its sprint package.
+- **Owner**: TPM.
+- **Done when**: the customer approves the bet, and the reviewers accept the package.
+- **AI drafts**: a comparison of the pitches, then the specification, plan and task list.
+- **Accepted by**: the customer for the bet, the TPM for the specification, and the Dev Lead for the
+  plan and tasks.
+
+> Compare these pitches by customer value, risk and what we learn. Do not choose one. Show what we
+> give up with each choice.
+
+For the steps and a worked example, see [From bet to sprint with AI](docs/sprint-with-ai.md).
+
+A pitch that loses is not put in a backlog. If it matters, someone will bring it back.
+
+### Build Sprint
+
+Deliver the bet, without interruptions. See [Building](https://basecamp.com/shapeup/3.1-chapter-10).
+
+- **Inputs**: the sprint package.
+- **Steps**: the Devs organize the work, build and test in small pieces, check in daily, and show the
+  result to the customer before the sprint ends.
+- **Outputs**: a working increment, meaning a usable piece of the solution.
+- **Owner**: Dev Lead.
+- **Done when**: the customer has seen the work and accepted or rejected it.
+- **AI drafts**: code, tests and status summaries.
+- **Accepted by**: the Dev Lead for code, the TPM for status, and the customer for the result.
+
+> Compare the finished work with the specification. List what is done, what is missing and what was
+> added without being asked for. Point to the evidence for each item.
+
+### Refresh
+
+Slow down, repair and learn. See
+[Cool-down](https://basecamp.com/shapeup/2.2-chapter-08#cool-down).
+
+- **Inputs**: the increment and the customer's feedback.
+- **Steps**: fix what needs fixing, discuss what to change, and run small spikes for later work.
+- **Outputs**: fixes, lessons and answers from small spikes.
+- **Owner**: Dev Lead.
+- **Done when**: the lessons are recorded and the team is ready for the next sprint.
+- **AI drafts**: themes from the feedback and proposals for cleanup.
+- **Accepted by**: Dev Lead.
+
+> Group this feedback into themes. For each one, quote the comments behind it and suggest one change
+> we could try in the next cycle.
+
+## How the TPM's work changes
+
+You spend less time producing documents and more time checking them and talking to people.
+
+| Hand to AI | Review yourself | Keep doing personally |
+| --- | --- | --- |
+| First drafts of pitches, specifications and status reports | Does it match what the customer asked for? | Building trust with the customer |
+| Summaries of notes and feedback | Is anything invented, missing or out of date? | Negotiating scope and saying no |
+| Lists of risks and open questions | Which of these matter on this project? | Noticing when someone is worried or stuck |
+| Comparing a result with its specification | Is the evidence real? | Making commitments and answering for them |
+
+A polished draft is not a correct one. Before you accept a draft:
+
+1. Trace each important claim to its source.
+2. Ask what is missing, not only what is wrong.
+3. Cut everything nobody asked for.
+4. Put your name on it. If you would not, it is not ready.
+
+## When things do not go to plan
+
+- **The customer does not allow AI on their material.** Run the same phases and have people write the
+  drafts. Owners, reviews and exit conditions stay the same. Expect to fit less into each bet.
+- **A draft is wrong but convincing.** Use the four checks above. If an error gets through, correct
+  the draft it came from, then everything built on it.
+- **The customer cannot attend the Bet.** Move the meeting. Without an approved bet, no Build Sprint
+  starts.
+- **Shaping is not ready when the build ends.** Do not fill the gap with unshaped work. Bet on
+  something smaller that is ready, or extend the Refresh.
+- **The team does not know a technology.** Run a spike first. Work that depends on the answer waits
+  for a later Bet.
+- **The work does not fit two weeks.** Cut scope. Do not extend the sprint.
+
+## Where this came from
+
+This guide grew out of my first TPM Toolbox, written before AI tools were part of the work. See
+[History](history.md) for the original text, its audit, and what changed and why.
