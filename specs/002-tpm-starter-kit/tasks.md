@@ -25,11 +25,11 @@ fictional material.
 ## Where this stands (2026-12-04)
 
 Pull request 2 is merged. An audit then found problems in the finished parts. T042 to T050 and T052 correct them on the branch
-`002-audit-fixes`, and their checks passed. To continue:
+`002-audit-fixes`, their checks passed, and the owner has read them. To continue:
 
-1. OWNER: read the changes before merge (T051). To release the audit fixes first, read them now and the rest later.
+1. Merge `002-audit-fixes`, then create a new branch from `main`.
 2. Run `/speckit-implement T031-T032`. Neither needs the owner.
-3. OWNER: choose a test email account and a test GitHub repository for T033. Then do T034 to T037, and T051.
+3. OWNER: choose a test email account and a test GitHub repository for T033. Then do T034 to T037, and T053.
 4. OWNER: ask a TPM who has not seen the guide for T039. The same person can do T026 of the
    [first feature](../001-post-ai-tpm-guide/tasks.md), if they do it before T039. T025 there is also open.
 
@@ -176,7 +176,9 @@ invitation. A person is asked before each one leaves
 - [ ] T037 Run checks 1 to 13 and 19 to 26 in `quickstart.md` again on the final files, and fix what fails. `docs/setup.md` has at most 1,000 words (SC-006), and every step and check works with only Docker and Git (SC-007)
 - [X] T038 OWNER: read the full change in `starter/`, `docs/`, `README.md`, `AGENTS.md` and `.specify/memory/constitution.md` before merge, as the constitution requires
   - Done for pull request 2. Changes from the tasks that are still open need their own reading before merge
-- [ ] T051 OWNER: read the changes from T031 to T037, T042 to T050 and T052 in `new-project.sh`, `starter/`, `docs/` and `specs/002-tpm-starter-kit/` before merge, as the constitution requires
+- [X] T051 OWNER: read the changes from T042 to T050 and T052 in `new-project.sh`, `starter/`, `docs/` and `specs/002-tpm-starter-kit/` before merge, as the constitution requires
+  - Done on 2026-12-04 for the branch `002-audit-fixes`
+- [ ] T053 OWNER: read the changes from T031 to T037 in `starter/`, `docs/` and `specs/002-tpm-starter-kit/` before merge, as the constitution requires
 - [ ] T039 OWNER: ask a TPM to follow `docs/setup.md`, and record the time to a first draft in `specs/002-tpm-starter-kit/quickstart.md` (SC-001)
 
 ---
@@ -185,10 +187,10 @@ invitation. A person is asked before each one leaves
 
 ```text
 T001-T030, T038, T040, T041 (done)
-    └── Audit fixes: T042-T046, T048 → T047 → T049 → T050 (owner)
+    └── Audit fixes: T042-T046, T048 → T047 → T049 → T050 (owner), T052 → T051 (owner)
             ├── US3: T031
             └── US4: T032 → T033 (owner) → T034
-All stories → T035-T037 → T051, T039 (owner)
+All stories → T035-T037 → T053, T039 (owner)
 ```
 
 - **The audit fixes come before T031 and T032**, because all three change the setup steps.
@@ -214,7 +216,7 @@ All stories → T035-T037 → T051, T039 (owner)
 3. **Models**: T025 to T027 (done).
 4. **Meeting notes**: T028 to T031.
 5. **Connections**: T032 to T034. They carry the most risk to customer data, so they come last.
-6. **Validate**: T035 to T037, T051 and T039.
+6. **Validate**: T035 to T037, T053 and T039.
 
 Do not merge before T041. Until then, the container breaks principle VI and FR-017. After that, stop at any checkpoint
 and the finished stories can be released.
