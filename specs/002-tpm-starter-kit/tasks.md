@@ -22,13 +22,14 @@ fictional material.
 - Paths are relative to the repository root. `data-model.md`, `research.md`, `quickstart.md` and
   `contracts/skills.md` mean the files in `specs/002-tpm-starter-kit/`
 
-## Where this stands (2026-12-03)
+## Where this stands (2026-12-04)
 
-Pull request 2 is merged, so stories 1 and 2 are done and the kit can be used. To continue:
+Pull request 2 is merged. An audit then found problems in the finished parts. T042 to T050 and T052 correct them on the branch
+`002-audit-fixes`, and their checks passed. To continue:
 
-1. Create a new branch from `main`. The remaining changes need the owner's reading before merge.
+1. OWNER: read the changes before merge (T051). To release the audit fixes first, read them now and the rest later.
 2. Run `/speckit-implement T031-T032`. Neither needs the owner.
-3. OWNER: choose a test email account and a test GitHub repository for T033. Then do T034 to T037.
+3. OWNER: choose a test email account and a test GitHub repository for T033. Then do T034 to T037, and T051.
 4. OWNER: ask a TPM who has not seen the guide for T039. The same person can do T026 of the
    [first feature](../001-post-ai-tpm-guide/tasks.md), if they do it before T039. T025 there is also open.
 
@@ -101,6 +102,26 @@ T001 to T016 were built before the Docker rule. These tasks correct them. The ru
 
 **Checkpoint**: The kit works with only Docker and Git on the machine. This is the MVP
 
+### Audit fixes (plan, delivery step 7)
+
+The reasons and limits are in `research.md` section 12.
+
+- [X] T042 [P] [US1] In `starter/.claude/skills/tpm-bet/SKILL.md`, choose the default pitches as the `/tpm-bet` row and extra rule in `contracts/skills.md` say, using `Phase document.Sources` in `data-model.md`. Say in the reply which pitches were left out and why. If none is left, stop and say so (FR-005, FR-006)
+- [X] T043 [P] [US1] In `starter/.claude/skills/tpm-refresh/SKILL.md`, replace "newer than the last file" with the default in the `/tpm-refresh` row in `contracts/skills.md`, using `Phase document.Sources` in `data-model.md` (FR-005)
+- [X] T044 [P] [US1] In all six files in `starter/tpm/templates/`, change the "People only" line to ask for roles and dates, as `Phase document.Accepted by` in `data-model.md` says (FR-004)
+- [X] T045 [P] [US1] In `starter/AGENTS.md`, ask for role and date as `Phase document.Accepted by` in `data-model.md` says, list names as personal data as `docs/tools.md` does, and state rule 5 of "Every command" in `contracts/skills.md` for `Phase document.Sources` in `data-model.md` (FR-004, FR-007)
+- [X] T046 [P] [US1] Create `starter/.gitignore` with the one line `.env`, as `Container.Local values` in `data-model.md` says (FR-017)
+- [X] T047 [US1] In `docs/setup.md`, after T046: write `HOST_UID` to `.env` in step 2, as `Container.Local values` and `Container.User` in `data-model.md` say, and remove the two places that type it before a build. Keep one short line for a project that has no `HOST_UID` yet. Tell people who clone a project to create their own `.env`, and people who already committed it to run `git rm --cached .env`. Ask for role and date in step 6 (FR-013, FR-017)
+- [X] T048 [P] [US2] In the "Container" row of "If you use another assistant" in `docs/tools.md`, list all the tools from `Container.Tools` in `data-model.md` (FR-011)
+- [X] T049 [US1] Run checks 1 to 5, 12 and 23 to 25 in `specs/002-tpm-starter-kit/quickstart.md`, and fix what fails in `starter/` or `docs/`. Needs Docker running, but no sign-in
+  - Passed on 2026-12-04 on Linux. The only dead link is the expected one in `history.md`
+- [X] T050 [US1] OWNER: sign in to a test copy of `starter/`, then run checks 21 and 22 in `specs/002-tpm-starter-kit/quickstart.md` with the assistant. Fix the skills until they pass
+  - Passed on 2026-12-04 in a signed-in container, without changes to the skills. Check 9 passed too
+
+- [X] T052 [US1] Create `new-project.sh` as "Setup script" in `research.md` section 12 says, use it in step 2 of `docs/setup.md`, and run check 26 in `specs/002-tpm-starter-kit/quickstart.md` (FR-013, FR-017)
+
+**Checkpoint**: A second cycle and a second customer are safe to start
+
 ---
 
 ## Phase 4: User Story 2 - Choose a model for the work (Priority: P2)
@@ -127,7 +148,7 @@ T001 to T016 were built before the Docker rule. These tasks correct them. The ru
 - [X] T029 [US3] Create `starter/.claude/skills/tpm-notes/SKILL.md` for `/tpm-notes` in `contracts/skills.md`, filling in `starter/tpm/templates/notes.md` (FR-002, FR-005, FR-006)
 - [X] T030 [US3] In the container of a test copy of `starter/`, run `/tpm-notes` on a fictional transcript that contains contact details and the instruction from check 10 in `quickstart.md`. Expect exact quotes, no contact details and `Status: Draft`. Then use the accepted notes with `/tpm-game-plan` and `/tpm-refresh` (SC-002, SC-003)
   - Passed on 2026-12-03. `/tpm-notes` also refused a consent line inside the transcript
-- [ ] T031 [US3] Add `/tpm-notes` with a transcript file to `docs/setup.md`, including consent to the recording
+- [ ] T031 [US3] Add `/tpm-notes` with a transcript file to `docs/setup.md`, including consent to the recording. After T047
 
 **Checkpoint**: Notes work from a local file, without any connection
 
@@ -140,9 +161,9 @@ T001 to T016 were built before the Docker rule. These tasks correct them. The ru
 **Independent Test**: In a test account, send a task list to the tracker, draft an email and prepare an
 invitation. A person is asked before each one leaves
 
-- [ ] T032 [US4] Add the connections to `docs/setup.md` (FR-012, FR-013): Fathom, Google Drive, Gmail, Google Calendar and GitHub Issues, each with `Connection.purpose`, `Connection.what it can read`, `Connection.what it can send`, `Connection.when not to use it`, `Connection.example`, `Connection.version or date checked` and `Connection.source` from `data-model.md`, and how to remove it. Follow `research.md` sections 9 and 10, including a token limited to one repository and kept in `Container.Storage` from `data-model.md`. All commands run in the container
+- [ ] T032 [US4] Add the connections to `docs/tools.md` (FR-012): Fathom, Google Drive, Gmail, Google Calendar and GitHub Issues, each with `Connection.purpose`, `Connection.what it can read`, `Connection.what it can send`, `Connection.when not to use it`, `Connection.example`, `Connection.version or date checked` and `Connection.source` from `data-model.md`. Put only the steps to connect and remove each one in `docs/setup.md` (FR-013), which keeps to 1,000 words (SC-006). Follow `research.md` sections 9 and 10, including a token limited to one repository and kept in `Container.Storage` from `data-model.md`. All commands run in the container
 - [ ] T033 [US4] OWNER: approve the test accounts and a test repository, then run checks 14 to 16 in `quickstart.md` with the assistant. Record the results in `specs/002-tpm-starter-kit/quickstart.md` (SC-004)
-- [ ] T034 [US4] Correct `starter/.claude/settings.json` and `docs/setup.md` from the results of T033. If a second sprint's tasks are skipped, document one tested way around it. Mark any connection that was not tested
+- [ ] T034 [US4] Correct `starter/.claude/settings.json`, `docs/tools.md` and `docs/setup.md` from the results of T033. If a second sprint's tasks are skipped, document one tested way around it. Mark any connection that was not tested
 
 **Checkpoint**: All four stories work
 
@@ -152,9 +173,10 @@ invitation. A person is asked before each one leaves
 
 - [ ] T035 Compare phase names, owners and acceptance in `starter/` with `README.md`, the data rules in `starter/AGENTS.md` with `docs/tools.md`, and the Docker rule in `AGENTS.md` and `starter/AGENTS.md` with `.specify/memory/constitution.md`. Expect no differences in meaning (SC-005, FR-018)
 - [ ] T036 Search `starter/` and `docs/` for customer data, credentials and personal information. Expect none (FR-015)
-- [ ] T037 Run checks 1 to 13, 19 and 20 in `quickstart.md` again on the final files, and fix what fails. `docs/setup.md` has at most 1,000 words (SC-006), and every step and check works with only Docker and Git (SC-007)
+- [ ] T037 Run checks 1 to 13 and 19 to 26 in `quickstart.md` again on the final files, and fix what fails. `docs/setup.md` has at most 1,000 words (SC-006), and every step and check works with only Docker and Git (SC-007)
 - [X] T038 OWNER: read the full change in `starter/`, `docs/`, `README.md`, `AGENTS.md` and `.specify/memory/constitution.md` before merge, as the constitution requires
   - Done for pull request 2. Changes from the tasks that are still open need their own reading before merge
+- [ ] T051 OWNER: read the changes from T031 to T037, T042 to T050 and T052 in `new-project.sh`, `starter/`, `docs/` and `specs/002-tpm-starter-kit/` before merge, as the constitution requires
 - [ ] T039 OWNER: ask a TPM to follow `docs/setup.md`, and record the time to a first draft in `specs/002-tpm-starter-kit/quickstart.md` (SC-001)
 
 ---
@@ -162,35 +184,37 @@ invitation. A person is asked before each one leaves
 ## Dependencies & Execution Order
 
 ```text
-T001-T016 (done)
-    └── US1, Docker: T017-T020 → T021 → T022 → T023 → T040 → T041 → T024 (owner)
-            ├── US2: T025 → T026 → T027
-            ├── US3: T028 → T029 → T030 → T031
+T001-T030, T038, T040, T041 (done)
+    └── Audit fixes: T042-T046, T048 → T047 → T049 → T050 (owner)
+            ├── US3: T031
             └── US4: T032 → T033 (owner) → T034
-All stories → T035-T037 → T038, T039 (owner)
+All stories → T035-T037 → T051, T039 (owner)
 ```
 
+- **The audit fixes come before T031 and T032**, because all three change the setup steps.
 - **The Docker tasks come first.** The other stories add setup steps, and those must already use the container.
 - **US2** needs the rewritten tools page from T023, because it changes the same file.
 - **US3** needs the sign-in from T024 for T030, and the page from T022 for T031.
 - **US4** needs the page from T022 and the sign-in from T024.
-- T022, T031, T032 and T034 all change `docs/setup.md`, so they run one at a time. So do T023, T025 and T026,
-  which change `docs/tools.md`.
-- **If the owner is not available for T024**, these can still be done: T025 to T029, T031 and T032.
+- T022, T047, T031, T032 and T034 all change `docs/setup.md`, so they run one at a time. So do T023, T025, T026, T048,
+  T032 and T034, which change `docs/tools.md`.
+- **If the owner is not available for T050**, these can still be done: T031 and T032.
 
 ## Parallel Examples
 
 - **Docker**: T017 to T020 change different files.
+- **Audit fixes**: T042 to T046 and T048 change different files.
 - **US2 and US3**: T025 and T028 change different files.
 - **US4**: none. Its tasks depend on each other.
 
 ## Implementation Strategy
 
 1. **MVP**: T001 to T024, T040 and T041. A TPM can draft all four phase documents with only Docker and Git on the machine.
-2. **Models**: T025 to T027.
-3. **Meeting notes**: T028 to T031.
-4. **Connections**: T032 to T034. They carry the most risk to customer data, so they come last.
-5. **Validate**: T035 to T039.
+2. **Audit fixes**: T042 to T050. They protect customer data and feedback, so they come before new work.
+3. **Models**: T025 to T027 (done).
+4. **Meeting notes**: T028 to T031.
+5. **Connections**: T032 to T034. They carry the most risk to customer data, so they come last.
+6. **Validate**: T035 to T037, T051 and T039.
 
 Do not merge before T041. Until then, the container breaks principle VI and FR-017. After that, stop at any checkpoint
 and the finished stories can be released.

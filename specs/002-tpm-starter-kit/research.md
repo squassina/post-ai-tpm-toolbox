@@ -109,7 +109,7 @@ Checked on 2026-12-03 with Claude Code 2.1.335 and spec-kit 1.4.7.
 - **Checked**: The extension installs in a scratch project. Creating issues was not tested.
 - **Risk**: It matches issues by task ID alone, and each sprint package starts again at `T001`. In a
   repository used for several sprints, a new `T001` can be skipped because an old one exists. Test this
-  in step 7 of the plan. If it is confirmed, document one way around it, such as continuing the task numbers.
+  in step 8 of the plan. If it is confirmed, document one way around it, such as continuing the task numbers.
 - **Needs**: The GitHub MCP server and an access token. Setup uses a token limited to one repository and
   stored in the container's own storage, outside the project folder.
 - **Alternatives considered**: Our own export skill would repeat a maintained tool.
@@ -159,6 +159,53 @@ Checked on 2026-12-03 with Claude Code 2.1.335 and spec-kit 1.4.7.
 - **Where the rule lives**: principle VI of the constitution. A short root `AGENTS.md` points to it, because
   assistants read the constitution only during Spec Kit commands.
 - **Source**: [Claude Code in containers](https://code.claude.com/docs/en/devcontainer)
+
+## 12. Corrections from the audit
+
+An audit on 2026-12-04 found these problems by reading the files. The fixes passed
+their checks on Linux the same day, with the two changed commands run in a signed-in container.
+
+### Finding what is new
+
+- **Decision**: `/tpm-refresh` and `/tpm-bet` skip files that an accepted refresh or bet lists under "Sources".
+  A file the user names is always used.
+- **Rationale**: Notes carry the meeting date, so notes accepted after a later refresh were skipped for good.
+  Pitches stay `Accepted`, so finished and losing pitches came back in every bet.
+- **Alternatives considered**: A new status such as `Done` needs one more manual step, and someone will forget it.
+
+### Local values in `.env`
+
+- **Decision**: Add `starter/.gitignore` with `.env`. Setup writes `STORAGE_NAME` and `HOST_UID` to `.env`.
+- **Rationale**: Setup committed `.env`, so a clone on the same machine shared sign-in and session history.
+  With `HOST_UID` in the file, rebuilds keep the right user ID and the repair steps can go.
+- **Limits**: Each clone needs its own `.env`, and Compose says so when it is missing. A project that already
+  committed the file also needs `git rm --cached .env`. A host user with ID 0 must leave out `HOST_UID`. Passing
+  the host ID on macOS and Windows is not tested.
+- **Alternatives considered**: A name made from the folder would be shared by two folders with the same name.
+
+### Setup script
+
+- **Decision**: `new-project.sh` at the repository root does step 2 of the setup. The owner asked for it.
+- **Rationale**: It stops if the folder exists, and gives each project its own storage name. It stays outside
+  `starter/`, because a customer project does not need it. It builds the image, so an old one with the same folder
+  name is not used.
+- **Alternatives considered**: Starting Claude Code from the script would skip the project facts and the request.
+
+### Names
+
+- **Decision**: "Accepted by" holds a role and a date. The owner chose this on 2026-12-04. `starter/AGENTS.md`
+  also lists names as personal data, as `docs/tools.md` does.
+- **Rationale**: Later commands read accepted documents, so a name there reaches the AI provider.
+- **Limits**: The document no longer shows which person accepted it.
+- **Alternatives considered**: Keeping names needs an exception to the data rules and a clear customer agreement.
+
+### Where the connections go
+
+- **Decision**: Put the connection entries in `docs/tools.md`, and only connect and remove steps in
+  `docs/setup.md`.
+- **Rationale**: `docs/setup.md` has 780 of its 1,000 words. Five entries with seven fields would not fit, and
+  `docs/tools.md` already uses that format.
+- **Alternatives considered**: A higher word limit makes the first setup longer for people with no connections.
 
 ## Open items
 

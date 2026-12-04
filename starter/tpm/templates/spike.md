@@ -5,7 +5,7 @@
 - **Accepted by**:
 - **Sources**:
 
-People only: the status change to `Accepted`, and the names and dates in "Accepted by".
+People only: the status change to `Accepted`, and the roles and dates in "Accepted by".
 
 ## Question
 

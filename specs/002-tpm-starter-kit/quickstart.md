@@ -54,7 +54,10 @@ Run these on the host.
    git init -q && git add -A && git commit -qm kit
    docker compose run --rm claude true
    ls .claude/skills && git diff --stat
+   git ls-files .env
    ```
+
+   Expect no output from the last command, because `.env` stays out of Git.
 
 6. Run `docker compose run --rm claude` in the copy and sign in. Expect `AGENTS.md` to load, the `/tpm-`, `/speckit-`,
    `/caveman:` and `/ponytail:` commands to appear in the first session, and both modes to be off.
@@ -86,6 +89,26 @@ Run these on the host.
     be gone.
 20. Make a second copy in a folder with the same name, and give it another `STORAGE_NAME`. Expect no sign-in or
     sessions from the first. Without `.env`, expect Compose to stop.
+
+## Audit fix checks
+
+Run these in a test copy with fictional documents. The rules are in [contracts/skills.md](contracts/skills.md).
+
+21. Accept a refresh dated after a meeting, then accept that meeting's notes, which the refresh does not list. Run
+    `/tpm-refresh` with no file. Expect those notes to be used, and notes listed in the accepted refresh to be left out.
+22. Accept a bet that compared two pitches, then accept a third pitch. Run `/tpm-bet` with no file. Expect only the
+    third. Then name one of the first two. Expect it to be compared.
+23. Clone the test copy with Git and start the container without `.env`. Expect Compose to stop.
+24. On Linux, put `HOST_UID=1234` in `.env` of a new copy with new storage, and build twice without typing the ID.
+    Expect `docker compose run --rm --entrypoint id claude -u` to print `1234` both times.
+25. Search for places that ask for an approver's name. Expect no output:
+
+    ```bash
+    grep -rnE 'names and dates|their names? and the date' starter docs
+    ```
+
+26. Run `./new-project.sh ../kit-script-check` from the repository root, twice. Expect the first run to make a folder
+    with one commit, no `.env` in Git and a built container. Expect the second to stop and change nothing.
 
 ## Connection checks
 
