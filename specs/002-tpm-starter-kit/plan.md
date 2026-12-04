@@ -1,6 +1,6 @@
 # Implementation Plan: TPM Starter Kit
 
-**Branch**: `002-tpm-starter-kit` | **Date**: 2026-12-03 | **Spec**: [spec.md](spec.md)
+**Branch**: `002-tpm-starter-kit` | **Date**: 2026-12-03, amended 2026-12-04 | **Spec**: [spec.md](spec.md)
 
 **Input**: Feature specification from `/specs/002-tpm-starter-kit/spec.md`
 
@@ -11,6 +11,9 @@ default settings, five skills and six templates. A new setup page covers install
 and the tools page gains advice on choosing a model. spec-kit, caveman and ponytail are built
 into the container from their own sources, not copied into the kit. Every tool runs in a container that comes with the
 kit. The reader installs only Docker and Git.
+
+The 2026-12-04 amendment adds delivery step 7, which corrects what an audit found in the finished parts. It adds no
+new command or page. The reasons are in [research.md](research.md), section 12.
 
 ## Technical Context
 
@@ -31,10 +34,10 @@ spec-kit 1.4.7 with its `github` extension 1.0.7, caveman 5.1.0 and ponytail 5.3
 **Performance Goals**: From an empty folder to a first draft in 30 minutes or less
 
 **Constraints**: Pages need no build step. No scripts, except the one-line
-container entrypoint. No third-party code in `starter/`. No local installs.
+container entrypoint and `new-project.sh`, which the owner asked for on 2026-12-04. No third-party code in `starter/`. No local installs.
 `README.md` has at most 2,000 words and names no product. No customer data
 
-**Scale/Scope**: 15 kit files, one new page, three changed pages, one root instruction file
+**Scale/Scope**: 16 kit files, one new page, three changed pages, one root instruction file
 
 ## Constitution Check
 
@@ -42,7 +45,7 @@ container entrypoint. No third-party code in `starter/`. No local installs.
 
 | Principle | How the plan meets it | Before research | After design |
 | --- | --- | --- | --- |
-| I. People Decide, AI Drafts | Drafts name who accepts them, and AI leaves the acceptance empty. Outgoing actions ask first | Pass | Pass |
+| I. People Decide, AI Drafts | Drafts name the role that accepts them, and AI leaves the acceptance empty. Outgoing actions ask first | Pass | Pass |
 | II. One Source per Fact | `README.md` stays the source. Kit owners and acceptance are compared with it | Pass | Pass |
 | III. Every Practice Is Usable | Each skill has a command, inputs, an output and a sample run | Pass | Pass |
 | IV. Tools Serve the Process | Product details stay in `starter/` and `docs/`. Commands are tested | Pass | Pass |
@@ -72,6 +75,7 @@ specs/002-tpm-starter-kit/
 
 ```text
 starter/
+├── .gitignore               # Keeps .env out of Git
 ├── compose.yaml             # Runs the container with this folder and its own storage
 ├── .docker/Dockerfile       # Claude Code and the add-ons at fixed versions
 ├── AGENTS.md                # Project facts, process link, data rules, how drafts are accepted
@@ -91,9 +95,10 @@ starter/
     ├── bet.md
     └── refresh.md
 docs/
-├── setup.md                 # New: copy the kit, first draft, add-ons, connections, removal
-├── tools.md                 # Changed: choosing a model, other assistants, kit link
+├── setup.md                 # New: copy the kit, first draft, add-ons, steps to connect and remove
+├── tools.md                 # Changed: choosing a model, other assistants, connection entries, kit link
 └── sprint-with-ai.md        # Changed only if its first step needs a link to the bet file
+new-project.sh               # New: copies the kit, writes .env, commits and builds the container
 README.md                    # Changed: one link to the setup page
 AGENTS.md                    # New: points people and assistants who change this repository to the rules
 ```
@@ -116,9 +121,18 @@ AGENTS.md                    # New: points people and assistants who change this
    owner signs in.
 5. **Model advice** (US2; FR-010, FR-011): extend `docs/tools.md`.
 6. **Meeting notes** (US3; FR-002, FR-006): add the skill and test it on a fictional transcript.
-7. **Connections** (US4; FR-008, FR-012): document each one. Tests that send or create anything need
+7. **Audit fixes** (US1, US3; FR-004, FR-005, FR-007, FR-011, FR-013, FR-017), before any new setup text:
+   - `tpm-refresh` and `tpm-bet`: choose default inputs by "Sources", as `contracts/skills.md` says. State the
+     "Sources" rule in `starter/AGENTS.md`.
+   - `starter/.gitignore`: add it with `.env`. In `docs/setup.md`, write `HOST_UID` to `.env`, remove the repair
+     steps, and tell people who clone a project to create their own `.env`.
+   - "Accepted by": ask for role and date in the six templates, `starter/AGENTS.md` and `docs/setup.md`. Make the
+     rule about names the same in `starter/AGENTS.md` and `docs/tools.md`.
+   - `docs/tools.md`: list all the tools in the container.
+8. **Connections** (US4; FR-008, FR-012): document each one in `docs/tools.md`, with only the steps to connect and
+   remove it in `docs/setup.md`. Tests that send or create anything need
    the owner's approval and a test account or repository.
-8. **Validate** (SC-001 to SC-007): run [quickstart.md](quickstart.md).
+9. **Validate** (SC-001 to SC-007): run [quickstart.md](quickstart.md).
 
 Steps 1 to 3 were built before the Docker rule, so step 4 corrected them. It came before all remaining work,
 because later steps add more setup instructions.

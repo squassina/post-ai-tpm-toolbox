@@ -6,7 +6,7 @@
 - **Sources**:
 - **Participants agreed to the recording**: [yes, or no recording was made]
 
-People only: the status change to `Accepted`, and the names and dates in "Accepted by".
+People only: the status change to `Accepted`, and the roles and dates in "Accepted by".
 
 Leave out contact details and personal remarks that have nothing to do with the project.
 

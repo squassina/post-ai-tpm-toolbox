@@ -8,8 +8,8 @@ Every template starts with these fields:
 | --- | --- |
 | `Status` | `Draft` or `Accepted`. AI writes only `Draft` |
 | `Must be accepted by` | Roles from the table below. Already filled in by the template |
-| `Accepted by` | Name and date of each person. AI leaves it empty |
-| `Sources` | Files or meetings used. Required when AI drafts |
+| `Accepted by` | Role and date of each person, not their name. AI leaves it empty |
+| `Sources` | Files or meetings read for the document, with the path of each file. Required when AI drafts. `/tpm-bet` and `/tpm-refresh` use it to find what earlier documents covered |
 
 States: `Draft` → `Accepted`. Only a person makes this change. If an accepted document must change, the
 command asks first, sets it back to `Draft` and clears `Accepted by`.
@@ -54,9 +54,10 @@ It has no `model`, `allow` rules, hooks or credentials.
 | Tools | Claude Code, spec-kit, caveman and ponytail, each at the version in `plan.md` |
 | First start | Copies the spec-kit files into the project if it has no `.specify/`. Never replaces a file |
 | Modes | `CAVEMAN_DEFAULT_MODE` and `PONYTAIL_DEFAULT_MODE` are `off` |
-| User | Not root |
+| User | Not root. Has the ID in `HOST_UID`, or 1000 without it |
 | Project folder | Mounted at `/project`. The only host folder it gets |
 | Storage | One volume for each project, with sign-in, tokens and session history, which can contain customer material. Named by `STORAGE_NAME` in `.env`. Compose stops without it |
+| Local values | `.env` holds `STORAGE_NAME` and `HOST_UID`. They belong to one folder on one machine, so `.gitignore` keeps the file out of Git |
 | Updates | Automatic updates off. Versions change only in the Dockerfile. The base image has a digest, and system packages come from a dated snapshot |
 | Not allowed | Credentials in either file, the home folder, the Docker socket |
 
@@ -74,6 +75,8 @@ source.
 | Gmail | Draft a status update | `send_message`, `reply`, `forward` |
 | Google Calendar | Prepare the Bet and the sprint review | `create_event`, `update_event`, `delete_event`, `respond_to_event` |
 | GitHub Issues | Send accepted tasks to the tracker | `issue_write`, `gh issue create` |
+
+The entries are in `docs/tools.md`. `docs/setup.md` has only the steps to connect and remove them.
 
 ## Model choice
 

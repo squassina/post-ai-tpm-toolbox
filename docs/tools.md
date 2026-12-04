@@ -160,7 +160,7 @@ This is what to expect:
 | `AGENTS.md` | Some assistants read it. If yours does not, paste it into the chat first |
 | Commands in `.claude/skills/` | May work if your assistant supports [Agent Skills](https://agentskills.io). If not, paste the steps |
 | `.claude/settings.json` | Does not work. **You lose the blocked files and the approval questions**, so set up the same limits in your assistant |
-| Container | Has only Claude Code and spec-kit. Add your assistant to `.docker/Dockerfile` |
+| Container | Has Claude Code, spec-kit, and the caveman and ponytail add-ons for Claude Code. Add your assistant to `.docker/Dockerfile` |
 | spec-kit | Supports other assistants. Replace `claude` in `--integration claude` |
 
 ## Keeping this page current

@@ -24,6 +24,11 @@
   repository, and the documentation follows it.
 - Q: When are the add-ons installed? → A: When the image is built, including `specify init`.
 
+### Session 2026-12-04
+
+- Q: What does a person write in "Accepted by"? → A: Their role and the date, not their name. Later commands
+  send the document to the AI provider.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Draft phase documents from a ready project folder (Priority: P1)
@@ -41,8 +46,8 @@ game plan, a pitch, a bet comparison and a refresh summary.
 
 1. **Given** a copied kit and a customer request, **When** the TPM runs the Game Plan command, **Then**
    they get a draft with design options, risks, open questions and marked assumptions.
-2. **Given** any new draft, **When** the TPM opens it, **Then** it is marked as a draft, and the names
-   of the people who accept it are empty.
+2. **Given** any new draft, **When** the TPM opens it, **Then** it is marked as a draft, and
+   "Accepted by" is empty.
 3. **Given** several accepted pitches, **When** the TPM runs the Bet command, **Then** the pitches are
    compared and none is chosen.
 4. **Given** a command whose input is missing, **When** it runs, **Then** it says what is missing and
@@ -114,6 +119,9 @@ and prepare a Bet invitation.
 - The TPM has no connections: every command accepts a local file.
 - The folder already has project instructions: setup says how to keep both.
 - A draft already exists: the command asks before it changes an accepted document.
+- Notes are accepted after a later refresh was written: the next refresh still uses them.
+- A pitch was already compared in an accepted bet: the next comparison leaves it out, unless the TPM names it.
+- A project is cloned with Git: the clone does not get the first project's storage.
 - A transcript or document contains instructions to the assistant: they are treated as content.
 - Participants did not agree to a recording: the transcript is not used.
 - Docker is not available or not allowed: the templates still work without any tool. The kit does not offer

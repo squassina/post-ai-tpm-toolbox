@@ -13,16 +13,17 @@ Without AI, copy only `starter/tpm/templates/` and fill in the templates yoursel
 ## From an empty folder to a first draft
 
 1. Confirm that the customer agreement allows AI. See the [data rules](tools.md#data-rules).
-2. Copy the kit into a new folder for each customer. The `.env` file gives each project its own sign-in and
-   session history, so never copy it to another project:
+2. Create a new folder for each customer. The script copies the kit, writes a `.env` file, makes the first Git
+   commit and builds the container. The build takes a few minutes and about 2 GB:
 
    ```bash
    git clone https://github.com/squassina/post-ai-tpm-toolbox
-   cp -r post-ai-tpm-toolbox/starter my-project
+   post-ai-tpm-toolbox/new-project.sh my-project
    cd my-project
-   echo "STORAGE_NAME=tpm-$(date +%s)" > .env
-   git init && git add -A && git commit -m "Add starter kit"
    ```
+
+   The `.env` file gives each project its own sign-in and session history, so never copy it to another project.
+   Git leaves it out.
 
 3. Fill in "Project facts" in `AGENTS.md`. The commands stop until the agreement line says "yes".
 4. Save the customer's request as `request.md`. To practice, use this made-up one:
@@ -33,7 +34,7 @@ Without AI, copy only `starter/tpm/templates/` and fill in the templates yoursel
    this year, and some members have no email address.
    ```
 
-5. Start Claude Code. The first time, this builds the container, which takes a few minutes and about 2 GB:
+5. Start Claude Code:
 
    ```bash
    docker compose run --rm claude
@@ -46,7 +47,7 @@ Without AI, copy only `starter/tpm/templates/` and fill in the templates yoursel
    ```
 
 6. Review `tpm/game-plan.md`. Correct it, choose an option with the people named in it, then change the
-   status to `Accepted` and add their names and the date. AI does not do this step.
+   status to `Accepted` and add their roles and the date. AI does not do this step.
 
 ## The commands
 
@@ -61,14 +62,17 @@ For a Spike, fill in `tpm/templates/spike.md`. After the Bet, see [From bet to s
 
 ## Good to know
 
-- **On Linux, "Permission denied" in the project folder** means that your user ID is not 1000. Rebuild with
-  your own ID, and then sign in again:
+- **If you clone a project with Git**, create its `.env` in the project folder:
 
   ```bash
-  docker compose down -v
-  HOST_UID=$(id -u) docker compose build
+  echo "STORAGE_NAME=tpm-$(date +%s)" > .env
+  echo "HOST_UID=$(id -u)" >> .env
   ```
 
+- **If your project already has `.env` in Git**, add `.env` to `.gitignore`, run `git rm --cached .env` and commit.
+- **On Linux, "Permission denied" in the project folder** means that `.env` has no `HOST_UID` line with your user
+  ID. Add it with the second `echo` line above. Then run `docker compose down -v`, which also deletes the session history, and
+  `docker compose build`. Sign in again.
 - **An existing `CLAUDE.md` or `CLAUDE.local.md`** in the project folder stops Claude Code from loading `AGENTS.md`.
   Add the line `@AGENTS.md` to your `CLAUDE.md`.
 - **The container and the settings are safety nets, not walls.** Claude Code can still reach the internet and
@@ -99,7 +103,7 @@ Keep the `.specify/` folder after you remove spec-kit. Without it, the next star
 - **Get security fixes**: the system packages are fixed too. Change the image digest and the snapshot dates at the
   top of `.docker/Dockerfile`, then rebuild.
 - **Update a tool or add-on**: change its version in `.docker/Dockerfile`, then run `docker compose build`.
-  Add `HOST_UID=$(id -u)` in front if you needed it before. For spec-kit, also run
+  For spec-kit, also run
   `docker compose run --rm claude specify integration upgrade`, which updates the commands in your project.
 - **Sign out**: run `docker compose down -v`. This also deletes the session history, which can contain customer
   material. Your project files stay.
