@@ -24,12 +24,12 @@ fictional material.
 
 ## Where this stands (2026-12-06)
 
-Pull requests 2 and 3 are merged. A second audit on 2026-12-06 found two more problems. T054, T055, T057 and T058 correct them on the branch
-`003-second-audit`, and their checks passed. To continue:
+Pull requests 2 and 3 are merged. A second audit on 2026-12-06 found two more problems. T054, T055, T057 and T058
+corrected them on the branch `003-second-audit`, which is merged. To continue:
 
-1. OWNER: read the change, then merge `003-second-audit` and create a new branch from `main`.
+1. Create a new branch from `main`.
 2. Run `/speckit-implement T031-T032`. Neither needs the owner.
-3. OWNER: choose a test email account and a test GitHub repository for T033. Then do T034 to T037, and T053.
+3. OWNER: choose a test email account and a test GitHub repository for T033. Then do T034 to T037, and T059.
 4. OWNER: ask a TPM who has not seen the guide for T039. The same person can do T026 of the
    [first feature](../001-post-ai-tpm-guide/tasks.md), if they do it before T039. T025 there is also open.
 
@@ -187,7 +187,9 @@ invitation. A person is asked before each one leaves
   - Done for pull request 2. Changes from the tasks that are still open need their own reading before merge
 - [X] T051 OWNER: read the changes from T042 to T050 and T052 in `new-project.sh`, `starter/`, `docs/` and `specs/002-tpm-starter-kit/` before merge, as the constitution requires
   - Done on 2026-12-04 for the branch `002-audit-fixes`
-- [ ] T053 OWNER: read the changes from T031 to T037 and T054, T055, T057 and T058 in `starter/`, `docs/` and `specs/002-tpm-starter-kit/` before merge, as the constitution requires
+- [X] T053 OWNER: read the changes from T031 to T037 and T054, T055, T057 and T058 in `starter/`, `docs/` and `specs/002-tpm-starter-kit/` before merge, as the constitution requires
+  - Done on 2026-12-06 for T054 to T058 on the branch `003-second-audit`. T059 covers T031 to T037
+- [ ] T059 OWNER: read the changes from T031 to T037 in `starter/`, `docs/` and `specs/002-tpm-starter-kit/` before merge, as the constitution requires
 - [ ] T039 OWNER: ask a TPM to follow `docs/setup.md`, and record the time to a first draft in `specs/002-tpm-starter-kit/quickstart.md` (SC-001)
 
 ---
@@ -200,7 +202,7 @@ T001-T030, T038, T040, T041 (done)
             └── Second audit: T054, T055 → T057 → T058
                     ├── US3: T031
                     └── US4: T032 → T033 (owner) → T034
-All stories → T035-T037 → T053, T039 (owner)
+All stories → T035-T037 → T059, T039 (owner)
 ```
 
 - **The audit fixes come before T031 and T032**, because all three change the setup steps. T055 and T032 both change
