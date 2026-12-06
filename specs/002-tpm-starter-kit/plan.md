@@ -15,6 +15,9 @@ kit. The reader installs only Docker and Git.
 The 2026-12-04 amendment adds delivery step 7, which corrects what an audit found in the finished parts. It adds no
 new command or page. The reasons are in [research.md](research.md), section 12.
 
+The 2026-12-06 amendment adds two more fixes to step 7 from a second audit. It adds no new file. The reasons are in
+[research.md](research.md), section 13.
+
 ## Technical Context
 
 **Language/Version**: Markdown, one JSON settings file, one Dockerfile and one Compose file
@@ -129,6 +132,8 @@ AGENTS.md                    # New: points people and assistants who change this
    - "Accepted by": ask for role and date in the six templates, `starter/AGENTS.md` and `docs/setup.md`. Make the
      rule about names the same in `starter/AGENTS.md` and `docs/tools.md`.
    - `docs/tools.md`: list all the tools in the container.
+   - Second audit (FR-008, FR-013): `new-project.sh` stops before the copy when Git cannot make a commit.
+     `starter/.claude/settings.json` asks before a push, a pull request or a comment.
 8. **Connections** (US4; FR-008, FR-012): document each one in `docs/tools.md`, with only the steps to connect and
    remove it in `docs/setup.md`. Tests that send or create anything need
    the owner's approval and a test account or repository.

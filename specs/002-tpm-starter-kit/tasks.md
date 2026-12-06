@@ -22,12 +22,12 @@ fictional material.
 - Paths are relative to the repository root. `data-model.md`, `research.md`, `quickstart.md` and
   `contracts/skills.md` mean the files in `specs/002-tpm-starter-kit/`
 
-## Where this stands (2026-12-04)
+## Where this stands (2026-12-06)
 
-Pull request 2 is merged. An audit then found problems in the finished parts. T042 to T050 and T052 correct them on the branch
-`002-audit-fixes`, their checks passed, and the owner has read them. To continue:
+Pull requests 2 and 3 are merged. A second audit on 2026-12-06 found two more problems. T054, T055, T057 and T058 correct them on the branch
+`003-second-audit`, and their checks passed. To continue:
 
-1. Merge `002-audit-fixes`, then create a new branch from `main`.
+1. OWNER: read the change, then merge `003-second-audit` and create a new branch from `main`.
 2. Run `/speckit-implement T031-T032`. Neither needs the owner.
 3. OWNER: choose a test email account and a test GitHub repository for T033. Then do T034 to T037, and T053.
 4. OWNER: ask a TPM who has not seen the guide for T039. The same person can do T026 of the
@@ -120,6 +120,15 @@ The reasons and limits are in `research.md` section 12.
 
 - [X] T052 [US1] Create `new-project.sh` as "Setup script" in `research.md` section 12 says, use it in step 2 of `docs/setup.md`, and run check 26 in `specs/002-tpm-starter-kit/quickstart.md` (FR-013, FR-017)
 
+### Second audit fixes (2026-12-06)
+
+- [X] T054 [P] [US1] In `new-project.sh`, before the copy, stop with a message that shows the two `git config --global` commands when `git var GIT_AUTHOR_IDENT` fails. That command fails exactly when the first commit would, and today the half-made folder then blocks a second run. If `docker compose build` fails, say that it can be run again in the folder. Add to check 26 in `specs/002-tpm-starter-kit/quickstart.md`: run `GIT_AUTHOR_NAME= ./new-project.sh ../kit-script-check`, and expect it to stop before it makes a folder, on any machine (FR-013)
+- [X] T055 [P] [US1] In `starter/.claude/settings.json`, add `Bash(git push *)`, `Bash(gh pr create *)`, `Bash(gh pr comment *)` and `Bash(gh issue comment *)` to `Settings.permissions.ask` in `data-model.md`, and add them to the "GitHub" row of `Connection.Actions that need approval` in `data-model.md`. In that row, also name the GitHub MCP tools that create a pull request or a comment, which `research.md` section 9 uses for the tracker. T033 confirms their exact names. Today all of these can publish customer material without the approval that `starter/AGENTS.md` requires (FR-008)
+- [X] T057 [US1] After T054 and T055, add an assert to check 1 in `specs/002-tpm-starter-kit/quickstart.md` that the four commands from T055 are in `permissions.ask`. Then run checks 1 and 26, and fix what fails. Needs Docker running, but no sign-in
+  - Passed on 2026-12-06 on Linux, on the branch `003-second-audit`
+- [X] T058 [US1] Add `Bash(gh pr review *)` and `Bash(gh api *)` to `starter/.claude/settings.json`, so it matches the "GitHub" row of `Connection.Actions that need approval` and `Settings.permissions.ask` in `data-model.md`. Add both to the assert in check 1 of `specs/002-tpm-starter-kit/quickstart.md`, then run check 1 (FR-008)
+  - Passed on 2026-12-06 on Linux
+
 **Checkpoint**: A second cycle and a second customer are safe to start
 
 ---
@@ -162,8 +171,8 @@ The reasons and limits are in `research.md` section 12.
 invitation. A person is asked before each one leaves
 
 - [ ] T032 [US4] Add the connections to `docs/tools.md` (FR-012): Fathom, Google Drive, Gmail, Google Calendar and GitHub Issues, each with `Connection.purpose`, `Connection.what it can read`, `Connection.what it can send`, `Connection.when not to use it`, `Connection.example`, `Connection.version or date checked` and `Connection.source` from `data-model.md`. Put only the steps to connect and remove each one in `docs/setup.md` (FR-013), which keeps to 1,000 words (SC-006). Follow `research.md` sections 9 and 10, including a token limited to one repository and kept in `Container.Storage` from `data-model.md`. All commands run in the container
-- [ ] T033 [US4] OWNER: approve the test accounts and a test repository, then run checks 14 to 16 in `quickstart.md` with the assistant. Record the results in `specs/002-tpm-starter-kit/quickstart.md` (SC-004)
-- [ ] T034 [US4] Correct `starter/.claude/settings.json`, `docs/tools.md` and `docs/setup.md` from the results of T033. If a second sprint's tasks are skipped, document one tested way around it. Mark any connection that was not tested
+- [ ] T033 [US4] OWNER: approve the test accounts and a test repository, then run checks 14 to 16 in `quickstart.md` with the assistant. Also confirm that a plain `git push`, with no arguments, asks first, record whether `git -C <folder> push` asks, and record the names of the GitHub MCP tools from T055. Record the results in `specs/002-tpm-starter-kit/quickstart.md` (SC-004)
+- [ ] T034 [US4] Correct `starter/.claude/settings.json`, `docs/tools.md` and `docs/setup.md` from the results of T033. Add the GitHub MCP tools that T033 confirmed to `permissions.ask`. If a second sprint's tasks are skipped, document one tested way around it. Mark any connection that was not tested
 
 **Checkpoint**: All four stories work
 
@@ -178,7 +187,7 @@ invitation. A person is asked before each one leaves
   - Done for pull request 2. Changes from the tasks that are still open need their own reading before merge
 - [X] T051 OWNER: read the changes from T042 to T050 and T052 in `new-project.sh`, `starter/`, `docs/` and `specs/002-tpm-starter-kit/` before merge, as the constitution requires
   - Done on 2026-12-04 for the branch `002-audit-fixes`
-- [ ] T053 OWNER: read the changes from T031 to T037 in `starter/`, `docs/` and `specs/002-tpm-starter-kit/` before merge, as the constitution requires
+- [ ] T053 OWNER: read the changes from T031 to T037 and T054, T055, T057 and T058 in `starter/`, `docs/` and `specs/002-tpm-starter-kit/` before merge, as the constitution requires
 - [ ] T039 OWNER: ask a TPM to follow `docs/setup.md`, and record the time to a first draft in `specs/002-tpm-starter-kit/quickstart.md` (SC-001)
 
 ---
@@ -188,12 +197,14 @@ invitation. A person is asked before each one leaves
 ```text
 T001-T030, T038, T040, T041 (done)
     └── Audit fixes: T042-T046, T048 → T047 → T049 → T050 (owner), T052 → T051 (owner)
-            ├── US3: T031
-            └── US4: T032 → T033 (owner) → T034
+            └── Second audit: T054, T055 → T057 → T058
+                    ├── US3: T031
+                    └── US4: T032 → T033 (owner) → T034
 All stories → T035-T037 → T053, T039 (owner)
 ```
 
-- **The audit fixes come before T031 and T032**, because all three change the setup steps.
+- **The audit fixes come before T031 and T032**, because all three change the setup steps. T055 and T032 both change
+  the connection table.
 - **The Docker tasks come first.** The other stories add setup steps, and those must already use the container.
 - **US2** needs the rewritten tools page from T023, because it changes the same file.
 - **US3** needs the sign-in from T024 for T030, and the page from T022 for T031.
@@ -205,14 +216,14 @@ All stories → T035-T037 → T053, T039 (owner)
 ## Parallel Examples
 
 - **Docker**: T017 to T020 change different files.
-- **Audit fixes**: T042 to T046 and T048 change different files.
+- **Audit fixes**: T042 to T046 and T048 change different files. So do T054 and T055.
 - **US2 and US3**: T025 and T028 change different files.
 - **US4**: none. Its tasks depend on each other.
 
 ## Implementation Strategy
 
 1. **MVP**: T001 to T024, T040 and T041. A TPM can draft all four phase documents with only Docker and Git on the machine.
-2. **Audit fixes**: T042 to T050. They protect customer data and feedback, so they come before new work.
+2. **Audit fixes**: T042 to T050, then T054, T055, T057 and T058. They protect customer data and feedback, so they come before new work.
 3. **Models**: T025 to T027 (done).
 4. **Meeting notes**: T028 to T031.
 5. **Connections**: T032 to T034. They carry the most risk to customer data, so they come last.

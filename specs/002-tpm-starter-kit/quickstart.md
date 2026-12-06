@@ -23,6 +23,7 @@ Run these in that shell.
    assert set(s) <= {'\$schema', 'permissions', 'enabledPlugins'}, set(s)
    assert set(s['enabledPlugins']) == {'caveman@caveman', 'ponytail@ponytail'}
    assert set(s['permissions']) == {'deny', 'ask'}
+   assert {'Bash(git push *)', 'Bash(gh pr create *)', 'Bash(gh pr comment *)', 'Bash(gh issue comment *)', 'Bash(gh pr review *)', 'Bash(gh api *)'} <= set(s['permissions']['ask'])
    print('ok')"
    ```
 
@@ -108,7 +109,9 @@ Run these in a test copy with fictional documents. The rules are in [contracts/s
     ```
 
 26. Run `./new-project.sh ../kit-script-check` from the repository root, twice. Expect the first run to make a folder
-    with one commit, no `.env` in Git and a built container. Expect the second to stop and change nothing.
+    with one commit, no `.env` in Git and a built container. Expect the second to stop and change nothing. Then run
+    `GIT_AUTHOR_NAME= ./new-project.sh ../kit-identity-check`. Expect it to stop with the two `git config` lines and
+    make no folder.
 
 ## Connection checks
 

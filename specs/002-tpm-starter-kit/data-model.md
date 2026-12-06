@@ -74,7 +74,7 @@ source.
 | Google Drive | Read a named document, save an accepted one | `share_file` |
 | Gmail | Draft a status update | `send_message`, `reply`, `forward` |
 | Google Calendar | Prepare the Bet and the sprint review | `create_event`, `update_event`, `delete_event`, `respond_to_event` |
-| GitHub Issues | Send accepted tasks to the tracker | `issue_write`, `gh issue create` |
+| GitHub | Send accepted tasks to the tracker, and publish code or comments | `issue_write`, `gh issue create`, `gh issue comment`, `gh pr create`, `gh pr comment`, `gh pr review`, `gh api`, `git push`, and the GitHub MCP tools that create a pull request or a comment |
 
 The entries are in `docs/tools.md`. `docs/setup.md` has only the steps to connect and remove them.
 

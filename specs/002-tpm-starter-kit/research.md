@@ -207,6 +207,32 @@ their checks on Linux the same day, with the two changed commands run in a signe
   `docs/tools.md` already uses that format.
 - **Alternatives considered**: A higher word limit makes the first setup longer for people with no connections.
 
+## 13. Corrections from the second audit
+
+An audit on 2026-12-06 found two more problems.
+
+### Git identity before the copy
+
+- **Decision**: `new-project.sh` runs `git var GIT_AUTHOR_IDENT` before it copies anything, and stops with the two
+  commands that set a name and an email. That command fails exactly when a commit would. Checking only the email
+  misses a missing name, and stops people whose email Git can guess.
+- **Rationale**: Without them the first commit fails after the folder exists, and the script then refuses a second
+  run. Many TPMs have never set them.
+- **Alternatives considered**: Committing with a fixed author would hide who made the project. Deleting the folder
+  on failure risks deleting the wrong folder.
+
+### Approval before publishing with Git
+
+- **Decision**: `git push`, `gh pr create`, `gh pr comment`, `gh pr review`, `gh issue comment` and `gh api` are in
+  `permissions.ask`, with the GitHub MCP tools that create a pull request or a comment. The owner chose this on
+  2026-12-06 (FR-008).
+- **Rationale**: `starter/AGENTS.md` says nothing is published without a person's approval. An `ask` rule still
+  applies after someone allows `git` or `gh` for the session.
+- **Limits**: A rule matches the start of a command, so a form such as `git -C <folder> push` is not covered. The
+  settings are a safety net, as `docs/setup.md` says. `gh api` also reads, but the default mode asks before a
+  command anyway, so asking costs little.
+- **Alternatives considered**: Only `git push` would leave comments, which also publish, without a check.
+
 ## Open items
 
 No clarification is open. The task ID risk in section 9 needs a test during implementation.

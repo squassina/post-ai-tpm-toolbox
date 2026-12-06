@@ -18,7 +18,13 @@
       "mcp__claude_ai_Google_Calendar__respond_to_event",
       "mcp__claude_ai_Google_Drive__share_file",
       "mcp__github__issue_write",
-      "Bash(gh issue create *)"
+      "Bash(gh issue create *)",
+      "Bash(gh issue comment *)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr comment *)",
+      "Bash(gh pr review *)",
+      "Bash(gh api *)",
+      "Bash(git push *)"
     ]
   },
   "enabledPlugins": {

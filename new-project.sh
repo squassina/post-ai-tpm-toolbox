@@ -11,6 +11,14 @@ if [ -e "$1" ]; then
   exit 1
 fi
 
+# The first commit needs a name and an email. Without them it would fail after the folder exists.
+if ! git var GIT_AUTHOR_IDENT >/dev/null 2>&1; then
+  echo "Git needs your name and email first. Run these, then run this script again:" >&2
+  echo "  git config --global user.name \"Your Name\"" >&2
+  echo "  git config --global user.email \"you@example.com\"" >&2
+  exit 1
+fi
+
 cp -r -- "$(dirname -- "$0")/starter" "$1"
 # An exported CDPATH could lead to another project with the same folder name.
 CDPATH= cd -- "$1"
@@ -22,7 +30,7 @@ echo "HOST_UID=$(id -u)" >> .env
 git init -q
 git add -A
 git commit -qm "Add starter kit"
-docker compose build
+docker compose build || { echo "The build failed. Fix the cause, then run \"docker compose build\" in $(pwd)." >&2; exit 1; }
 
 echo
 echo "Project ready in $(pwd)"

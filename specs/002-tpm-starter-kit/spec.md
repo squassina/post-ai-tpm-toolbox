@@ -29,6 +29,11 @@
 - Q: What does a person write in "Accepted by"? → A: Their role and the date, not their name. Later commands
   send the document to the AI provider.
 
+### Session 2026-12-06
+
+- Q: Does a person's approval also cover publishing with Git, such as a push, a pull request or a comment? → A: Yes.
+  `git push`, `gh pr create`, `gh pr comment` and `gh issue comment` need approval.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Draft phase documents from a ready project folder (Priority: P1)
@@ -145,7 +150,7 @@ and prepare a Bet invitation.
 - **FR-007**: The kit MUST carry the data rules, and MUST block the assistant's file tools from common
   credential files by default.
 - **FR-008**: The kit MUST require a person's approval before the covered connections send, share,
-  invite or create tracker items.
+  invite or create tracker items, and before Git pushes, opens a pull request or comments on an issue or pull request.
 - **FR-009**: The container MUST come with spec-kit, caveman and ponytail at fixed versions, ready in the first
   session. The caveman and ponytail modes MUST stay off until a person asks, and the setup page MUST
   give one command to turn off each add-on.
