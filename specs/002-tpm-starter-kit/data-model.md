@@ -80,6 +80,8 @@ source.
 
 The entries are in `docs/tools.md`. `docs/setup.md` has only the steps to connect and remove them.
 
+`check.py` reads the Google rows of this table, and fails when a tool in them can run without a question.
+
 ## Model choice
 
 Fields: kind of work, starting model, sign to change it. The values are in [research.md](research.md),

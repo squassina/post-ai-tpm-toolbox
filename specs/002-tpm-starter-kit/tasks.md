@@ -26,10 +26,11 @@ fictional material.
 
 Pull requests 2 to 6 are merged. A second audit on 2026-12-06 found two more problems. T054, T055, T057 and T058
 corrected them. Pull request 4 added T031, T032, T060 and T061 on 2026-12-25. Pull request 5 made
-Docker optional (T062 to T066). Pull request 6 added T033 to T037, with the test results in `quickstart.md`. Only T039
-is open. To continue:
+Docker optional (T062 to T066). Pull request 6 added T033 to T037, with the test results in `quickstart.md`. T067
+added automatic checks on the branch `007-automatic-checks`. To continue:
 
-1. OWNER: ask a TPM who has not seen the guide for T039. The same person can do T026 of the
+1. OWNER: read and merge T067, then make the check required on `main` (T068).
+2. OWNER: ask a TPM who has not seen the guide for T039. The same person can do T026 of the
    [first feature](../001-post-ai-tpm-guide/tasks.md), if they do it before T039. T025 there is also open.
 
 Not tested: macOS, Windows and ARM machines.
@@ -201,6 +202,8 @@ invitation. A person is asked before each one leaves
   - Done on 2026-12-06 for T054 to T058 on the branch `003-second-audit`. T059 covers T031 to T037
 - [X] T059 OWNER: read the changes from T031 to T037 and T060 to T066 in `starter/`, `docs/`, `.specify/memory/constitution.md` and `specs/002-tpm-starter-kit/` before merge, as the constitution requires
   - Done on 2026-12-25 for pull requests 4, 5 and 6
+- [X] T067 Replace the automatic checks in both `quickstart.md` files with `check.py`, and run it on every pull request with `.github/workflows/check.yml`. Compare who accepts each document, test the approval rules, compare versions with the Dockerfile, and compare the text that every skill and template repeats. Correct the caveman version in `docs/tools.md` (SC-005, FR-008, FR-018)
+- [ ] T068 OWNER: read the changes from T067, then make the check required on `main`
 - [ ] T039 OWNER: ask a TPM to follow `docs/setup.md`, and record the time to a first draft in `specs/002-tpm-starter-kit/quickstart.md` (SC-001)
 
 ---

@@ -5,35 +5,8 @@ checks also need a GitHub preview.
 
 ## Automatic checks
 
-1. Word count. Expect 2,000 or less:
-
-   ```bash
-   wc -w README.md
-   ```
-
-2. Web links. Expect no output:
-
-   ```bash
-   grep -ohE 'https?://[^) >"]+' README.md docs/*.md history.md | tr -d '`' | sort -u |
-   while read -r u; do
-     c=$(curl -sL -m 20 -o /dev/null -w '%{http_code}' "$u")
-     [ "$c" = 200 ] || echo "$c $u"
-   done
-   ```
-
-   `history.md` quotes the original dead `SPRINT-STRUCTURE` link. That one 404 is expected.
-
-3. Local links. Expect no output:
-
-   ```bash
-   python3 - <<'PY'
-   import re, pathlib
-   for f in [pathlib.Path("README.md"), pathlib.Path("history.md"), *pathlib.Path("docs").glob("*.md")]:
-       for t in re.findall(r"\]\((?!https?:|#)([^)#\s]+)", f.read_text()):
-           if not (f.parent / t).exists():
-               print(f, t)
-   PY
-   ```
+Run `python3 check.py`, as the root [AGENTS.md](../../AGENTS.md) shows. Expect `ok`. It covers the word count and all
+links.
 
 ## Reading checks
 

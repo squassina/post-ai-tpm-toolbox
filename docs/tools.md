@@ -133,7 +133,7 @@ A Claude Code add-on that makes answers short and puts the answer first.
   those for short answers.
 - **Good to know**: its author reports only a small median saving over simply asking the AI to be
   concise. Try that first.
-- **Checked with**: caveman 4.2.0 in use, and the installation and documentation of 5.1.0
+- **Checked with**: caveman 5.1.0, its documentation, and installing it and turning it off in the container
 - **Source**: [repository](https://github.com/JuliusBrussee/caveman)
 
 ## ponytail
