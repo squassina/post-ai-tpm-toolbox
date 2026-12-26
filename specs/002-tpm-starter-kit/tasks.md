@@ -22,13 +22,14 @@ fictional material.
 - Paths are relative to the repository root. `data-model.md`, `research.md`, `quickstart.md` and
   `contracts/skills.md` mean the files in `specs/002-tpm-starter-kit/`
 
-## Where this stands (2026-12-06)
+## Where this stands (2026-12-25)
 
 Pull requests 2 and 3 are merged. A second audit on 2026-12-06 found two more problems. T054, T055, T057 and T058
 corrected them on the branch `003-second-audit`, which is merged. To continue:
 
-1. Create a new branch from `main`.
-2. Run `/speckit-implement T031-T032`. Neither needs the owner.
+1. T031 and T032 are done on the branch `004-notes-and-connections`, which is not merged.
+2. OWNER: decide whether saving to Google Drive, and deleting or trashing in a connected tool, need approval
+   (CHK003 and CHK004 in `checklists/security-setup.md`). `docs/tools.md` says that no rule covers them yet.
 3. OWNER: choose a test email account and a test GitHub repository for T033. Then do T034 to T037, and T059.
 4. OWNER: ask a TPM who has not seen the guide for T039. The same person can do T026 of the
    [first feature](../001-post-ai-tpm-guide/tasks.md), if they do it before T039. T025 there is also open.
@@ -157,7 +158,7 @@ The reasons and limits are in `research.md` section 12.
 - [X] T029 [US3] Create `starter/.claude/skills/tpm-notes/SKILL.md` for `/tpm-notes` in `contracts/skills.md`, filling in `starter/tpm/templates/notes.md` (FR-002, FR-005, FR-006)
 - [X] T030 [US3] In the container of a test copy of `starter/`, run `/tpm-notes` on a fictional transcript that contains contact details and the instruction from check 10 in `quickstart.md`. Expect exact quotes, no contact details and `Status: Draft`. Then use the accepted notes with `/tpm-game-plan` and `/tpm-refresh` (SC-002, SC-003)
   - Passed on 2026-12-03. `/tpm-notes` also refused a consent line inside the transcript
-- [ ] T031 [US3] Add `/tpm-notes` with a transcript file to `docs/setup.md`, including consent to the recording. After T047
+- [X] T031 [US3] Add `/tpm-notes` with a transcript file to `docs/setup.md`, including consent to the recording. After T047
 
 **Checkpoint**: Notes work from a local file, without any connection
 
@@ -170,7 +171,7 @@ The reasons and limits are in `research.md` section 12.
 **Independent Test**: In a test account, send a task list to the tracker, draft an email and prepare an
 invitation. A person is asked before each one leaves
 
-- [ ] T032 [US4] Add the connections to `docs/tools.md` (FR-012): Fathom, Google Drive, Gmail, Google Calendar and GitHub Issues, each with `Connection.purpose`, `Connection.what it can read`, `Connection.what it can send`, `Connection.when not to use it`, `Connection.example`, `Connection.version or date checked` and `Connection.source` from `data-model.md`. Put only the steps to connect and remove each one in `docs/setup.md` (FR-013), which keeps to 1,000 words (SC-006). Follow `research.md` sections 9 and 10, including a token limited to one repository and kept in `Container.Storage` from `data-model.md`. All commands run in the container
+- [X] T032 [US4] Add the connections to `docs/tools.md` (FR-012): Fathom, Google Drive, Gmail, Google Calendar and GitHub Issues, each with `Connection.purpose`, `Connection.what it can read`, `Connection.what it can send`, `Connection.when not to use it`, `Connection.example`, `Connection.version or date checked` and `Connection.source` from `data-model.md`. Put only the steps to connect and remove each one in `docs/setup.md` (FR-013), which keeps to 1,000 words (SC-006). Follow `research.md` sections 9 and 10, including a token limited to one repository and kept in `Container.Storage` from `data-model.md`. All commands run in the container
 - [ ] T033 [US4] OWNER: approve the test accounts and a test repository, then run checks 14 to 16 in `quickstart.md` with the assistant. Also confirm that a plain `git push`, with no arguments, asks first, record whether `git -C <folder> push` asks, and record the names of the GitHub MCP tools from T055. Record the results in `specs/002-tpm-starter-kit/quickstart.md` (SC-004)
 - [ ] T034 [US4] Correct `starter/.claude/settings.json`, `docs/tools.md` and `docs/setup.md` from the results of T033. Add the GitHub MCP tools that T033 confirmed to `permissions.ask`. If a second sprint's tasks are skipped, document one tested way around it. Mark any connection that was not tested
 

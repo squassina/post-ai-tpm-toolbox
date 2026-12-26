@@ -53,12 +53,20 @@ Without AI, copy only `starter/tpm/templates/` and fill in the templates yoursel
 
 | Phase | Command | It drafts |
 | --- | --- | --- |
+| After a call | `/tpm-notes call.txt` | Notes with quotes |
 | Game Plan | `/tpm-game-plan request.md` | Three design options, risks and open questions |
 | Shape | `/tpm-shape` and the need | One pitch |
 | Bet | `/tpm-bet` | A comparison of the accepted pitches |
 | Refresh | `/tpm-refresh feedback.md` | Themes with quotes, and changes to try |
 
 For a Spike, fill in `tpm/templates/spike.md`. After the Bet, see [From bet to sprint](sprint-with-ai.md).
+
+### Notes from a call
+
+1. Ask every participant to agree before you record. If anyone refuses, do not use the transcript.
+2. Save it as `call.txt` in the project folder, then run `/tpm-notes call.txt`. It asks whether
+   everyone agreed before it opens the file.
+3. Review and accept the notes in `tpm/notes/`. The other commands can then use them.
 
 ## Good to know
 
@@ -97,6 +105,22 @@ To turn one off, put `docker compose run --rm claude` before the command:
 | ponytail | `claude plugin disable ponytail@ponytail --scope local` |
 
 Keep the `.specify/` folder after you remove spec-kit. Without it, the next start adds the commands again.
+
+## Connections
+
+Optional. Read [what each one can see and send](tools.md#connections) first.
+
+- **Fathom, Google Drive, Gmail and Google Calendar**: connect or disconnect them at
+  `claude.ai/customize/connectors`, then restart Claude Code. `/mcp` turns one off for this project only.
+- **GitHub Issues**: create a
+  [fine-grained token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
+  for this repository only, with "Issues: read and write". Run this, paste the token and press Enter:
+
+  ```bash
+  docker compose run --rm claude bash -c 'read -rsp "Token: " T && claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer $T"'
+  ```
+
+  To remove it, run `docker compose run --rm claude claude mcp remove github`. Delete the token on GitHub.
 
 ## Update or remove
 

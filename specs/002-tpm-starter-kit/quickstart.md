@@ -40,7 +40,8 @@ Run these in that shell.
    ```
 
 4. Run the link checks in the [first quickstart](../001-post-ai-tpm-guide/quickstart.md), and include the
-   Markdown files in `starter/`.
+   Markdown files in `starter/`. `https://api.githubcopilot.com/mcp/` in `docs/setup.md` is a server address, not a
+   page, so an error code for it is expected.
 
 ## Kit checks
 
