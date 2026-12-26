@@ -1,9 +1,9 @@
 # Tools and data rules
 
 The [process](../README.md) works with any AI assistant, or with none. This page covers four tools I
-use with it, the connections to other services, when each one helps, and what you may share with them.
+use with it, some optional extra skills, the connections to other services, when each one helps, and what you may share with them.
 
-**These products are suggestions, not requirements.** They are the ones I use. Use whatever your team and
+**These products are suggestions, not requirements.** Apart from the extra skills, they are the ones I use. Use whatever your team and
 customer already have, such as another assistant, tracker, email service or meeting recorder. The process, the
 templates and the data rules stay the same. If you change one:
 
@@ -20,6 +20,7 @@ For another AI assistant, see [If you use another assistant](#if-you-use-another
 | Turn an approved bet into a specification, plan and tasks | spec-kit |
 | Get short answers while you work | caveman |
 | Keep AI-written code small, or find problems in a codebase | ponytail |
+| Ask a customer in writing, test an idea or a pitch, or build a quick prototype | An [extra skill](#extra-skills) |
 | Use a call transcript, a shared document, email, a calendar or an issue tracker | A [connection](#connections) |
 | Negotiate scope, give bad news or make a commitment | No tool. Talk to the person |
 
@@ -158,6 +159,77 @@ change or a whole project.
   turned off, and a name can be the first thing you typed.
 - **Checked with**: ponytail 5.3.3
 - **Source**: [repository](https://github.com/DietrichGebert/ponytail)
+
+## Extra skills
+
+Four skills by other people that fill gaps in the starter kit. All are optional, and the kit does not include them. Run
+the install line in your project folder. It needs Node.js 22.20 or later. For Claude Code, add `-a claude-code` at the end.
+
+**They do not know the kit's rules.** They do not check the agreement line in `AGENTS.md`, use its templates or mark
+their output as `Draft`. Check the agreement yourself first, and copy only what you accept into the phase document. The
+installer gets the newest version, so read a skill before you install or update it.
+
+### to-questionnaire
+
+- **Problem it solves**: only the customer can answer your open questions, and you cannot meet soon.
+- **Use it when**: a Game Plan has open questions for one person.
+- **Do not use it when**: the answer needs a negotiation. Talk to the person.
+- **Example**: `npx skills add mattpocock/skills --skill to-questionnaire`, then:
+
+  ```text
+  /to-questionnaire the open questions in tpm/game-plan.md
+  ```
+
+  It writes a file and sends nothing. Use roles instead of names, and read it before you send it.
+- **License and source**: MIT, [skill](https://github.com/mattpocock/skills/tree/main/skills/productivity/to-questionnaire)
+
+### grill-me
+
+- **Problem it solves**: a pitch hides assumptions that nobody has said aloud.
+- **Use it when**: you have a draft pitch and time to answer several rounds of questions.
+- **Do not use it when**: the customer must decide. It recommends an answer to each question, and "yes" accepts it.
+- **Example**: `npx skills add mattpocock/skills --skill grill-me grilling`, then the command below. It needs both skills.
+
+  ```text
+  /grill-me tpm/pitches/reminders.md
+  ```
+
+- **License and source**: MIT, [skill](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me)
+
+### pre-mortem
+
+- **Problem it solves**: a plan looks good because nobody asked how it could fail.
+- **Use it when**: you prepare a Bet and want to compare real risks with overblown ones.
+- **Do not use it when**: you want a decision. It also assumes a product launch in 14 days, so tell it about your two-week
+  Build Sprint instead.
+- **Example**: `npx skills add phuryn/pm-skills --skill pre-mortem`, then:
+
+  ```text
+  /pre-mortem tpm/pitches/reminders.md. This is a two-week sprint, not a launch. Do not search the web.
+  ```
+
+  Without the last sentence it may search the web, which can put customer details in a search.
+- **License and source**: MIT, [skill](https://github.com/phuryn/pm-skills/tree/main/pm-execution/skills/pre-mortem)
+
+### prototype
+
+- **Problem it solves**: a discussion cannot settle how something should work or look.
+- **Use it when**: the Devs run a Spike with one clear question.
+- **Do not use it when**: you need code to keep. It has no tests and little error handling on purpose.
+- **Example**: `npx skills add mattpocock/skills --skill prototype`, then:
+
+  ```text
+  /prototype Can a volunteer renew a loan in two steps? Use made-up data.
+  ```
+
+- **License and source**: MIT, [skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/prototype)
+
+**For all four**
+
+- **Data**: they run through your AI assistant, so the same data goes to the same provider. The installer sends anonymous
+  usage data. To stop that, put `DISABLE_TELEMETRY=1` in front of `npx`.
+- **Checked with**: the text of each skill, its license and its installation, on 2026-12-25. Not tested on a real task.
+- **Remove one**: `npx skills remove prototype`, with the name of the skill.
 
 ## Connections
 
