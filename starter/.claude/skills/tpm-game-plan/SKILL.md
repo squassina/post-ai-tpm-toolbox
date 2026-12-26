@@ -10,8 +10,8 @@ disable-model-invocation: true
 Customer request: $ARGUMENTS
 
 1. Read `AGENTS.md` alone, and wait for the result. Open no other file in the same step, because opening
-   a file already shares it with the AI provider. If the agreement line does not say "yes", stop here and
-   ask. Otherwise follow the data rules and "How drafts work" in every step below.
+   a file already shares it with the AI provider. If the file is missing, stop here and tell the user to run
+   `/tpm-setup`. If the agreement line does not say "yes", stop here and ask. Otherwise follow the data rules and "How drafts work" in every step below.
 2. Read the request. If there is none, stop and ask for it. Also read the notes in `tpm/notes/` whose
    status is `Accepted`.
 3. Write `tpm/game-plan.md` from `tpm/templates/game-plan.md`:

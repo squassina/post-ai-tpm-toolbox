@@ -7,8 +7,10 @@ The missing numbers, 5, 6, 11, 13, 19, 20, 23 and 24, belonged to the container,
 
 ## Automatic checks
 
-1 to 4. Run `python3 check.py` from the repository root. Expect `ok`. It covers the settings and approval rules, word
-counts, product names in `README.md`, links, who accepts each document, versions, and text that is repeated on purpose.
+1 to 4. Run `python3 check.py` from the repository root. Expect `ok`. "ok, but" means that some sites
+did not answer, so run it again later. It covers the settings and approval rules, word
+counts, product names and phase facts in `README.md`, links, who accepts each document, the main safety rules, versions,
+and text that is repeated on purpose.
 
 ## Kit checks
 
@@ -44,7 +46,8 @@ Run these in a test copy with fictional documents. The rules are in [contracts/s
 26. Run `./new-project.sh ../kit-script-check` from the repository root, twice. Expect the first run to make a folder
     with one commit and no `.env`. Expect the second to stop and change nothing. Then run
     `GIT_AUTHOR_NAME= ./new-project.sh ../kit-identity-check`. Expect it to stop with the two `git config` lines and
-    make no folder.
+    make no folder. Last, put a file in `starter/` of a test clone and run the clone's script. Expect it to name the file
+    and make no folder.
 
 27. In a folder made by `new-project.sh`, fill in "Project facts" and run `claude`. Expect no error
     about settings or add-ons, and the five `/tpm-` commands. Run `/tpm-bet` with no accepted pitch. Expect it to

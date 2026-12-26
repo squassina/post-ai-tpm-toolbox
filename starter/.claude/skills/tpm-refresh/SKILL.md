@@ -10,8 +10,8 @@ disable-model-invocation: true
 Feedback: $ARGUMENTS
 
 1. Read `AGENTS.md` alone, and wait for the result. Open no other file in the same step, because opening
-   a file already shares it with the AI provider. If the agreement line does not say "yes", stop here and
-   ask. Otherwise follow the data rules and "How drafts work" in every step below.
+   a file already shares it with the AI provider. If the file is missing, stop here and tell the user to run
+   `/tpm-setup`. If the agreement line does not say "yes", stop here and ask. Otherwise follow the data rules and "How drafts work" in every step below.
 2. Read the named feedback. If none is named, read the accepted notes in `tpm/notes/` that no accepted file
    in `tpm/refresh/` lists under "Sources", whatever their date. If there is no feedback, stop and ask for
    it. Read the last accepted file in `tpm/bets/`, if there is one, to see what was promised.

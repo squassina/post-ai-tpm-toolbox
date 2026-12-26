@@ -30,7 +30,7 @@ Docker optional (T062 to T066). Pull request 6 added T033 to T037, with the test
 request 7 added automatic checks (T067). Pull request 8 removed the container (T069), so earlier tasks
 about Docker are history. To continue:
 
-1. OWNER: read the changes from T067. The GitHub workflow is off for now. Turn it on before you make the check required
+1. OWNER: read and merge T071 and T073 (T072), and read the changes from T067. The GitHub workflow is off for now. Turn it on before you make the check required
    on `main` (T068), or every pull request is blocked.
 2. OWNER: ask a TPM who has not seen the guide for T039. The same person can do T026 of the
    [first feature](../001-post-ai-tpm-guide/tasks.md), if they do it before T039. T025 there is also open.
@@ -209,6 +209,9 @@ invitation. A person is asked before each one leaves
 - [X] T069 Remove the container: delete `starter/compose.yaml` and `starter/.docker/`, take them out of `new-project.sh`, `starter/AGENTS.md`, `docs/`, `AGENTS.md`, `check.py` and `.github/workflows/check.yml`, and change principle VI in `.specify/memory/constitution.md` (FR-016 to FR-018)
 - [X] T070 OWNER: read the changes from T069 before merge, as the constitution requires
   - Done on 2026-12-25 for pull request 8
+- [X] T071 Close the gaps from the fresh audit: approval rules in `starter/.claude/settings.json`, credential patterns in `starter/.gitignore`, safety and phase checks in `check.py`, a stop in `new-project.sh` when `starter/` has other files, and old text in `docs/tools.md` and `data-model.md`. Make `check.py` read every Markdown file of the guide and count the links it could not check. Delete `checklists/security-setup.md`, which was for T054 to T057 (FR-007, FR-008, SC-005)
+- [X] T073 Add the one-line install to `README.md` and `docs/setup.md`, with `starter/.claude/skills/tpm-setup/SKILL.md` for the files that the installer does not copy (FR-002, FR-013)
+- [ ] T072 OWNER: read the changes from T071 and T073 before merge, as the constitution requires
 - [ ] T039 OWNER: ask a TPM to follow `docs/setup.md`, and record the time to a first draft in `specs/002-tpm-starter-kit/quickstart.md` (SC-001)
 
 ---

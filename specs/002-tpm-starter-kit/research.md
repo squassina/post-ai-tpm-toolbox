@@ -294,6 +294,28 @@ The results are in [quickstart.md](quickstart.md), under "Results of T033".
 - **Alternatives considered**: Claude Code's own sandbox lets commands read most files by default, and does not cover its
   file tools, so it is not a replacement.
 
+## 19. Gaps found by a fresh audit
+
+- **Decision**: Every `gh` command asks first (`Bash(gh *)`), with four more Drive tools and Gmail's `create_filter`.
+  `check.py` also requires the main safety rules and the phase facts in `README.md`. `new-project.sh` stops when
+  `starter/` has uncommitted files or changes. The owner chose this on 2026-12-25.
+- **Rationale**: `docs/tools.md` promised approval for every GitHub action that writes, but `gh pr merge` and others had
+  no rule. A list of the commands that write would miss new ones. Deleting a safety rule still gave `ok`.
+- **Limits**: A `gh` command that only reads also asks. The new rules were tested against the patterns, not in a live
+  session. `check.py` finds a deleted rule, not one that another sentence contradicts.
+
+## 20. One-line install
+
+- **Decision**: `npx skills add squassina/post-ai-tpm-toolbox --skill 'tpm-*'`, then `/tpm-setup`. The owner asked for the
+  one-line install on 2026-12-25.
+- **Rationale**: The installer copies only skill folders, but the commands need `AGENTS.md`, the templates and the approval
+  settings. `/tpm-setup` gets them from this repository, so there is no second copy to keep current.
+- **Tested** with version 1.12.2 of the installer: without `--skill` it offers only the `speckit-*` skills. A `skills/`
+  folder at the root hides the commands in `starter/`, so `tpm-setup` is beside them.
+- **Limits**: It needs Node.js, and the installer sends usage data unless `DISABLE_TELEMETRY=1` is set. The approval settings
+  load after a restart.
+- **Alternatives considered**: Copies of the templates in every skill would break "One Source per Fact".
+
 ## Open items
 
 No clarification is open. The task ID risk in section 9 is confirmed, and section 16 has the way around it.

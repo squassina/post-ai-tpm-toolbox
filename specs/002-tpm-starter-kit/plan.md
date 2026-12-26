@@ -41,7 +41,7 @@ The 2026-12-25 amendments made the container optional (step 10), then removed it
 approved on 2026-12-25. No third-party code in `starter/`. No container.
 `README.md` has at most 2,000 words and names no product. No customer data
 
-**Scale/Scope**: 14 kit files, one new page, three changed pages, one root instruction file
+**Scale/Scope**: 15 kit files, one new page, three changed pages, one root instruction file
 
 ## Constitution Check
 
@@ -84,6 +84,7 @@ starter/
 ├── .claude/
 │   ├── settings.json        # Credential file blocks and approval rules
 │   └── skills/
+│       ├── tpm-setup/SKILL.md   # Adds the kit files after a one-line install
 │       ├── tpm-notes/SKILL.md
 │       ├── tpm-game-plan/SKILL.md
 │       ├── tpm-shape/SKILL.md

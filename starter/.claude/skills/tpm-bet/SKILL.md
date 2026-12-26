@@ -10,8 +10,8 @@ disable-model-invocation: true
 Pitches: $ARGUMENTS
 
 1. Read `AGENTS.md` alone, and wait for the result. Open no other file in the same step, because opening
-   a file already shares it with the AI provider. If the agreement line does not say "yes", stop here and
-   ask. Otherwise follow the data rules and "How drafts work" in every step below.
+   a file already shares it with the AI provider. If the file is missing, stop here and tell the user to run
+   `/tpm-setup`. If the agreement line does not say "yes", stop here and ask. Otherwise follow the data rules and "How drafts work" in every step below.
 2. Read the named pitches. If none is named, read every pitch in `tpm/pitches/`, except those that an
    accepted file in `tpm/bets/` lists under "Sources". Use only pitches whose status is `Accepted`. Say
    which ones you left out and why. If none is left, stop and say so. Read `tpm/game-plan.md` for the goal.

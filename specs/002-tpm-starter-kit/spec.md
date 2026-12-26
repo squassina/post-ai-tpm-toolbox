@@ -44,6 +44,7 @@
   keep customers apart. The repository's own checks still run in it.
 - Q: Should the kit keep the optional container? → A: No. This replaces the answer above. A container does not make
   sense for a set of skills, so the kit has none, and the repository's checks need only Python 3.
+- Q: How does a reader install the commands? → A: With the one line that most skills have, shown in `README.md`.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -148,7 +149,8 @@ and prepare a Bet invitation.
 
 - **FR-001**: The repository MUST include a starter kit that works after it is copied into an empty
   folder, without the rest of the repository.
-- **FR-002**: The kit MUST include a command for Game Plan, Shape, Bet, Refresh and meeting notes.
+- **FR-002**: The kit MUST include a command for Game Plan, Shape, Bet, Refresh and meeting notes. The commands MUST
+  install with one line, and `/tpm-setup` MUST add the other kit files without replacing any.
 - **FR-003**: The kit MUST include a template for the game plan, spike findings, pitch, bet, refresh notes
   and meeting notes. Each MUST be usable without AI.
 - **FR-004**: Each draft MUST show its status and who must accept it. AI MUST NOT fill in an acceptance.
@@ -207,7 +209,8 @@ and prepare a Bet invitation.
 - Readers have Git and Claude Code. Installing them is out of scope.
 - Readers have their own assistant account. Prices and account creation are out of scope.
 - One folder holds one customer project.
-- The kit is copied, not installed. Updates are copied by hand. An installable plugin can come later.
+- The kit's files are copied into each project. `npx skills update` updates only the commands. The other files are updated by
+  hand.
 - The customer agreement has been checked before any material enters the folder.
 - The Spike and Build Sprint get no new command. The Dev Lead uses the spike template with the prompt
   in `README.md`, and the existing tools cover the Build Sprint.

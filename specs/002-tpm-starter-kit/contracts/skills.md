@@ -2,6 +2,7 @@
 
 | Command | Argument | Reads | Writes |
 | --- | --- | --- | --- |
+| `/tpm-setup` | None | Which kit files the folder has, then those that differ from the kit | The missing kit files |
 | `/tpm-notes` | Transcript file, or a named meeting | That transcript | One notes file |
 | `/tpm-game-plan` | Customer request, as text or file | Request, accepted notes | `tpm/game-plan.md` |
 | `/tpm-shape` | Need, as text or file | Game plan, accepted notes, spikes, refresh | One pitch |
@@ -10,7 +11,7 @@
 
 File names, fields and acceptance are in [data-model.md](../data-model.md).
 
-## Every command
+## Every command that drafts
 
 1. Uses the matching file in `tpm/templates/`.
 2. Checks `AGENTS.md` before it opens any other file. Stops and asks if it does not say that the agreement
@@ -26,6 +27,8 @@ File names, fields and acceptance are in [data-model.md](../data-model.md).
 
 ## Extra rules
 
+- `/tpm-setup`: drafts nothing. It replaces no file, names what an existing file lacks, and leaves "Project facts" to a
+  person.
 - `/tpm-notes`: every item has an exact quote. Contact details and unrelated personal remarks are left
   out. It asks whether the participants agreed to the recording before it
   opens the transcript.

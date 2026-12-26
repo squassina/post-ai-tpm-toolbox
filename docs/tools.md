@@ -69,7 +69,7 @@ Claude is an AI assistant. Claude Code is the version that works inside a projec
   ```
 
 - **Data**: your prompts and the files it reads are sent to the AI provider.
-- **Checked with**: Claude Code 2.1.335
+- **Checked with**: Claude Code 2.1.358
 - **Source**: [documentation](https://code.claude.com/docs/en/overview)
 
 ### Choosing a model
@@ -169,8 +169,9 @@ accepts a local file. [Set up a project](setup.md#connections) shows how to conn
   request.
 - **They need a claude.ai sign-in**, except GitHub. The other four do not load with an API key.
 - **What always asks you first in the starter kit**: sending, replying to, forwarding or trashing
-  email, creating, changing or answering events, saving, changing, sharing or trashing a Drive file, and every
-  GitHub action that writes, such as an issue, a comment or a merge.
+  email, creating a mail filter, creating, changing or answering events, and saving, changing, sharing, commenting on,
+  asking for access to or trashing a Drive file. On GitHub, every connection action that writes, `git push`, and every
+  command of GitHub's `gh` tool, even one that only reads.
 - **What has no such rule yet**: drafting or labeling email, marking it as spam, and deleting a draft. Claude Code
   normally asks before these too, but may not in auto mode or after you allow the tool.
 
@@ -267,7 +268,7 @@ This is what to expect:
 | `AGENTS.md` | Some assistants read it. If yours does not, paste it into the chat first |
 | Commands in `.claude/skills/` | May work if your assistant supports [Agent Skills](https://agentskills.io). If not, paste the steps |
 | `.claude/settings.json` | Does not work. **You lose the blocked files and the approval questions**, so set up the same limits in your assistant |
-| spec-kit | Supports other assistants. Replace `claude` in `--integration claude` |
+| spec-kit | Supports other assistants. Its own instructions show how to choose yours |
 
 ## Keeping this page current
 
