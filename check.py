@@ -155,22 +155,26 @@ def safety():
 
 def agents():
     page, template, board = "docs/build-with-agents.md", "template sprint-board", TEMPLATES.get("sprint-board", "")
-    for name, content, phrase in (
-            ("README.md", README, "a person reviews and merges every change"),
-            (page, AGENTS, "A person reviews and merges every change. Passing tests do not replace a review"),
-            (page, AGENTS, "Each agent task has one responsible Dev."),
-            (page, AGENTS, "confirm that the customer agreement allows AI on the code"),
-            (template, board, "The responsible Dev is always one person."),
-            (template, board, "**Accepted (people only)**: a person checked the result and merged it.")):
-        expect(phrase in " ".join(content.split()), f"{name}: {phrase!r} is missing. People answer for the work of agents (principle I). Restore it.")
+    people = "People answer for the work of agents (principle I)."
+    for name, content, phrase, reason in (
+            ("README.md", README, "a person reviews and merges every change", people),
+            (page, AGENTS, "A person reviews and merges every change. Passing tests do not replace a review", people),
+            (page, AGENTS, "Each agent task has one responsible Dev.", people),
+            (page, AGENTS, "confirm that the customer agreement allows AI on the code", "Without it, an agent opens code the customer did not agree to share."),
+            (template, board, "The responsible Dev is always one person.", people),
+            (template, board, "**Accepted (people only)**: a person checked the result and merged it.", people)):
+        expect(phrase in " ".join(content.split()), f"{name}: {phrase!r} is missing. {reason} Restore it.")
     for limit in ("May do without asking", "Must not do"):
-        rule = rf"^- \*\*{limit}\*\*: (.*?)$"
+        # Up to the next item or empty line, so that a second line cannot hide a difference.
+        rule = rf"^- \*\*{limit}\*\*: (.*?)(?=\n- |\n\s*\n|\Z)"
         expect(first(rule, AGENTS, page) == first(rule, board, template), f"{page} and the {template} give different limits after {limit!r}. Make both the same.")
     expect("| Task | Worker | Responsible Dev | Status | Result |" in board, f"{template}: the task table needs the columns Task, Worker, Responsible Dev, Status and Result.")
 
     tasks = re.findall(r"^> - (T\d+) ", text[Path("docs/sprint-with-ai.md")], re.M)
-    rows = re.findall(r"^\| (T\d+) \| ([^|]*) \| ([^|]*) \|", AGENTS, re.M)
-    expect(tasks and [task for task, _, _ in rows] == tasks, f"{page}: the example must list each task of docs/sprint-with-ai.md once, in order: {tasks}.")
+    expect(tasks, "docs/sprint-with-ai.md: the example has no task list with lines such as '> - T001 ...'. Restore it, or change check.py with it.")
+    # A cell can be empty, so that the message names the task.
+    rows = re.findall(r"^\| (T\d+) \| (?:([^|]*) )?\| (?:([^|]*) )?\|", AGENTS, re.M)
+    expect([task for task, _, _ in rows] == tasks, f"{page}: the example must list each task of docs/sprint-with-ai.md once, in order: {tasks}.")
     for task, worker, dev in rows:
         expect(re.fullmatch(r"Dev \d", dev), f"{page}: {task} has {dev!r} as responsible Dev. Name exactly one Dev, never an agent.")
         expect(worker == dev or re.fullmatch(r"Agent [A-Z]", worker), f"{page}: {task} has worker {worker!r}. Use one agent, or the responsible Dev.")
