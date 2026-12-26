@@ -255,6 +255,20 @@ An audit on 2026-12-06 found two more problems.
 - **Alternatives considered**: Removing the container would lose separation between customers and the environment for
   this repository's checks.
 
+## 16. Corrections from the connection test
+
+The results are in [quickstart.md](quickstart.md), under "Results of T033".
+
+- **Decision**: `permissions.ask` names Google tools for any server (`mcp__*__send_message`), GitHub tools by pattern
+  (`mcp__github__create_*`), and `git push` with options before it (`Bash(git * push*)`).
+- **Rationale**: The same Gmail tool is `mcp__claude_ai_Gmail__send_message` from claude.ai, and
+  `mcp__plugin_small-business_gmail__send_message` from a plugin. The old rules matched only the first. The GitHub
+  server has 19 tools that write, and the old rules covered one. This replaces the limit on `git -C` in section 13.
+- **Limits**: A tool with a new kind of name is not covered. `Bash(git * push*)` can also ask about a harmless command
+  that contains the word "push". The plugin names were not tested, because the test session did not load them.
+- **Task numbers**: The risk in section 9 is confirmed. The way around it is to continue the numbers from the last issue.
+- **Source**: [permission patterns](https://code.claude.com/docs/en/permissions)
+
 ## Open items
 
-No clarification is open. The task ID risk in section 9 needs a test during implementation.
+No clarification is open. The task ID risk in section 9 is confirmed, and section 16 has the way around it.

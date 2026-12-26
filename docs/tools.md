@@ -169,11 +169,10 @@ accepts a local file. [Set up a project](setup.md#connections) shows how to conn
   request.
 - **They need a claude.ai sign-in**, except GitHub. The other four do not load with an API key.
 - **What always asks you first in the starter kit**: sending, replying to, forwarding or trashing
-  email, creating, changing or answering events, saving, changing, sharing or trashing a Drive file, and creating
-  or changing an issue.
-- **What has no such rule yet**: drafting or labeling email, marking it as spam, deleting a draft, and
-  commenting on an issue through the GitHub connection. Claude Code normally asks before these too, but may
-  not in auto mode or after you allow the tool.
+  email, creating, changing or answering events, saving, changing, sharing or trashing a Drive file, and every
+  GitHub action that writes, such as an issue, a comment or a merge.
+- **What has no such rule yet**: drafting or labeling email, marking it as spam, and deleting a draft. Claude Code
+  normally asks before these too, but may not in auto mode or after you allow the tool.
 
 ### Fathom
 
@@ -198,7 +197,8 @@ accepts a local file. [Set up a project](setup.md#connections) shows how to conn
   Read only the Drive document "Tool library requirements". List its open questions with quotes.
   ```
 
-- **Checked with**: the documentation on 2026-12-25. Not tested with a real account yet
+- **Checked with**: the documentation, and that each action listed above asks first, on 2026-12-25. The action itself is
+  not tested yet
 - **Source**: [documentation](https://claude.com/docs/connectors/google/drive)
 
 ### Gmail
@@ -213,7 +213,8 @@ accepts a local file. [Set up a project](setup.md#connections) shows how to conn
   Draft a status email from tpm/refresh/2026-12-18.md for the customer. Save it as a draft. Do not send it.
   ```
 
-- **Checked with**: the documentation on 2026-12-25. Not tested with a real account yet
+- **Checked with**: the documentation, and that each action listed above asks first, on 2026-12-25. The action itself is
+  not tested yet
 - **Source**: [documentation](https://claude.com/docs/connectors/google/gmail)
 
 ### Google Calendar
@@ -229,7 +230,8 @@ accepts a local file. [Set up a project](setup.md#connections) shows how to conn
   Prepare a one-hour event called "Bet" for Tuesday at 10:00, with no guests. Show it to me before you create it.
   ```
 
-- **Checked with**: the documentation on 2026-12-25. Not tested with a real account yet
+- **Checked with**: the documentation, and that each action listed above asks first, on 2026-12-25. The action itself is
+  not tested yet
 - **Source**: [documentation](https://claude.com/docs/connectors/google/calendar)
 
 ### GitHub Issues
@@ -245,10 +247,11 @@ accepts a local file. [Set up a project](setup.md#connections) shows how to conn
   /speckit-github-taskstoissues
   ```
 
-- **Good to know**: it skips a task when an issue, open or closed, already has the same number. A second sprint
-  that starts again at `T001` can therefore lose tasks. Compare the issues with `tasks.md` afterwards.
-- **Checked with**: spec-kit's `github` extension 1.0.7. The steps to connect and remove it work with a made-up
-  token. Creating issues is not tested yet
+- **From the second sprint on, continue the task numbers.** The command skips a task when an issue, open or closed,
+  already has its number, and every new task list starts again at `T001`. If the last issue is `T012`, change the new
+  list to start at `T013` before you run the command. Then compare the issues with `tasks.md`.
+- **Checked with**: spec-kit's `github` extension 1.0.7. Tested on 2026-12-25 in a
+  private test repository: the first run created one issue per task, and the second created none
 - **Sources**: [extension](https://github.com/github/spec-kit/tree/v1.4.7/extensions/github) and
   [GitHub's server](https://github.com/github/github-mcp-server)
 
