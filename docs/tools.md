@@ -3,6 +3,15 @@
 The [process](../README.md) works with any AI assistant, or with none. This page covers four tools I
 use with it, the connections to other services, when each one helps, and what you may share with them.
 
+**These products are suggestions, not requirements.** They are the ones I use. Use whatever your team and
+customer already have, such as another assistant, tracker, email service or meeting recorder. The process, the
+templates and the data rules stay the same. If you change one:
+
+- Check what the new tool can read and send, and that the customer agreement allows it.
+- Set up its approval questions yourself. The rules in the starter kit work only for the products named here.
+
+For another AI assistant, see [If you use another assistant](#if-you-use-another-assistant).
+
 ## Which tool for which job
 
 | You want to | Use |
@@ -159,9 +168,10 @@ accepts a local file. [Set up a project](setup.md#connections) shows how to conn
   open, in every project where you use that Claude account. Name the exact meeting, file or customer in each
   request.
 - **They need a claude.ai sign-in**, except GitHub. The other four do not load with an API key.
-- **What always asks you first in the starter kit**: sending, replying to or forwarding email, changing
-  events, sharing a file, and creating or changing an issue.
-- **What has no such rule yet**: saving or trashing a Drive file, drafting, labeling or trashing email, and
+- **What always asks you first in the starter kit**: sending, replying to, forwarding or trashing
+  email, creating, changing or answering events, saving, changing, sharing or trashing a Drive file, and creating
+  or changing an issue.
+- **What has no such rule yet**: drafting or labeling email, marking it as spam, deleting a draft, and
   commenting on an issue through the GitHub connection. Claude Code normally asks before these too, but may
   not in auto mode or after you allow the tool.
 

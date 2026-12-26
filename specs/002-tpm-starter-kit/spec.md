@@ -34,6 +34,12 @@
 - Q: Does a person's approval also cover publishing with Git, such as a push, a pull request or a comment? → A: Yes.
   `git push`, `gh pr create`, `gh pr comment` and `gh issue comment` need approval.
 
+### Session 2026-12-25
+
+- Q: Do saving to Google Drive and trashing in a connected tool need approval? → A: Yes. This covers creating, copying,
+  changing and trashing a Drive file, and trashing email.
+- Q: Must a TPM use the products that the guide names? → A: No. They are suggestions, and the guide says so.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Draft phase documents from a ready project folder (Priority: P1)
@@ -150,7 +156,7 @@ and prepare a Bet invitation.
 - **FR-007**: The kit MUST carry the data rules, and MUST block the assistant's file tools from common
   credential files by default.
 - **FR-008**: The kit MUST require a person's approval before the covered connections send, share,
-  invite or create tracker items, and before Git pushes, opens a pull request or comments on an issue or pull request.
+  invite, create tracker items, save to the document store, or trash files or email, and before Git pushes, opens a pull request or comments on an issue or pull request.
 - **FR-009**: The container MUST come with spec-kit, caveman and ponytail at fixed versions, ready in the first
   session. The caveman and ponytail modes MUST stay off until a person asks, and the setup page MUST
   give one command to turn off each add-on.
@@ -159,7 +165,8 @@ and prepare a Bet invitation.
 - **FR-011**: The guide MUST say which kit files carry over to other assistants, and MUST mark what was
   not tested.
 - **FR-012**: The guide MUST describe connections for meeting notes, work tracking, documents, email and
-  calendar, each with its purpose, limits, data access and one example.
+  calendar, each with its purpose, limits, data access and one example. It MUST say that the named products are
+  suggestions, and what to check when a reader uses another one.
 - **FR-013**: The guide MUST include setup steps from an empty folder to a first draft, and steps to
   remove each optional part.
 - **FR-014**: The process in `README.md` MUST stay free of product names.

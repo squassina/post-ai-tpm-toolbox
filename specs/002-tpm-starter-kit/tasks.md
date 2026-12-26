@@ -28,8 +28,7 @@ Pull requests 2 and 3 are merged. A second audit on 2026-12-06 found two more pr
 corrected them on the branch `003-second-audit`, which is merged. To continue:
 
 1. T031 and T032 are done on the branch `004-notes-and-connections`, which is not merged.
-2. OWNER: decide whether saving to Google Drive, and deleting or trashing in a connected tool, need approval
-   (CHK003 and CHK004 in `checklists/security-setup.md`). `docs/tools.md` says that no rule covers them yet.
+2. T060 and T061 record two decisions the owner made on 2026-12-25, on the same branch.
 3. OWNER: choose a test email account and a test GitHub repository for T033. Then do T034 to T037, and T059.
 4. OWNER: ask a TPM who has not seen the guide for T039. The same person can do T026 of the
    [first feature](../001-post-ai-tpm-guide/tasks.md), if they do it before T039. T025 there is also open.
@@ -172,6 +171,8 @@ The reasons and limits are in `research.md` section 12.
 invitation. A person is asked before each one leaves
 
 - [X] T032 [US4] Add the connections to `docs/tools.md` (FR-012): Fathom, Google Drive, Gmail, Google Calendar and GitHub Issues, each with `Connection.purpose`, `Connection.what it can read`, `Connection.what it can send`, `Connection.when not to use it`, `Connection.example`, `Connection.version or date checked` and `Connection.source` from `data-model.md`. Put only the steps to connect and remove each one in `docs/setup.md` (FR-013), which keeps to 1,000 words (SC-006). Follow `research.md` sections 9 and 10, including a token limited to one repository and kept in `Container.Storage` from `data-model.md`. All commands run in the container
+- [X] T060 [US4] Add the Google Drive tools that save, change or trash a file, and the Gmail tools that trash email, to `starter/.claude/settings.json`, so it matches `Connection.Actions that need approval` in `data-model.md`. Add them to the assert in check 1 of `quickstart.md` and to `docs/tools.md` (FR-008)
+- [X] T061 [US4] Say in `docs/tools.md` that the named products are suggestions, and what to check when a TPM uses others (FR-012)
 - [ ] T033 [US4] OWNER: approve the test accounts and a test repository, then run checks 14 to 16 in `quickstart.md` with the assistant. Also confirm that a plain `git push`, with no arguments, asks first, record whether `git -C <folder> push` asks, and record the names of the GitHub MCP tools from T055. Record the results in `specs/002-tpm-starter-kit/quickstart.md` (SC-004)
 - [ ] T034 [US4] Correct `starter/.claude/settings.json`, `docs/tools.md` and `docs/setup.md` from the results of T033. Add the GitHub MCP tools that T033 confirmed to `permissions.ask`. If a second sprint's tasks are skipped, document one tested way around it. Mark any connection that was not tested
 
@@ -190,7 +191,7 @@ invitation. A person is asked before each one leaves
   - Done on 2026-12-04 for the branch `002-audit-fixes`
 - [X] T053 OWNER: read the changes from T031 to T037 and T054, T055, T057 and T058 in `starter/`, `docs/` and `specs/002-tpm-starter-kit/` before merge, as the constitution requires
   - Done on 2026-12-06 for T054 to T058 on the branch `003-second-audit`. T059 covers T031 to T037
-- [ ] T059 OWNER: read the changes from T031 to T037 in `starter/`, `docs/` and `specs/002-tpm-starter-kit/` before merge, as the constitution requires
+- [ ] T059 OWNER: read the changes from T031 to T037, T060 and T061 in `starter/`, `docs/` and `specs/002-tpm-starter-kit/` before merge, as the constitution requires
 - [ ] T039 OWNER: ask a TPM to follow `docs/setup.md`, and record the time to a first draft in `specs/002-tpm-starter-kit/quickstart.md` (SC-001)
 
 ---
@@ -202,7 +203,7 @@ T001-T030, T038, T040, T041 (done)
     └── Audit fixes: T042-T046, T048 → T047 → T049 → T050 (owner), T052 → T051 (owner)
             └── Second audit: T054, T055 → T057 → T058
                     ├── US3: T031
-                    └── US4: T032 → T033 (owner) → T034
+                    └── US4: T032 → T060, T061 → T033 (owner) → T034
 All stories → T035-T037 → T059, T039 (owner)
 ```
 
