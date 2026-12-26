@@ -54,10 +54,10 @@ source.
 | Connection | Use | Actions that need approval |
 | --- | --- | --- |
 | Fathom | Read one named transcript for `/tpm-notes` | None. It only reads |
-| Google Drive | Read a named document, save an accepted one | `share_file`, `create_file`, `copy_file`, `update_file`, `trash_file` |
-| Gmail | Draft a status update | `send_message`, `reply`, `forward`, `trash_message`, `trash_thread` |
+| Google Drive | Read a named document, save an accepted one | `share_file`, `create_file`, `copy_file`, `update_file`, `trash_file`, `upload_file_revision`, `request_access`, `add_comment_reply`, `resolve_comment_thread` |
+| Gmail | Draft a status update | `send_message`, `reply`, `forward`, `trash_message`, `trash_thread`, `create_filter` |
 | Google Calendar | Prepare the Bet and the sprint review | `create_event`, `update_event`, `delete_event`, `respond_to_event` |
-| GitHub | Send accepted tasks to the tracker, and publish code or comments | Every GitHub MCP tool that writes, `gh issue create`, `gh issue comment`, `gh pr create`, `gh pr comment`, `gh pr review`, `gh api`, and `git push` in any form |
+| GitHub | Send accepted tasks to the tracker, and publish code or comments | Every GitHub MCP tool that writes, every `gh` command, and `git push` in any form |
 
 The entries are in `docs/tools.md`. `docs/setup.md` has only the steps to connect and remove them.
 
@@ -65,5 +65,5 @@ The entries are in `docs/tools.md`. `docs/setup.md` has only the steps to connec
 
 ## Model choice
 
-Fields: kind of work, starting model, sign to change it. The values are in [research.md](research.md),
-section 7, until `docs/tools.md` is written and becomes their source.
+Fields: kind of work, starting model, sign to change it. The values are in
+[docs/tools.md](../../docs/tools.md#choosing-a-model).

@@ -11,7 +11,21 @@ Without AI, copy only `starter/tpm/templates/` and fill in the templates yoursel
 ## From an empty folder to a first draft
 
 1. Confirm that the customer agreement allows AI. See the [data rules](tools.md#data-rules).
-2. Create a new folder for each customer. The script copies the kit and makes the first Git commit:
+2. Create a new folder for each customer, in one of two ways.
+
+   **With Node.js 22.20 or later**, install the commands, start Claude Code and type `/tpm-setup`. It copies the rest of
+   the kit and replaces no file. Then restart Claude Code, so that it loads the settings:
+
+   ```bash
+   mkdir my-project && cd my-project && git init
+   npx skills add squassina/post-ai-tpm-toolbox --skill 'tpm-*' -a claude-code
+   claude
+   ```
+
+   The installer sends anonymous usage data. To stop that, put `DISABLE_TELEMETRY=1` in front of `npx`. Keep the `--skill`
+   part, or it offers only the tools that this repository uses for itself.
+
+   **Without Node.js**, use the script. It copies the kit and makes the first Git commit:
 
    ```bash
    git clone https://github.com/squassina/post-ai-tpm-toolbox
@@ -41,6 +55,7 @@ Without AI, copy only `starter/tpm/templates/` and fill in the templates yoursel
 
 | Phase | Command | It drafts |
 | --- | --- | --- |
+| Once, at the start | `/tpm-setup` | Nothing. It adds the kit's files to the folder |
 | After a call | `/tpm-notes call.txt` | Notes with quotes |
 | Game Plan | `/tpm-game-plan request.md` | Three design options, risks and open questions |
 | Shape | `/tpm-shape` and the need | One pitch |

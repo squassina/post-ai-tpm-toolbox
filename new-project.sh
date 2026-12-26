@@ -19,7 +19,19 @@ if ! git var GIT_AUTHOR_IDENT >/dev/null 2>&1; then
   exit 1
 fi
 
-cp -r -- "$(dirname -- "$0")/starter" "$1"
+# Work saved inside the kit by mistake would go into the next customer's project.
+toolbox=$(dirname -- "$0")
+if [ -e "$toolbox/.git" ]; then
+  changes=$(git -C "$toolbox" status --porcelain --ignored -- starter)
+  if [ -n "$changes" ]; then
+    echo "The kit in $toolbox/starter has files or changes that are not part of it:" >&2
+    echo "$changes" >&2
+    echo "Move customer material out and undo its changes. Commit only what belongs in every project." >&2
+    exit 1
+  fi
+fi
+
+cp -r -- "$toolbox/starter" "$1"
 # An exported CDPATH could lead to another project with the same folder name.
 CDPATH= cd -- "$1"
 

@@ -21,6 +21,17 @@ The playbook also notes that some teams
 [plan in shorter or continuous cycles](https://microsoft.github.io/code-with-engineering-playbook/agile-development/ceremonies/)
 to match the speed of AI tools, and tells teams to always validate AI drafts together.
 
+## Install the commands
+
+Run this in your project folder. It needs Node.js 22.20 or later:
+
+```bash
+npx skills add squassina/post-ai-tpm-toolbox --skill 'tpm-*'
+```
+
+Then open your AI assistant there and type `/tpm-setup`. It adds the templates, data rules and approval settings that
+the other commands need. For the details, or to set up without Node.js, see [Set up a project](docs/setup.md).
+
 ## The cycle
 
 ```mermaid
