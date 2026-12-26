@@ -211,7 +211,7 @@ A polished draft is not a correct one. Before you accept a draft:
 1. Trace each important claim to its source.
 2. Ask what is missing, not only what is wrong.
 3. Cut everything nobody asked for.
-4. Put your name on it. If you would not, it is not ready.
+4. Be ready to answer for it yourself. If you are not, it is not ready.
 
 ## When things do not go to plan
 

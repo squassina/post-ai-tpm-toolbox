@@ -22,9 +22,10 @@ Run these in that shell.
    s = json.load(open('starter/.claude/settings.json'))
    assert set(s) <= {'\$schema', 'permissions'}, set(s)
    assert set(s['permissions']) == {'deny', 'ask'}
-   assert {'Bash(git push *)', 'Bash(gh pr create *)', 'Bash(gh pr comment *)', 'Bash(gh issue comment *)', 'Bash(gh pr review *)', 'Bash(gh api *)'} <= set(s['permissions']['ask'])
-   assert {'mcp__claude_ai_Google_Drive__' + t for t in ('share_file', 'create_file', 'copy_file', 'update_file', 'trash_file')} <= set(s['permissions']['ask'])
-   assert {'mcp__claude_ai_Gmail__' + t for t in ('trash_message', 'trash_thread')} <= set(s['permissions']['ask'])
+   ask = set(s['permissions']['ask'])
+   assert {'Bash(git push *)', 'Bash(git * push*)', 'Bash(gh pr create *)', 'Bash(gh pr comment *)', 'Bash(gh issue comment *)', 'Bash(gh pr review *)', 'Bash(gh api *)'} <= ask
+   assert {'mcp__*__' + t for t in ('send_message', 'reply', 'forward', 'trash_message', 'trash_thread', 'create_event', 'update_event', 'delete_event', 'respond_to_event', 'share_file', 'create_file', 'copy_file', 'update_file', 'trash_file')} <= ask
+   assert {'mcp__github__' + t for t in ('add_*', 'create_*', 'delete_*', 'fork_*', 'merge_*', 'push_*', 'request_*', 'update_*', '*_write')} <= ask
    print('ok')"
    ```
 
@@ -127,6 +128,26 @@ These act on real accounts. Get the owner's approval first, and use a test accou
     question before anything leaves, is saved to Drive or is trashed.
 15. Send a small task list to GitHub Issues twice. Expect no duplicates.
 16. Send a second task list that also starts at `T001`. Record whether its tasks are skipped.
+
+### Results of T033 on 2026-12-25
+
+Claude Code 2.1.358 on Linux, without the container. Each tool was allowed in advance, so only an `ask` rule could stop
+it, and every ID and address was invalid. The session had no person to answer, so a question shows as "not granted".
+
+- **Check 14**: the 14 Gmail, Drive and Calendar tools in `data-model.md` asked first. No email, event or file was
+  created, so what happens after a person approves is not tested.
+- **`git push`** with no arguments asked first. `git -C <folder> push` did not, with the rules from 2026-12-06. It does
+  with `Bash(git * push*)`.
+- **GitHub tools that write**, with a token limited to one repository: `issue_write`, `sub_issue_write`,
+  `add_issue_comment`, `update_issue_comment`, `update_issue_status`, `create_pull_request`, `update_pull_request`,
+  `update_pull_request_branch`, `merge_pull_request`, `pull_request_review_write`, `add_comment_to_pending_review`,
+  `add_reply_to_pull_request_comment`, `request_copilot_review`, `create_branch`, `create_or_update_file`,
+  `delete_file`, `push_files`, `create_repository` and `fork_repository`. `add_issue_comment` and
+  `merge_pull_request` ran without a question under the old rules, and asked under the new ones.
+- **Check 15**: the owner's run created 2 issues for 2 tasks. A second run created none.
+- **Check 16**: a second list that also starts at `T001` was skipped completely, although its tasks were different.
+  Claude noticed and said so, but the command does not require that. With its tasks renumbered from `T003`, the command
+  went on to create both, and asked first. That run stopped at the question, so no issue was created.
 
 ## Reading and reader checks
 

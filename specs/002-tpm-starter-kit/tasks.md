@@ -24,12 +24,13 @@ fictional material.
 
 ## Where this stands (2026-12-25)
 
-Pull requests 2, 3 and 4 are merged. A second audit on 2026-12-06 found two more problems. T054, T055, T057 and T058
-corrected them. Pull request 4 added T031, T032, T060 and T061 on 2026-12-25. To continue:
+Pull requests 2 to 5 are merged. A second audit on 2026-12-06 found two more problems. T054, T055, T057 and T058
+corrected them. Pull request 4 added T031, T032, T060 and T061 on 2026-12-25. Pull request 5 made
+Docker optional (T062 to T066). To continue:
 
-1. OWNER: read the changes from T062 to T066 on the branch `005-docker-optional`, then merge.
-2. OWNER: choose a test email account for T033. The test repository is `post-ai-tpm-toolbox-test`. Then do T034 to T037, and T059.
-3. OWNER: ask a TPM who has not seen the guide for T039. The same person can do T026 of the
+1. OWNER: T033 to T037 are done on the branch `006-connection-tests`. Read the changes (T059), then merge. The test
+   results are in `quickstart.md`.
+2. OWNER: ask a TPM who has not seen the guide for T039. The same person can do T026 of the
    [first feature](../001-post-ai-tpm-guide/tasks.md), if they do it before T039. T025 there is also open.
 
 Not tested: macOS, Windows and ARM machines.
@@ -178,8 +179,8 @@ invitation. A person is asked before each one leaves
 - [X] T065 [US1] Rewrite `docs/setup.md` for the reader's own Claude Code, with the container as an optional last section that keeps to 1,000 words in total. Update `docs/tools.md` and `docs/sprint-with-ai.md` (FR-013, FR-016, FR-017)
 - [X] T066 [US1] Run checks 1 to 5, 11, 12, 19, 26 and 27 in `quickstart.md`, and fix what fails
   - Passed on 2026-12-25 on Linux. Check 27 ran with Claude Code 2.1.358 and an existing sign-in
-- [ ] T033 [US4] OWNER: approve the test accounts and a test repository, then run checks 14 to 16 in `quickstart.md` with the assistant. Also confirm that a plain `git push`, with no arguments, asks first, record whether `git -C <folder> push` asks, and record the names of the GitHub MCP tools from T055. Record the results in `specs/002-tpm-starter-kit/quickstart.md` (SC-004)
-- [ ] T034 [US4] Correct `starter/.claude/settings.json`, `docs/tools.md` and `docs/setup.md` from the results of T033. Add the GitHub MCP tools that T033 confirmed to `permissions.ask`. If a second sprint's tasks are skipped, document one tested way around it. Mark any connection that was not tested
+- [X] T033 [US4] OWNER: approve the test accounts and a test repository, then run checks 14 to 16 in `quickstart.md` with the assistant. Also confirm that a plain `git push`, with no arguments, asks first, record whether `git -C <folder> push` asks, and record the names of the GitHub MCP tools from T055. Record the results in `specs/002-tpm-starter-kit/quickstart.md` (SC-004)
+- [X] T034 [US4] Correct `starter/.claude/settings.json`, `docs/tools.md` and `docs/setup.md` from the results of T033. Add the GitHub MCP tools that T033 confirmed to `permissions.ask`. If a second sprint's tasks are skipped, document one tested way around it. Mark any connection that was not tested
 
 **Checkpoint**: All four stories work
 
@@ -187,9 +188,12 @@ invitation. A person is asked before each one leaves
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T035 Compare phase names, owners and acceptance in `starter/` with `README.md`, the data rules in `starter/AGENTS.md` with `docs/tools.md`, and the Docker rule in `AGENTS.md` and `starter/AGENTS.md` with `.specify/memory/constitution.md`. Expect no differences in meaning (SC-005, FR-018)
-- [ ] T036 Search `starter/` and `docs/` for customer data, credentials and personal information. Expect none (FR-015)
-- [ ] T037 Run checks 1 to 13 and 19 to 26 in `quickstart.md` again on the final files, and fix what fails. `docs/setup.md` has at most 1,000 words (SC-006), and every step and check works as SC-007 says
+- [X] T035 Compare phase names, owners and acceptance in `starter/` with `README.md`, the data rules in `starter/AGENTS.md` with `docs/tools.md`, and the Docker rule in `AGENTS.md` and `starter/AGENTS.md` with `.specify/memory/constitution.md`. Expect no differences in meaning (SC-005, FR-018)
+  - Done on 2026-12-25. One difference: `README.md` said "Put your name on it", but the kit asks for a role and date. The line now says "Be ready to answer for it yourself"
+- [X] T036 Search `starter/` and `docs/` for customer data, credentials and personal information. Expect none (FR-015)
+  - Done on 2026-12-25. None found
+- [X] T037 Run checks 1 to 13 and 19 to 26 in `quickstart.md` again on the final files, and fix what fails. `docs/setup.md` has at most 1,000 words (SC-006), and every step and check works as SC-007 says
+  - Passed on 2026-12-25 on Linux. The signed-in checks (6 to 10, 21, 22) ran with Claude Code 2.1.358 without the container. Signing in inside the container was not repeated: the last time was 2026-12-04
 - [X] T038 OWNER: read the full change in `starter/`, `docs/`, `README.md`, `AGENTS.md` and `.specify/memory/constitution.md` before merge, as the constitution requires
   - Done for pull request 2. Changes from the tasks that are still open need their own reading before merge
 - [X] T051 OWNER: read the changes from T042 to T050 and T052 in `new-project.sh`, `starter/`, `docs/` and `specs/002-tpm-starter-kit/` before merge, as the constitution requires

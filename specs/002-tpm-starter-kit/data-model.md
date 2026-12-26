@@ -42,7 +42,7 @@ then follows `docs/sprint-with-ai.md`.
 | Part | Content |
 | --- | --- |
 | `permissions.deny` | Reading `.env`, `.env.*`, `*.pem`, `*.key` and `secrets/` |
-| `permissions.ask` | The outgoing actions in the connection table |
+| `permissions.ask` | The actions in the connection table. Google tools as `mcp__*__<tool>`, because the server name depends on how a person connected it. GitHub tools as patterns on the server name `github`, which `docs/setup.md` sets |
 
 It has no `model`, `allow` rules, hooks, add-ons or credentials. The add-ons exist only in the container.
 
@@ -76,7 +76,7 @@ source.
 | Google Drive | Read a named document, save an accepted one | `share_file`, `create_file`, `copy_file`, `update_file`, `trash_file` |
 | Gmail | Draft a status update | `send_message`, `reply`, `forward`, `trash_message`, `trash_thread` |
 | Google Calendar | Prepare the Bet and the sprint review | `create_event`, `update_event`, `delete_event`, `respond_to_event` |
-| GitHub | Send accepted tasks to the tracker, and publish code or comments | `issue_write`, `gh issue create`, `gh issue comment`, `gh pr create`, `gh pr comment`, `gh pr review`, `gh api`, `git push`, and the GitHub MCP tools that create a pull request or a comment |
+| GitHub | Send accepted tasks to the tracker, and publish code or comments | Every GitHub MCP tool that writes, `gh issue create`, `gh issue comment`, `gh pr create`, `gh pr comment`, `gh pr review`, `gh api`, and `git push` in any form |
 
 The entries are in `docs/tools.md`. `docs/setup.md` has only the steps to connect and remove them.
 
