@@ -27,10 +27,10 @@ fictional material.
 Pull requests 2 to 6 are merged. A second audit on 2026-12-06 found two more problems. T054, T055, T057 and T058
 corrected them. Pull request 4 added T031, T032, T060 and T061 on 2026-12-25. Pull request 5 made
 Docker optional (T062 to T066). Pull request 6 added T033 to T037, with the test results in `quickstart.md`. Pull
-request 7 added automatic checks (T067). T069 removes the container on the branch `008-remove-docker`, so earlier tasks
+request 7 added automatic checks (T067). Pull request 8 removed the container (T069), so earlier tasks
 about Docker are history. To continue:
 
-1. OWNER: read and merge T069 (T070). The GitHub workflow is off for now. Turn it on before you make the check required
+1. OWNER: read the changes from T067. The GitHub workflow is off for now. Turn it on before you make the check required
    on `main` (T068), or every pull request is blocked.
 2. OWNER: ask a TPM who has not seen the guide for T039. The same person can do T026 of the
    [first feature](../001-post-ai-tpm-guide/tasks.md), if they do it before T039. T025 there is also open.
@@ -207,7 +207,8 @@ invitation. A person is asked before each one leaves
 - [X] T067 Replace the automatic checks in both `quickstart.md` files with `check.py`, and run it on every pull request with `.github/workflows/check.yml`. Compare who accepts each document, test the approval rules, compare versions with the Dockerfile, and compare the text that every skill and template repeats. Correct the caveman version in `docs/tools.md` (SC-005, FR-008, FR-018)
 - [ ] T068 OWNER: read the changes from T067, turn the workflow on with `gh workflow enable check.yml`, then make the check required on `main`
 - [X] T069 Remove the container: delete `starter/compose.yaml` and `starter/.docker/`, take them out of `new-project.sh`, `starter/AGENTS.md`, `docs/`, `AGENTS.md`, `check.py` and `.github/workflows/check.yml`, and change principle VI in `.specify/memory/constitution.md` (FR-016 to FR-018)
-- [ ] T070 OWNER: read the changes from T069 before merge, as the constitution requires
+- [X] T070 OWNER: read the changes from T069 before merge, as the constitution requires
+  - Done on 2026-12-25 for pull request 8
 - [ ] T039 OWNER: ask a TPM to follow `docs/setup.md`, and record the time to a first draft in `specs/002-tpm-starter-kit/quickstart.md` (SC-001)
 
 ---
