@@ -21,6 +21,7 @@ command asks first, sets it back to `Draft` and clears `Accepted by`.
 | Spike | `tpm/spikes/topic.md` | Dev Lead | Question, experiment, what result means "no", finding, remaining risk |
 | Pitch | `tpm/pitches/topic.md` | TPM | Problem, outline, risks, reason, what is left out |
 | Bet | `tpm/bets/YYYY-MM-DD.md` | Customer | Comparison by value, risk and learning, what each choice gives up, decision (empty) |
+| Sprint board | `tpm/sprints/YYYY-MM-DD.md` | Dev Lead | Limits for agents, then worker, responsible Dev, status and result for each task. No command drafts it. See [feature 003](../003-ai-developer-agents/data-model.md) |
 | Refresh | `tpm/refresh/YYYY-MM-DD.md` | Dev Lead | Themes with quotes, one change to try for each, cleanup proposals, lessons (empty) |
 
 Roles come from `README.md`. Notes are an input, not a phase, so `README.md` has no entry for them. The

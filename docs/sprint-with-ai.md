@@ -51,7 +51,8 @@ The commands were checked with spec-kit 1.4.7.
 - **A later step shows that an earlier one is wrong.** Fix the earlier document, then update what was
   built on it.
 
-When all five steps are accepted, the package is ready to build.
+When all five steps are accepted, the package is ready to build. If AI agents will do some of the tasks, see
+[Build with AI developer agents](build-with-agents.md).
 
 ## Example: a tool library
 

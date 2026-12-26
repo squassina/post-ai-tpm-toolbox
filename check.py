@@ -12,7 +12,7 @@ unchecked = []
 text = {p: p.read_text() for p in [
     Path("README.md"), Path("AGENTS.md"), Path("history.md"), Path(".specify/memory/constitution.md"), *Path("docs").glob("*.md"),
     *Path("starter").rglob("*.md"), *Path("specs").rglob("*.md")]}
-README, SETUP, TOOLS = (text[Path(p)] for p in ("README.md", "docs/setup.md", "docs/tools.md"))
+README, SETUP, TOOLS, AGENTS = (text[Path(p)] for p in ("README.md", "docs/setup.md", "docs/tools.md", "docs/build-with-agents.md"))
 MODEL = text[Path("specs/002-tpm-starter-kit/data-model.md")]
 SKILLS = {p.parent.name: t for p, t in text.items() if p.name == "SKILL.md" and p.parent.name != "tpm-setup"}
 TEMPLATES = {p.stem: t for p, t in text.items() if p.parent.name == "templates"}
@@ -30,7 +30,7 @@ def first(pattern, source, where):
 
 
 def limits():
-    for name, words, limit in (("README.md", README, 2000), ("docs/setup.md", SETUP, 1000)):
+    for name, words, limit in (("README.md", README, 2000), ("docs/setup.md", SETUP, 1000), ("docs/build-with-agents.md", AGENTS, 1200)):
         count = len(words.split())
         expect(count <= limit, f"{name}: {count} words, limit {limit}. Cut text, or move detail to docs/tools.md.")
     for name in re.findall(r"claude|spec-?kit|caveman|ponytail|fathom|gmail|fable|sonnet|opus|haiku", README, re.I):
@@ -41,8 +41,9 @@ def acceptance():
     def roles(words):
         return re.sub(r"\bthe |[.,]", "", re.sub(r"\s+", " ", words).lower()).strip()
 
-    documents = {"notes": None, "game-plan": "Game Plan", "spike": "Spike", "pitch": "Shape", "bet": "Bet", "refresh": "Refresh"}
-    skills = {"pitch": "tpm-shape", "spike": None}
+    documents = {"notes": None, "game-plan": "Game Plan", "spike": "Spike", "pitch": "Shape", "bet": "Bet",
+                 "sprint-board": None, "refresh": "Refresh"}
+    skills = {"pitch": "tpm-shape", "spike": None, "sprint-board": None}
     expect(set(TEMPLATES) == set(documents), "starter/tpm/templates: a template was added or removed. Add it to acceptance() in check.py.")
     for name, phase in documents.items():
         row = name.replace("-", " ").capitalize()
@@ -152,6 +153,29 @@ def safety():
         has(f"template {name}", TEMPLATES.get(name, ""), heading, "It keeps AI out of a decision.")
 
 
+def agents():
+    page, template, board = "docs/build-with-agents.md", "template sprint-board", TEMPLATES.get("sprint-board", "")
+    for name, content, phrase in (
+            ("README.md", README, "a person reviews and merges every change"),
+            (page, AGENTS, "A person reviews and merges every change. Passing tests do not replace a review"),
+            (page, AGENTS, "Each agent task has one responsible Dev."),
+            (page, AGENTS, "confirm that the customer agreement allows AI on the code"),
+            (template, board, "The responsible Dev is always one person."),
+            (template, board, "**Accepted (people only)**: a person checked the result and merged it.")):
+        expect(phrase in " ".join(content.split()), f"{name}: {phrase!r} is missing. People answer for the work of agents (principle I). Restore it.")
+    for limit in ("May do without asking", "Must not do"):
+        rule = rf"^- \*\*{limit}\*\*: (.*?)$"
+        expect(first(rule, AGENTS, page) == first(rule, board, template), f"{page} and the {template} give different limits after {limit!r}. Make both the same.")
+    expect("| Task | Worker | Responsible Dev | Status | Result |" in board, f"{template}: the task table needs the columns Task, Worker, Responsible Dev, Status and Result.")
+
+    tasks = re.findall(r"^> - (T\d+) ", text[Path("docs/sprint-with-ai.md")], re.M)
+    rows = re.findall(r"^\| (T\d+) \| ([^|]*) \| ([^|]*) \|", AGENTS, re.M)
+    expect(tasks and [task for task, _, _ in rows] == tasks, f"{page}: the example must list each task of docs/sprint-with-ai.md once, in order: {tasks}.")
+    for task, worker, dev in rows:
+        expect(re.fullmatch(r"Dev \d", dev), f"{page}: {task} has {dev!r} as responsible Dev. Name exactly one Dev, never an agent.")
+        expect(worker == dev or re.fullmatch(r"Agent [A-Z]", worker), f"{page}: {task} has worker {worker!r}. Use one agent, or the responsible Dev.")
+
+
 def versions():
     pins = dict(re.findall(r"^- \*\*Checked with\*\*: (Claude Code|spec-kit|caveman|ponytail) ([\d.]+)", TOOLS, re.M))
     expect(len(pins) == 4, f"docs/tools.md: only {sorted(pins)} have a 'Checked with' version. Restore the missing one.")
@@ -207,7 +231,7 @@ def links():
                 unchecked.append(f"Not checked, the site did not answer: {url} ({code})")
 
 
-for check in (limits, phases, acceptance, approvals, safety, versions, copies, links):
+for check in (limits, phases, acceptance, approvals, safety, agents, versions, copies, links):
     check()
 print("\n".join(unchecked + errors + ([] if errors else [f"ok, but {len(unchecked)} links were not checked" if unchecked else "ok"])))
 raise SystemExit(bool(errors))
