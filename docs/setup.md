@@ -63,6 +63,8 @@ Without AI, copy only `starter/tpm/templates/` and fill in the templates yoursel
 | Refresh | `/tpm-refresh feedback.md` | Themes with quotes, and changes to try |
 
 For a Spike, fill in `tpm/templates/spike.md`. After the Bet, see [From bet to sprint](sprint-with-ai.md).
+For the Build Sprint, `tpm/templates/sprint-board.md` shows who does each task, also when
+[AI agents](build-with-agents.md) do some of them.
 
 ### Notes from a call
 

@@ -190,6 +190,9 @@ Deliver the bet, without interruptions. See [Building](https://basecamp.com/shap
 > Compare the finished work with the specification. List what is done, what is missing and what was
 > added without being asked for. Point to the evidence for each item.
 
+AI agents can do some of the tasks beside the Devs. Each agent task has one responsible Dev, and a person reviews and merges
+every change. See [Build with AI developer agents](docs/build-with-agents.md).
+
 ### Refresh
 
 Slow down, repair and learn. See
