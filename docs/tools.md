@@ -162,8 +162,8 @@ change or a whole project.
 
 ## Extra skills
 
-Four skills by other people that fill gaps in the starter kit. All are optional, and the kit does not include them. Run
-the install line in your project folder. It needs Node.js 22.20 or later. For Claude Code, add `-a claude-code` at the end.
+Four skills by other people that fill gaps in the starter kit. All are optional, and the kit does not include them.
+`/tpm-setup` asks which ones you want. To add one later, run its install line in your project folder. It needs Node.js 22.20 or later. For Claude Code, add `-a claude-code` at the end.
 
 **They do not know the kit's rules.** They do not check the agreement line in `AGENTS.md`, use its templates or mark
 their output as `Draft`. Check the agreement yourself first, and copy only what you accept into the phase document. The

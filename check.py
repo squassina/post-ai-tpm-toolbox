@@ -139,6 +139,9 @@ def safety():
     setup = text[Path("starter/.claude/skills/tpm-setup/SKILL.md")]
     has("tpm-setup", setup, "disable-model-invocation: true", "Only a person sets up a folder.")
     has("tpm-setup", setup, 'cp -Rn "$kit/starter/." .', "The -n keeps the files that a project already has.")
+    has("tpm-setup", setup, "Ask which ones to install, and wait for the answer. No answer means none.", "Optional skills need a person's choice.")
+    has("tpm-setup", setup, "Put `-y` right after `npx`, and `-a claude-code -y` at the end", "Without -y the installer does nothing and reports no error.")
+    has("docs/tools.md", TOOLS, "## Extra skills", "/tpm-setup reads the optional skills from there.")
     install = "npx skills add squassina/post-ai-tpm-toolbox --skill 'tpm-*'"
     has("README.md", README, install, "Without --skill, the installer offers only this repository's own tools.")
     has("docs/setup.md", SETUP, install, "Without --skill, the installer offers only this repository's own tools.")
