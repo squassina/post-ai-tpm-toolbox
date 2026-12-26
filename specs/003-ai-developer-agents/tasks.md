@@ -23,7 +23,7 @@ description: "Task list for AI Developer Agents in the Build Sprint"
 
 ## Where this stands (2026-12-26)
 
-The page, the template and the checks are finished. T014 to T017 are open, and all need the owner.
+Pull request 13 is merged, with the page, the template and the checks. T016 and T017 are open, and both need the owner.
 
 Not tested: opening a pull request, branch protection, and the approval questions of the kit.
 
@@ -66,8 +66,8 @@ Not tested: opening a pull request, branch protection, and the approval question
   - One difference, corrected: the page did not say that the TPM accepts the status
 - [X] T013 Run `python3 check.py`, and confirm that `starter/.claude/settings.json` did not change (SC-005, SC-006)
   - The network of that session blocked 18 links. T015 covers them
-- [ ] T014 OWNER: read the full change before merge, as the constitution requires
-- [ ] T015 OWNER: confirm before merge that the check on GitHub prints `ok`. If it lists links that were not checked, open them
+- [X] T014 OWNER: read the full change before merge, as the constitution requires
+- [X] T015 OWNER: confirm before merge that the check on GitHub prints `ok`. If it lists links that were not checked, open them
 - [ ] T016 [US1] OWNER: run step 6 in `quickstart.md` with a Dev Lead who has not seen the page, and record the time and the result there (SC-001, SC-002)
 - [ ] T017 [US3] OWNER: run step 7 in `quickstart.md` with a TPM, and record the time there (SC-003)
 

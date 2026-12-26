@@ -24,15 +24,16 @@ fictional material.
 
 ## Where this stands (2026-12-25)
 
-Pull requests 2 to 11 are merged. A second audit on 2026-12-06 found two more problems. T054, T055, T057 and T058
+Pull requests 2 to 13 are merged. A second audit on 2026-12-06 found two more problems. T054, T055, T057 and T058
 corrected them. Pull request 4 added T031, T032, T060 and T061 on 2026-12-25. Pull request 5 made
 Docker optional (T062 to T066). Pull request 6 added T033 to T037, with the test results in `quickstart.md`. Pull
 request 7 added automatic checks (T067). Pull request 8 removed the container (T069), so earlier tasks
 about Docker are history. Pull request 9 closed the audit gaps and added the one-line
-install (T071, T073). Pull requests 10 and 11 added optional skills, and `/tpm-setup` offers them (T074, T076). To
-continue:
+install (T071, T073). Pull requests 10 and 11 added optional skills, and `/tpm-setup` offers them (T074, T076). Pull
+request 12 corrected the role table and the diagram. Pull request 13 belongs to the
+[third feature](../003-ai-developer-agents/tasks.md). To continue:
 
-1. OWNER: read the changes from T067. The GitHub workflow is on again. After it passes once, make the check
+1. OWNER: read the changes from T067. The GitHub workflow is on again and passes. Make the check
    required on `main` (T068). From then on, every change to `main` needs a pull request.
 2. OWNER: ask a TPM who has not seen the guide for T039. The same person can do T026 of the
    [first feature](../001-post-ai-tpm-guide/tasks.md), if they do it before T039. T025 there is also open.
