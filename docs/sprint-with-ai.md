@@ -13,8 +13,7 @@ It happens on days 3-5 of the [Bet](../README.md#bet) week. Phases and roles are
   of the file in `tpm/bets/`, together with the chosen pitch.
 - The customer agreement allows you to share the bet with your AI tool.
 - The project has [spec-kit](https://github.com/github/spec-kit), a tool that guides an AI assistant
-  from a description to a task list. The starter kit's optional
-  [container](setup.md#optional-the-container) already has it. Without the container, follow its own instructions.
+  from a description to a task list. Follow its own instructions to install it.
 
 No spec-kit? Use [the plain prompt](#without-spec-kit).
 

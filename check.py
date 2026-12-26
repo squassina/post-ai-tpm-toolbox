@@ -1,4 +1,4 @@
-"""Checks this repository. Run it in the kit's container, as AGENTS.md shows."""
+"""Checks this repository. It needs only Python 3."""
 import json
 import re
 import urllib.error
@@ -62,7 +62,7 @@ def acceptance():
 def approvals():
     settings = json.loads(Path("starter/.claude/settings.json").read_text())
     expect(set(settings) <= {"$schema", "permissions"} and set(settings["permissions"]) == {"deny", "ask"},
-           "settings.json: only 'deny' and 'ask' rules belong here. Add-ons go in the Dockerfile, because most readers do not have them.")
+           "settings.json: only 'deny' and 'ask' rules belong here. Leave add-ons out, because most readers do not have them.")
     for rule in ("Read(.env)", "Read(.env.*)", "Read(*.pem)", "Read(*.key)", "Read(secrets/**)"):
         expect(rule in settings["permissions"]["deny"], f"settings.json: the deny rule {rule} is missing, so AI can open credential files.")
 
@@ -94,21 +94,14 @@ def approvals():
 
 
 def versions():
-    dockerfile = Path("starter/.docker/Dockerfile").read_text()
-    pins = {
-        "Claude Code": first(r"claude-code@([\d.]+)", dockerfile, "Dockerfile"),
-        "spec-kit": first(r"specify-cli==([\d.]+)", dockerfile, "Dockerfile"),
-        "caveman": first(r"/caveman#v([\d.]+)", dockerfile, "Dockerfile"),
-        "ponytail": first(r"/ponytail#v([\d.]+)", dockerfile, "Dockerfile"),
-    }
+    pins = dict(re.findall(r"^- \*\*Checked with\*\*: (Claude Code|spec-kit|caveman|ponytail) ([\d.]+)", TOOLS, re.M))
+    expect(len(pins) == 4, f"docs/tools.md: only {sorted(pins)} have a 'Checked with' version. Restore the missing one.")
     for path, content in text.items():
-        if path.parent.name != "docs" and path.name != "plan.md":
+        if path.parent.name != "docs":
             continue
-        # "2.1.277 or later" is the oldest version that reads AGENTS.md, not the version in the container.
+        # "2.1.277 or later" is the oldest version that reads AGENTS.md, not the version that was checked.
         for tool, version in re.findall(r"(Claude Code|spec-kit|caveman|ponytail)(?:/tree/v|\s)(\d+\.\d+\.\d+)(?!\d| or later)", content):
-            expect(version == pins[tool], f"{path}: {tool} {version}, but the Dockerfile has {pins[tool]}. Check the tool again, then change the text.")
-    for tool, version in pins.items():
-        expect(f"**Checked with**: {tool} {version}" in TOOLS, f"docs/tools.md: no 'Checked with' line for {tool} {version}, the version in the Dockerfile.")
+            expect(version == pins.get(tool), f"{path}: {tool} {version}, but docs/tools.md was checked with {pins.get(tool)}. Check the tool again, then change both.")
 
 
 def copies():

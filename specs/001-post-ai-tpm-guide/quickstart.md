@@ -1,7 +1,6 @@
 # Quickstart: Validate the Guide
 
-Run after the guide is written, in the container shown in the root [AGENTS.md](../../AGENTS.md). The reading
-checks also need a GitHub preview.
+Run after the guide is written. The reading checks also need a GitHub preview.
 
 ## Automatic checks
 
