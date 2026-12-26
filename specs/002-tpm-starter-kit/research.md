@@ -280,6 +280,20 @@ The results are in [quickstart.md](quickstart.md), under "Results of T033".
 - **Alternatives considered**: A link checker and a Markdown linter would be two more tools to pin, and neither covers
   the copied facts.
 
+## 18. Container removed
+
+- **Decision**: The kit has no container. The owner chose this on 2026-12-25. It replaces sections 11 and 15, and the
+  container parts of section 5.
+- **Rationale**: The kit is a set of skills, and none of them uses a container. It was two files, a section of the setup
+  page and four versions to keep current.
+- **What is lost**: In a test on the owner's machine, commands outside the container could read `~/.ssh`, the GitHub
+  sign-in and the other project folders. Inside it, they could not. Without it, "use only this customer's material" is
+  an instruction, not a barrier. `docs/setup.md` says so, and suggests another user account for real separation.
+- **Checks**: `check.py` needs only Python 3, so it runs without a container. Versions are compared with the "Checked
+  with" lines in `docs/tools.md`, because there is no Dockerfile to compare them with.
+- **Alternatives considered**: Claude Code's own sandbox lets commands read most files by default, and does not cover its
+  file tools, so it is not a replacement.
+
 ## Open items
 
 No clarification is open. The task ID risk in section 9 is confirmed, and section 16 has the way around it.

@@ -25,8 +25,8 @@ For another AI assistant, see [If you use another assistant](#if-you-use-another
 
 Start with Claude alone. Add another tool when you have the problem it solves.
 
-The starter kit needs only Claude Code. Its optional [container](setup.md#optional-the-container) comes with the
-other three. Without it, install the ones you want from the source in each entry, and check that source first.
+The starter kit needs only Claude Code. Install the others from the source in each entry if you want them, and check
+that source first.
 
 ## Data rules
 
@@ -118,9 +118,9 @@ A Claude Code add-on that makes answers short and puts the answer first.
 
 - **Problem it solves**: long answers hide the part you need.
 - **Use it when**: you ask many quick questions and read the answers yourself.
-- **Do not use it when**: you write for a customer, or someone needs the full reasoning. It is
-  off in the kit's container. If you install it yourself, it is on in every session.
-- **Example**: it comes with the kit's [container](setup.md#optional-the-container). Switch it on and off in Claude Code:
+- **Do not use it when**: you write for a customer, or someone needs the full reasoning. Once
+  installed, it is on in every session.
+- **Example**: after you install it, switch it on and off in Claude Code:
 
   ```text
   /caveman
@@ -133,7 +133,7 @@ A Claude Code add-on that makes answers short and puts the answer first.
   those for short answers.
 - **Good to know**: its author reports only a small median saving over simply asking the AI to be
   concise. Try that first.
-- **Checked with**: caveman 5.1.0, its documentation, and installing it and turning it off in the container
+- **Checked with**: caveman 5.1.0, its documentation, and installing it and turning it off
 - **Source**: [repository](https://github.com/JuliusBrussee/caveman)
 
 ## ponytail
@@ -145,7 +145,7 @@ change or a whole project.
 - **Use it when**: the Devs build with AI, or you want a plain-language list of problems before a Game
   Plan or a Refresh.
 - **Do not use it when**: you need a formal security or compliance review. It does not replace one.
-- **Example**: it comes with the kit's [container](setup.md#optional-the-container). Audit the project in Claude Code:
+- **Example**: after you install it, audit the project in Claude Code:
 
   ```text
   /ponytail-audit
@@ -241,7 +241,8 @@ accepts a local file. [Set up a project](setup.md#connections) shows how to conn
 - **Can send**: new and changed issues and comments, which everyone with access to the repository can see.
 - **Do not use it when**: the Dev Lead has not accepted `tasks.md`, or the repository is public and the tasks
   describe customer work.
-- **Example**: after `/speckit-tasks`, in a project whose Git remote is that GitHub repository:
+- **Example**: add the command once with `specify extension add github`. Then, after `/speckit-tasks`, in a project
+  whose Git remote is that GitHub repository:
 
   ```text
   /speckit-github-taskstoissues
@@ -266,7 +267,6 @@ This is what to expect:
 | `AGENTS.md` | Some assistants read it. If yours does not, paste it into the chat first |
 | Commands in `.claude/skills/` | May work if your assistant supports [Agent Skills](https://agentskills.io). If not, paste the steps |
 | `.claude/settings.json` | Does not work. **You lose the blocked files and the approval questions**, so set up the same limits in your assistant |
-| Container (optional) | Has Claude Code, spec-kit, and the caveman and ponytail add-ons for Claude Code. Add your assistant to `.docker/Dockerfile` |
 | spec-kit | Supports other assistants. Replace `claude` in `--integration claude` |
 
 ## Keeping this page current

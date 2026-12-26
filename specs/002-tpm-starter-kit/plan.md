@@ -8,9 +8,8 @@
 
 Add a `starter/` folder that a TPM copies into a customer project. It holds project instructions, safe
 default settings, five skills and six templates. A new setup page covers installation and connections,
-and the tools page gains advice on choosing a model. spec-kit, caveman and ponytail are built
-into the container from their own sources, not copied into the kit. The kit is plain files for the
-reader's own Claude Code, and the container is optional.
+and the tools page gains advice on choosing a model. The kit is plain files for the reader's own
+Claude Code. spec-kit, caveman and ponytail are suggestions that readers install themselves.
 
 The 2026-12-04 amendment adds delivery step 7, which corrects what an audit found in the finished parts. It adds no
 new command or page. The reasons are in [research.md](research.md), section 12.
@@ -18,33 +17,31 @@ new command or page. The reasons are in [research.md](research.md), section 12.
 The 2026-12-06 amendment adds two more fixes to step 7 from a second audit. It adds no new file. The reasons are in
 [research.md](research.md), section 13.
 
-The 2026-12-25 amendment makes the container optional (step 10). The reasons are in [research.md](research.md),
-section 15.
+The 2026-12-25 amendments made the container optional (step 10), then removed it (step 11). The reasons are in
+[research.md](research.md), sections 15 and 18.
 
 ## Technical Context
 
-**Language/Version**: Markdown, one JSON settings file, one Dockerfile and one Compose file
+**Language/Version**: Markdown, one JSON settings file, one shell script and one Python script
 
-**Primary Dependencies**: Git and Claude Code 2.1.277 or later. In the optional container: Claude Code 2.1.335,
-spec-kit 1.4.7 with its `github` extension 1.0.7, caveman 5.1.0 and ponytail 5.3.3, on
-`node:24-trixie-slim`. Optional: claude.ai connectors
+**Primary Dependencies**: Git and Claude Code 2.1.277 or later. Python 3 for the checks. Optional: claude.ai connectors
 
-**Storage**: Files in the customer project folder. With the container, sign-in in a Docker volume for each project
+**Storage**: Files in the customer project folder
 
 **Testing**: The checks in [quickstart.md](quickstart.md), run on a fictional project
 
-**Target Platform**: Claude Code, on the reader's machine or in the container. Templates work in any editor
+**Target Platform**: Claude Code on the reader's machine. Templates work in any editor
 
 **Project Type**: Documentation with a copyable project template
 
 **Performance Goals**: From an empty folder to a first draft in 30 minutes or less
 
-**Constraints**: Pages need no build step. No scripts, except the one-line
-container entrypoint, `new-project.sh`, which the owner asked for on 2026-12-04, and `check.py`, which the owner
-approved on 2026-12-25. No third-party code in `starter/`. No core step needs Docker.
+**Constraints**: Pages need no build step. No scripts, except
+`new-project.sh`, which the owner asked for on 2026-12-04, and `check.py`, which the owner
+approved on 2026-12-25. No third-party code in `starter/`. No container.
 `README.md` has at most 2,000 words and names no product. No customer data
 
-**Scale/Scope**: 16 kit files, one new page, three changed pages, one root instruction file
+**Scale/Scope**: 14 kit files, one new page, three changed pages, one root instruction file
 
 ## Constitution Check
 
@@ -57,7 +54,7 @@ approved on 2026-12-25. No third-party code in `starter/`. No core step needs Do
 | III. Every Practice Is Usable | Each skill has a command, inputs, an output and a sample run | Pass | Pass |
 | IV. Tools Serve the Process | Product details stay in `starter/` and `docs/`. Commands are tested | Pass | Pass |
 | V. Short and Plain | One new page, for setup. Model advice goes in the existing tools page | Pass | Pass |
-| VI. Files First, Container Optional | The kit is Markdown and one settings file. The container adds fixed versions and separate storage, and the setup page says what is lost without it | Fail: every step needed Docker | Pass, with delivery step 10 |
+| VI. Files Only | The kit is Markdown and one settings file. The setup page says what projects share | Fail: every step needed Docker | Pass, with delivery step 11 |
 
 Content constraints: the pages still render on GitHub without a build step. The sample project is
 fictional, and the kit repeats the customer permission rule because it is used without this repository.
@@ -83,11 +80,9 @@ specs/002-tpm-starter-kit/
 ```text
 starter/
 ├── .gitignore               # Keeps .env out of Git
-├── compose.yaml             # Runs the container with this folder and its own storage
-├── .docker/Dockerfile       # Claude Code and the add-ons at fixed versions
 ├── AGENTS.md                # Project facts, process link, data rules, how drafts are accepted
 ├── .claude/
-│   ├── settings.json        # Credential file blocks, approval rules, add-ons turned on
+│   ├── settings.json        # Credential file blocks and approval rules
 │   └── skills/
 │       ├── tpm-notes/SKILL.md
 │       ├── tpm-game-plan/SKILL.md
@@ -102,12 +97,12 @@ starter/
     ├── bet.md
     └── refresh.md
 docs/
-├── setup.md                 # New: copy the kit, first draft, add-ons, steps to connect and remove
+├── setup.md                 # New: copy the kit, first draft, steps to connect and remove
 ├── tools.md                 # Changed: choosing a model, other assistants, connection entries, kit link
 └── sprint-with-ai.md        # Changed only if its first step needs a link to the bet file
 check.py                     # New: the automatic checks
 .github/workflows/check.yml  # New: runs check.py on every pull request
-new-project.sh               # New: copies the kit, writes .env and commits
+new-project.sh               # New: copies the kit and commits
 README.md                    # Changed: one link to the setup page
 AGENTS.md                    # New: points people and assistants who change this repository to the rules
 ```
@@ -147,10 +142,12 @@ AGENTS.md                    # New: points people and assistants who change this
 10. **Container optional** (US1; FR-009, FR-016 to FR-018), before the tests in step 8: change principle VI, take the
     add-ons out of `starter/.claude/settings.json` and turn them on in the image, stop `new-project.sh` from
     building, and rewrite `docs/setup.md` with the container as its last section.
+11. **Container removed** (US1; FR-009, FR-016 to FR-018): delete the two container files, take them out of
+    `new-project.sh`, the guide, the checks and principle VI. This replaces steps 4 and 10.
 
 Steps 1 to 3 were built before the Docker rule, so step 4 corrected them. It came before all remaining work,
 because later steps add more setup instructions.
 
 ## Complexity Tracking
 
-No constitution violations remain in the design. Step 10 follows principle VI as amended in version 2.0.0.
+No constitution violations remain in the design. Step 11 follows principle VI as amended in version 3.0.0.

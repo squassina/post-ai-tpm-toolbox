@@ -4,9 +4,7 @@ The [starter kit](../starter) is a folder you copy for each customer project. It
 phase documents, commands that draft them, and safe default settings. The [main guide](../README.md)
 explains the phases.
 
-You need Git, a Claude account and [Claude Code](https://code.claude.com/docs/en/setup) 2.1.277 or later. To
-separate customers and keep Claude away from your other files, use the [container](#optional-the-container). It
-needs Docker instead of Claude Code.
+You need Git, a Claude account and [Claude Code](https://code.claude.com/docs/en/setup) 2.1.277 or later.
 
 Without AI, copy only `starter/tpm/templates/` and fill in the templates yourself.
 
@@ -63,9 +61,10 @@ For a Spike, fill in `tpm/templates/spike.md`. After the Bet, see [From bet to s
 - **The settings are a safety net, not a wall.** They stop Claude's file tools from opening common credential
   files, and ask you before it sends, shares or creates things in the tools they list. A script can still read
   any file that you can, so keep secrets out of the folder.
-- **Without the container, all your projects share** one sign-in, your personal settings and add-ons, and one place
-  for session history, which can contain customer material. When a project ends, run `claude purge .` in its folder to
-  delete its history from your machine.
+- **All your projects share** one sign-in, your personal settings and add-ons, and one place for session history,
+  which can contain customer material. Claude can also reach your other project folders. If a customer needs real
+  separation, use another user account on your computer, or another computer. When a project ends, run
+  `claude purge .` in its folder to delete its history from your machine.
 - **An existing `CLAUDE.md` or `CLAUDE.local.md`** in the project folder stops Claude Code from loading `AGENTS.md`.
   Add the line `@AGENTS.md` to your `CLAUDE.md`.
 
@@ -85,37 +84,3 @@ Optional. Read [what each one can see and send](tools.md#connections) first.
   ```
 
   To remove it, run `claude mcp remove github`. Delete the token on GitHub.
-
-## Optional: the container
-
-A **container** is a separate space with its own tools. It sees this project folder but not your other files, and
-each project gets its own sign-in and session history. It also has spec-kit, caveman and ponytail at fixed
-versions. See [Tools](tools.md) for what they do.
-
-You need [Docker](https://docs.docker.com/get-started/get-docker/) with Compose. The build takes a few minutes and
-about 2 GB:
-
-```bash
-docker compose build
-docker compose run --rm claude
-```
-
-For any other command on this page, put `docker compose run --rm claude` in front of it.
-
-- **Turn off an add-on**: `specify integration uninstall claude`, or
-  `claude plugin disable caveman@caveman --scope local`, or the same with `ponytail@ponytail`. Keep the `.specify/`
-  folder, or the next start adds the spec-kit commands again.
-- **If you clone a project with Git**, create its `.env`. Never copy one from another project, because it names the
-  storage:
-
-  ```bash
-  echo "STORAGE_NAME=tpm-$(date +%s)" > .env
-  echo "HOST_UID=$(id -u)" >> .env
-  ```
-
-- **On Linux, "Permission denied" in the project folder** means that `HOST_UID` is missing from `.env`. Add it, run
-  `docker compose down -v` and build again.
-- **Update**: change the versions, image digest and snapshot dates in `.docker/Dockerfile`, then build again. For
-  spec-kit, also run `specify integration upgrade`.
-- **Sign out and delete the session history**: `docker compose down -v`. Your project files stay. Add `--rmi local`
-  to remove the tools too.

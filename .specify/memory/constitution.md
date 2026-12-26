@@ -44,19 +44,14 @@ Rationale: tools change faster than the way teams agree on and deliver work.
 
 Rationale: a guide that nobody finishes reading changes nothing.
 
-### VI. Files First, Container Optional
+### VI. Files Only
 
-- The kit MUST work as plain files with an AI assistant that the reader already has. A core step MUST NOT need
-  Docker or an add-on.
-- The kit MUST offer a container for people who want to keep customers apart, and the guide MUST say what they lose
-  without it.
-- Container files MUST pin the version of each tool they install, and MUST NOT contain credentials.
-- The container MUST get only the project folder and its own storage. It MUST NOT get the home folder, host
-  credentials or the Docker socket.
-- This repository's own checks MUST run in the container, with nothing installed on the host for them.
+- The kit MUST work as plain files with an AI assistant that the reader already has. It MUST NOT contain a container
+  or need an add-on.
+- The guide MUST say what projects on the same computer share.
+- This repository's own checks MUST need only Python 3, with nothing else installed for them.
 
-Rationale: instructions, skills and templates are text, and need no special environment. A container still gives
-separate sign-ins, fixed versions and an assistant that sees one project instead of the whole machine.
+Rationale: instructions, skills and templates are text, and need no special environment.
 
 ## Content Constraints
 
@@ -84,7 +79,10 @@ Versions follow semantic versioning: MAJOR for removed or redefined principles, 
 principles or sections, PATCH for clarifications. Every plan MUST include a Constitution Check, and
 any violation MUST be justified in the plan or removed.
 
-**Version**: 2.0.0 | **Ratified**: 2026-12-03 | **Last Amended**: 2026-12-25
+**Version**: 3.0.0 | **Ratified**: 2026-12-03 | **Last Amended**: 2026-12-25
+
+3.0.0: principle VI removed the container. The owner decided this because a container does not make sense for a set of
+skills.
 
 2.0.0: principle VI made Docker optional for the kit. The owner decided this because the kit is instructions, skills
 and templates, which do not need it.

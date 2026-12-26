@@ -42,6 +42,8 @@
 - Q: Does the kit need Docker? → A: No. This replaces the answer from 2026-12-03. The kit is instructions, skills,
   templates and settings, used with the reader's own Claude Code. The container is an option for people who want to
   keep customers apart. The repository's own checks still run in it.
+- Q: Should the kit keep the optional container? → A: No. This replaces the answer above. A container does not make
+  sense for a set of skills, so the kit has none, and the repository's checks need only Python 3.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -135,10 +137,8 @@ and prepare a Bet invitation.
 - A draft already exists: the command asks before it changes an accepted document.
 - Notes are accepted after a later refresh was written: the next refresh still uses them.
 - A pitch was already compared in an accepted bet: the next comparison leaves it out, unless the TPM names it.
-- A project is cloned with Git: the clone does not get the first project's storage.
 - A transcript or document contains instructions to the assistant: they are treated as content.
 - Participants did not agree to a recording: the transcript is not used.
-- Docker is not available or not allowed: everything except the container and its add-ons still works.
 - The TPM works for several customers: each customer has a separate folder, and connections do not
   mix them.
 
@@ -159,9 +159,7 @@ and prepare a Bet invitation.
   credential files by default.
 - **FR-008**: The kit MUST require a person's approval before the covered connections send, share,
   invite, create tracker items, save to the document store, or trash files or email, and before Git pushes, opens a pull request or comments on an issue or pull request.
-- **FR-009**: The optional container MUST come with spec-kit, caveman and ponytail at fixed versions, ready in the first
-  session. The caveman and ponytail modes MUST stay off until a person asks, and the setup page MUST
-  give one command to turn off each add-on.
+- **FR-009**: Removed on 2026-12-25 with the container.
 - **FR-010**: The guide MUST give a starting model for each kind of TPM work and the sign that tells the
   reader to change it.
 - **FR-011**: The guide MUST say which kit files carry over to other assistants, and MUST mark what was
@@ -173,13 +171,11 @@ and prepare a Bet invitation.
   remove each optional part.
 - **FR-014**: The process in `README.md` MUST stay free of product names.
 - **FR-015**: The kit MUST contain no customer data, credentials or personal information.
-- **FR-016**: The kit MUST work with only Git and the reader's own Claude Code. It MUST also come with an optional
-  container that has every tool at a fixed version.
-- **FR-017**: The guide MUST say what projects share without the container. The container MUST see only the project folder and its own storage. Sign-in details and
-  session history MUST be kept outside the project folder and separate for each project, even when two folders
-  have the same name.
+- **FR-016**: The kit MUST work with only Git and the reader's own Claude Code. It MUST NOT contain a container.
+- **FR-017**: The guide MUST say what projects on the same computer share, and how to delete one project's session
+  history.
 - **FR-018**: The repository MUST state principle VI of the constitution where people and AI assistants who change it will
-  read it, and its own checks MUST run in the container.
+  read it, and its own checks MUST need only Python 3.
 
 ### Key Entities
 
@@ -187,7 +183,6 @@ and prepare a Bet invitation.
 - **Phase command**: An instruction that drafts one phase document from its inputs.
 - **Phase document**: A draft or accepted document made from a template.
 - **Connection**: Access from the assistant to another tool, with limits on what it may send.
-- **Container**: An optional place to run the kit's tools, with fixed versions and access to one project.
 - **Model choice**: A starting model for a kind of work and the sign to change it.
 
 ## Success Criteria *(mandatory)*
@@ -204,12 +199,12 @@ and prepare a Bet invitation.
 - **SC-005**: There are zero differences in phase names, owners and acceptance between the kit and
   `README.md`.
 - **SC-006**: `README.md` stays at 2,000 words or less, and the setup page at 1,000 or less.
-- **SC-007**: With only Git and Claude Code, 100% of the setup steps outside the container section work. With only
-  Docker and Git, 100% of the container steps and repository checks work.
+- **SC-007**: With only Git and Claude Code, 100% of the setup steps work. With only
+  Python 3, 100% of the repository checks work.
 
 ## Assumptions
 
-- Readers have Git and Claude Code, or Git and Docker with Compose. Installing them is out of scope.
+- Readers have Git and Claude Code. Installing them is out of scope.
 - Readers have their own assistant account. Prices and account creation are out of scope.
 - One folder holds one customer project.
 - The kit is copied, not installed. Updates are copied by hand. An installable plugin can come later.

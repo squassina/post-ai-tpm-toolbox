@@ -26,10 +26,12 @@ fictional material.
 
 Pull requests 2 to 6 are merged. A second audit on 2026-12-06 found two more problems. T054, T055, T057 and T058
 corrected them. Pull request 4 added T031, T032, T060 and T061 on 2026-12-25. Pull request 5 made
-Docker optional (T062 to T066). Pull request 6 added T033 to T037, with the test results in `quickstart.md`. T067
-added automatic checks on the branch `007-automatic-checks`. To continue:
+Docker optional (T062 to T066). Pull request 6 added T033 to T037, with the test results in `quickstart.md`. Pull
+request 7 added automatic checks (T067). T069 removes the container on the branch `008-remove-docker`, so earlier tasks
+about Docker are history. To continue:
 
-1. OWNER: read and merge T067, then make the check required on `main` (T068).
+1. OWNER: read and merge T069 (T070). The GitHub workflow is off for now. Turn it on before you make the check required
+   on `main` (T068), or every pull request is blocked.
 2. OWNER: ask a TPM who has not seen the guide for T039. The same person can do T026 of the
    [first feature](../001-post-ai-tpm-guide/tasks.md), if they do it before T039. T025 there is also open.
 
@@ -39,7 +41,7 @@ Not tested: macOS, Windows and ARM machines.
 
 ## Phase 1: Setup
 
-No setup tasks. `starter/` is created with its first file, and the container is added in T017 and T018.
+No setup tasks. `starter/` is created with its first file, and the container was added in T017 and T018, then removed in T069.
 
 ---
 
@@ -203,7 +205,9 @@ invitation. A person is asked before each one leaves
 - [X] T059 OWNER: read the changes from T031 to T037 and T060 to T066 in `starter/`, `docs/`, `.specify/memory/constitution.md` and `specs/002-tpm-starter-kit/` before merge, as the constitution requires
   - Done on 2026-12-25 for pull requests 4, 5 and 6
 - [X] T067 Replace the automatic checks in both `quickstart.md` files with `check.py`, and run it on every pull request with `.github/workflows/check.yml`. Compare who accepts each document, test the approval rules, compare versions with the Dockerfile, and compare the text that every skill and template repeats. Correct the caveman version in `docs/tools.md` (SC-005, FR-008, FR-018)
-- [ ] T068 OWNER: read the changes from T067, then make the check required on `main`
+- [ ] T068 OWNER: read the changes from T067, turn the workflow on with `gh workflow enable check.yml`, then make the check required on `main`
+- [X] T069 Remove the container: delete `starter/compose.yaml` and `starter/.docker/`, take them out of `new-project.sh`, `starter/AGENTS.md`, `docs/`, `AGENTS.md`, `check.py` and `.github/workflows/check.yml`, and change principle VI in `.specify/memory/constitution.md` (FR-016 to FR-018)
+- [ ] T070 OWNER: read the changes from T069 before merge, as the constitution requires
 - [ ] T039 OWNER: ask a TPM to follow `docs/setup.md`, and record the time to a first draft in `specs/002-tpm-starter-kit/quickstart.md` (SC-001)
 
 ---
@@ -221,7 +225,6 @@ All stories → T035-T037 → T059, T039 (owner)
 
 - **The audit fixes come before T031 and T032**, because all three change the setup steps. T055 and T032 both change
   the connection table.
-- **The Docker tasks come first.** The other stories add setup steps, and those must already use the container.
 - **US2** needs the rewritten tools page from T023, because it changes the same file.
 - **US3** needs the sign-in from T024 for T030, and the page from T022 for T031.
 - **US4** needs the page from T022 and the sign-in from T024.
@@ -238,12 +241,11 @@ All stories → T035-T037 → T059, T039 (owner)
 
 ## Implementation Strategy
 
-1. **MVP**: T001 to T024, T040 and T041. A TPM can draft all four phase documents with only Docker and Git on the machine.
+1. **MVP**: T001 to T024, T040 and T041. A TPM can draft all four phase documents with only Claude Code and Git on the machine.
 2. **Audit fixes**: T042 to T050, then T054, T055, T057 and T058. They protect customer data and feedback, so they come before new work.
 3. **Models**: T025 to T027 (done).
 4. **Meeting notes**: T028 to T031.
 5. **Connections**: T032 to T034. They carry the most risk to customer data, so they come last.
 6. **Validate**: T035 to T037, T053 and T039.
 
-Do not merge before T041. Until then, the container breaks principle VI and FR-017. After that, stop at any checkpoint
-and the finished stories can be released.
+Stop at any checkpoint, and the finished stories can be released.

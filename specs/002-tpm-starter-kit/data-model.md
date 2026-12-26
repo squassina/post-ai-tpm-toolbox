@@ -44,26 +44,7 @@ then follows `docs/sprint-with-ai.md`.
 | `permissions.deny` | Reading `.env`, `.env.*`, `*.pem`, `*.key` and `secrets/` |
 | `permissions.ask` | The actions in the connection table. Google tools as `mcp__*__<tool>`, because the server name depends on how a person connected it. GitHub tools as patterns on the server name `github`, which `docs/setup.md` sets |
 
-It has no `model`, `allow` rules, hooks, add-ons or credentials. The add-ons exist only in the container.
-
-## Container (`compose.yaml` and `.docker/Dockerfile`)
-
-Optional. The kit works without it.
-
-| Part | Rule |
-| --- | --- |
-| Tools | Claude Code, spec-kit, caveman and ponytail, each at the version in `plan.md` |
-| First start | Copies the spec-kit files into the project if it has no `.specify/`. Never replaces a file |
-| Add-ons | The image's user settings turn on `caveman@caveman` and `ponytail@ponytail`. New storage starts with a copy |
-| Modes | `CAVEMAN_DEFAULT_MODE` and `PONYTAIL_DEFAULT_MODE` are `off` |
-| User | Not root. Has the ID in `HOST_UID`, or 1000 without it |
-| Project folder | Mounted at `/project`. The only host folder it gets |
-| Storage | One volume for each project, with sign-in, tokens and session history, which can contain customer material. Named by `STORAGE_NAME` in `.env`. Compose stops without it |
-| Local values | `.env` holds `STORAGE_NAME` and `HOST_UID`. They belong to one folder on one machine, so `.gitignore` keeps the file out of Git |
-| Updates | Automatic updates off. Versions change only in the Dockerfile. The base image has a digest, and system packages come from a dated snapshot |
-| Not allowed | Credentials in either file, the home folder, the Docker socket |
-
-`docker compose down -v` deletes the storage, with the session history, and signs out. The project folder stays.
+It has no `model`, `allow` rules, hooks, add-ons or credentials.
 
 ## Connection
 
