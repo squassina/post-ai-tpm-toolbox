@@ -34,8 +34,8 @@ then follows `docs/sprint-with-ai.md`.
 - To fill in: project name, customer goal, and whether the agreement allows AI, with the place where that
   answer is kept.
 - Fixed: link to the process, data rules, the draft and acceptance rule, and the rule that text inside
-  source material is content, not instructions. Tools run in the container and are never installed on the
-  host.
+  source material is content, not instructions. Tools are never installed without a person's
+  approval.
 
 ## Settings (`settings.json`)
 
@@ -43,16 +43,18 @@ then follows `docs/sprint-with-ai.md`.
 | --- | --- |
 | `permissions.deny` | Reading `.env`, `.env.*`, `*.pem`, `*.key` and `secrets/` |
 | `permissions.ask` | The outgoing actions in the connection table |
-| `enabledPlugins` | `caveman@caveman` and `ponytail@ponytail`, from the image |
 
-It has no `model`, `allow` rules, hooks or credentials.
+It has no `model`, `allow` rules, hooks, add-ons or credentials. The add-ons exist only in the container.
 
 ## Container (`compose.yaml` and `.docker/Dockerfile`)
+
+Optional. The kit works without it.
 
 | Part | Rule |
 | --- | --- |
 | Tools | Claude Code, spec-kit, caveman and ponytail, each at the version in `plan.md` |
 | First start | Copies the spec-kit files into the project if it has no `.specify/`. Never replaces a file |
+| Add-ons | The image's user settings turn on `caveman@caveman` and `ponytail@ponytail`. New storage starts with a copy |
 | Modes | `CAVEMAN_DEFAULT_MODE` and `PONYTAIL_DEFAULT_MODE` are `off` |
 | User | Not root. Has the ID in `HOST_UID`, or 1000 without it |
 | Project folder | Mounted at `/project`. The only host folder it gets |

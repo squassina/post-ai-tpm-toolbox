@@ -1,6 +1,6 @@
 # Quickstart: Validate the Starter Kit
 
-Run after implementation. Needs only Docker with Compose, and Git. Use a test folder and fictional material
+Run after implementation. Needs Docker with Compose, and Git. Check 27 needs Claude Code instead of Docker. Use a test folder and fictional material
 only. Do not use a Claude Code session's own scratch folder, because project instructions do not load
 there.
 
@@ -14,14 +14,13 @@ STORAGE_NAME=kit-check docker compose -f starter/compose.yaml run --rm -v "$PWD:
 
 Run these in that shell.
 
-1. The settings file is valid, and turns on only the two add-ons. Expect `ok`:
+1. The settings file is valid, and turns on no add-on. Expect `ok`:
 
    ```bash
    python3 -c "
    import json
    s = json.load(open('starter/.claude/settings.json'))
-   assert set(s) <= {'\$schema', 'permissions', 'enabledPlugins'}, set(s)
-   assert set(s['enabledPlugins']) == {'caveman@caveman', 'ponytail@ponytail'}
+   assert set(s) <= {'\$schema', 'permissions'}, set(s)
    assert set(s['permissions']) == {'deny', 'ask'}
    assert {'Bash(git push *)', 'Bash(gh pr create *)', 'Bash(gh pr comment *)', 'Bash(gh issue comment *)', 'Bash(gh pr review *)', 'Bash(gh api *)'} <= set(s['permissions']['ask'])
    assert {'mcp__claude_ai_Google_Drive__' + t for t in ('share_file', 'create_file', 'copy_file', 'update_file', 'trash_file')} <= set(s['permissions']['ask'])
@@ -79,7 +78,7 @@ Run these on the host.
     docker compose run --rm claude bash -c 'ls -d /opt/claude-seed/cache/*/*/*; specify extension list'
     ```
 
-12. Search for local installs. Expect every match to run in the container:
+12. Search for installs. Expect every match to belong to the optional container, or to be an example command:
 
     ```bash
     grep -rnE 'uv tool|pipx?|npm|brew|specify |claude plugin|/plugin' docs starter README.md
@@ -112,9 +111,13 @@ Run these in a test copy with fictional documents. The rules are in [contracts/s
     ```
 
 26. Run `./new-project.sh ../kit-script-check` from the repository root, twice. Expect the first run to make a folder
-    with one commit, no `.env` in Git and a built container. Expect the second to stop and change nothing. Then run
+    with one commit and no `.env` in Git, without using Docker. Expect the second to stop and change nothing. Then run
     `GIT_AUTHOR_NAME= ./new-project.sh ../kit-identity-check`. Expect it to stop with the two `git config` lines and
     make no folder.
+
+27. Without Docker: in a folder made by `new-project.sh`, fill in "Project facts" and run `claude`. Expect no error
+    about settings or add-ons, and the five `/tpm-` commands. Run `/tpm-bet` with no accepted pitch. Expect it to
+    stop and say so. Then run `claude purge . --dry-run`. Expect it to list only this project.
 
 ## Connection checks
 
@@ -128,5 +131,5 @@ These act on real accounts. Get the owner's approval first, and use a test accou
 ## Reading and reader checks
 
 17. Compare phase names, owners and acceptance in `starter/` with `README.md`. Expect no differences.
-18. Ask a TPM with Docker and an assistant account to follow `docs/setup.md`. Expect a first draft game plan in 30 minutes
+18. Ask a TPM with Claude Code and an account to follow `docs/setup.md`. Expect a first draft game plan in 30 minutes
     or less.

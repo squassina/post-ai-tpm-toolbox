@@ -1,6 +1,6 @@
 # Implementation Plan: TPM Starter Kit
 
-**Branch**: `002-tpm-starter-kit` | **Date**: 2026-12-03, amended 2026-12-04 | **Spec**: [spec.md](spec.md)
+**Branch**: `002-tpm-starter-kit` | **Date**: 2026-12-03, amended 2026-12-25 | **Spec**: [spec.md](spec.md)
 
 **Input**: Feature specification from `/specs/002-tpm-starter-kit/spec.md`
 
@@ -9,8 +9,8 @@
 Add a `starter/` folder that a TPM copies into a customer project. It holds project instructions, safe
 default settings, five skills and six templates. A new setup page covers installation and connections,
 and the tools page gains advice on choosing a model. spec-kit, caveman and ponytail are built
-into the container from their own sources, not copied into the kit. Every tool runs in a container that comes with the
-kit. The reader installs only Docker and Git.
+into the container from their own sources, not copied into the kit. The kit is plain files for the
+reader's own Claude Code, and the container is optional.
 
 The 2026-12-04 amendment adds delivery step 7, which corrects what an audit found in the finished parts. It adds no
 new command or page. The reasons are in [research.md](research.md), section 12.
@@ -18,26 +18,29 @@ new command or page. The reasons are in [research.md](research.md), section 12.
 The 2026-12-06 amendment adds two more fixes to step 7 from a second audit. It adds no new file. The reasons are in
 [research.md](research.md), section 13.
 
+The 2026-12-25 amendment makes the container optional (step 10). The reasons are in [research.md](research.md),
+section 15.
+
 ## Technical Context
 
 **Language/Version**: Markdown, one JSON settings file, one Dockerfile and one Compose file
 
-**Primary Dependencies**: Docker with Compose, and Git, on the host. In the container: Claude Code 2.1.335,
+**Primary Dependencies**: Git and Claude Code 2.1.277 or later. In the optional container: Claude Code 2.1.335,
 spec-kit 1.4.7 with its `github` extension 1.0.7, caveman 5.1.0 and ponytail 5.3.3, on
 `node:24-trixie-slim`. Optional: claude.ai connectors
 
-**Storage**: Files in the customer project folder. Sign-in in a Docker volume for each project
+**Storage**: Files in the customer project folder. With the container, sign-in in a Docker volume for each project
 
 **Testing**: The checks in [quickstart.md](quickstart.md), run on a fictional project
 
-**Target Platform**: Claude Code in Docker for the full kit. Templates work in any editor
+**Target Platform**: Claude Code, on the reader's machine or in the container. Templates work in any editor
 
 **Project Type**: Documentation with a copyable project template
 
 **Performance Goals**: From an empty folder to a first draft in 30 minutes or less
 
 **Constraints**: Pages need no build step. No scripts, except the one-line
-container entrypoint and `new-project.sh`, which the owner asked for on 2026-12-04. No third-party code in `starter/`. No local installs.
+container entrypoint and `new-project.sh`, which the owner asked for on 2026-12-04. No third-party code in `starter/`. No core step needs Docker.
 `README.md` has at most 2,000 words and names no product. No customer data
 
 **Scale/Scope**: 16 kit files, one new page, three changed pages, one root instruction file
@@ -53,7 +56,7 @@ container entrypoint and `new-project.sh`, which the owner asked for on 2026-12-
 | III. Every Practice Is Usable | Each skill has a command, inputs, an output and a sample run | Pass | Pass |
 | IV. Tools Serve the Process | Product details stay in `starter/` and `docs/`. Commands are tested | Pass | Pass |
 | V. Short and Plain | One new page, for setup. Model advice goes in the existing tools page | Pass | Pass |
-| VI. Docker, Not Local Installs | Two container files with fixed versions. All steps and checks run in them | Fail: the first setup page used local installs | Pass. Delivery step 4 replaced the local installs |
+| VI. Files First, Container Optional | The kit is Markdown and one settings file. The container adds fixed versions and separate storage, and the setup page says what is lost without it | Fail: every step needed Docker | Pass, with delivery step 10 |
 
 Content constraints: the pages still render on GitHub without a build step. The sample project is
 fictional, and the kit repeats the customer permission rule because it is used without this repository.
@@ -101,7 +104,7 @@ docs/
 ├── setup.md                 # New: copy the kit, first draft, add-ons, steps to connect and remove
 ├── tools.md                 # Changed: choosing a model, other assistants, connection entries, kit link
 └── sprint-with-ai.md        # Changed only if its first step needs a link to the bet file
-new-project.sh               # New: copies the kit, writes .env, commits and builds the container
+new-project.sh               # New: copies the kit, writes .env and commits
 README.md                    # Changed: one link to the setup page
 AGENTS.md                    # New: points people and assistants who change this repository to the rules
 ```
@@ -138,11 +141,13 @@ AGENTS.md                    # New: points people and assistants who change this
    remove it in `docs/setup.md`. Tests that send or create anything need
    the owner's approval and a test account or repository.
 9. **Validate** (SC-001 to SC-007): run [quickstart.md](quickstart.md).
+10. **Container optional** (US1; FR-009, FR-016 to FR-018), before the tests in step 8: change principle VI, take the
+    add-ons out of `starter/.claude/settings.json` and turn them on in the image, stop `new-project.sh` from
+    building, and rewrite `docs/setup.md` with the container as its last section.
 
 Steps 1 to 3 were built before the Docker rule, so step 4 corrected them. It came before all remaining work,
 because later steps add more setup instructions.
 
 ## Complexity Tracking
 
-No constitution violations remain in the design. Delivery step 4 removed the local installs that broke
-principle VI.
+No constitution violations remain in the design. Step 10 follows principle VI as amended in version 2.0.0.
