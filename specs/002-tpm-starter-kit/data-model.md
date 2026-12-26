@@ -71,8 +71,8 @@ source.
 | Connection | Use | Actions that need approval |
 | --- | --- | --- |
 | Fathom | Read one named transcript for `/tpm-notes` | None. It only reads |
-| Google Drive | Read a named document, save an accepted one | `share_file` |
-| Gmail | Draft a status update | `send_message`, `reply`, `forward` |
+| Google Drive | Read a named document, save an accepted one | `share_file`, `create_file`, `copy_file`, `update_file`, `trash_file` |
+| Gmail | Draft a status update | `send_message`, `reply`, `forward`, `trash_message`, `trash_thread` |
 | Google Calendar | Prepare the Bet and the sprint review | `create_event`, `update_event`, `delete_event`, `respond_to_event` |
 | GitHub | Send accepted tasks to the tracker, and publish code or comments | `issue_write`, `gh issue create`, `gh issue comment`, `gh pr create`, `gh pr comment`, `gh pr review`, `gh api`, `git push`, and the GitHub MCP tools that create a pull request or a comment |
 

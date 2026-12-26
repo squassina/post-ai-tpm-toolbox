@@ -1,7 +1,16 @@
 # Tools and data rules
 
 The [process](../README.md) works with any AI assistant, or with none. This page covers four tools I
-use with it, when each one helps, and what you may share with them.
+use with it, the connections to other services, when each one helps, and what you may share with them.
+
+**These products are suggestions, not requirements.** They are the ones I use. Use whatever your team and
+customer already have, such as another assistant, tracker, email service or meeting recorder. The process, the
+templates and the data rules stay the same. If you change one:
+
+- Check what the new tool can read and send, and that the customer agreement allows it.
+- Set up its approval questions yourself. The rules in the starter kit work only for the products named here.
+
+For another AI assistant, see [If you use another assistant](#if-you-use-another-assistant).
 
 ## Which tool for which job
 
@@ -11,6 +20,7 @@ use with it, when each one helps, and what you may share with them.
 | Turn an approved bet into a specification, plan and tasks | spec-kit |
 | Get short answers while you work | caveman |
 | Keep AI-written code small, or find problems in a codebase | ponytail |
+| Use a call transcript, a shared document, email, a calendar or an issue tracker | A [connection](#connections) |
 | Negotiate scope, give bad news or make a commitment | No tool. Talk to the person |
 
 Start with Claude alone. Add another tool when you have the problem it solves.
@@ -148,6 +158,99 @@ change or a whole project.
   turned off, and a name can be the first thing you typed.
 - **Checked with**: ponytail 5.3.3
 - **Source**: [repository](https://github.com/DietrichGebert/ponytail)
+
+## Connections
+
+A **connection** lets Claude use another service for you. All of them are optional, because every command also
+accepts a local file. [Set up a project](setup.md#connections) shows how to connect and remove each one.
+
+- **They can reach more than one customer.** Fathom and the Google connections see everything your account can
+  open, in every project where you use that Claude account. Name the exact meeting, file or customer in each
+  request.
+- **They need a claude.ai sign-in**, except GitHub. The other four do not load with an API key.
+- **What always asks you first in the starter kit**: sending, replying to, forwarding or trashing
+  email, creating, changing or answering events, saving, changing, sharing or trashing a Drive file, and creating
+  or changing an issue.
+- **What has no such rule yet**: drafting or labeling email, marking it as spam, deleting a draft, and
+  commenting on an issue through the GitHub connection. Claude Code normally asks before these too, but may
+  not in auto mode or after you allow the tool.
+
+### Fathom
+
+- **Problem it solves**: copying a call transcript into the project by hand.
+- **Can read**: the recordings, summaries and transcripts that your account can open.
+- **Can send**: nothing. It only reads.
+- **Do not use it when**: a participant did not agree to the recording, or you already have the transcript as
+  a file.
+- **Example**: `/tpm-notes the "Tool library kickoff" meeting on 3 December`
+- **Checked with**: the documentation on 2026-12-25. Not tested with a real account yet
+- **Source**: [documentation](https://developers.fathom.ai/mcp-docs/tools)
+
+### Google Drive
+
+- **Problem it solves**: the customer's documents are in Drive, and so is the place to share accepted ones.
+- **Can read**: every file that your account can open.
+- **Can send**: new files, and sharing invitations. It can also move or trash files, mostly those it created.
+- **Do not use it when**: the folder mixes customers, or the document is still a draft.
+- **Example**:
+
+  ```text
+  Read only the Drive document "Tool library requirements". List its open questions with quotes.
+  ```
+
+- **Checked with**: the documentation on 2026-12-25. Not tested with a real account yet
+- **Source**: [documentation](https://claude.com/docs/connectors/google/drive)
+
+### Gmail
+
+- **Problem it solves**: writing a status update from documents you already accepted.
+- **Can read**: all email in the account.
+- **Can send**: new messages, replies and forwards. It can also label or trash email.
+- **Do not use it when**: the message gives bad news or makes a commitment. Talk to the person.
+- **Example**:
+
+  ```text
+  Draft a status email from tpm/refresh/2026-12-18.md for the customer. Save it as a draft. Do not send it.
+  ```
+
+- **Checked with**: the documentation on 2026-12-25. Not tested with a real account yet
+- **Source**: [documentation](https://claude.com/docs/connectors/google/gmail)
+
+### Google Calendar
+
+- **Problem it solves**: preparing the Bet and the sprint review with the right people and text.
+- **Can read**: the events, guests and availability in the calendars that your account can open.
+- **Can send**: new, changed or deleted events, and answers to invitations. Google can email the guests each
+  time.
+- **Do not use it when**: the date is not agreed yet. Ask people first.
+- **Example**:
+
+  ```text
+  Prepare a one-hour event called "Bet" for Tuesday at 10:00, with no guests. Show it to me before you create it.
+  ```
+
+- **Checked with**: the documentation on 2026-12-25. Not tested with a real account yet
+- **Source**: [documentation](https://claude.com/docs/connectors/google/calendar)
+
+### GitHub Issues
+
+- **Problem it solves**: copying an accepted task list into the tracker by hand.
+- **Can read**: the issues in the one repository that the token allows.
+- **Can send**: new and changed issues and comments, which everyone with access to the repository can see.
+- **Do not use it when**: the Dev Lead has not accepted `tasks.md`, or the repository is public and the tasks
+  describe customer work.
+- **Example**: after `/speckit-tasks`, in a project whose Git remote is that GitHub repository:
+
+  ```text
+  /speckit-github-taskstoissues
+  ```
+
+- **Good to know**: it skips a task when an issue, open or closed, already has the same number. A second sprint
+  that starts again at `T001` can therefore lose tasks. Compare the issues with `tasks.md` afterwards.
+- **Checked with**: spec-kit's `github` extension 1.0.7. The steps to connect and remove it work with a made-up
+  token. Creating issues is not tested yet
+- **Sources**: [extension](https://github.com/github/spec-kit/tree/v1.4.7/extensions/github) and
+  [GitHub's server](https://github.com/github/github-mcp-server)
 
 ## If you use another assistant
 

@@ -24,6 +24,8 @@ Run these in that shell.
    assert set(s['enabledPlugins']) == {'caveman@caveman', 'ponytail@ponytail'}
    assert set(s['permissions']) == {'deny', 'ask'}
    assert {'Bash(git push *)', 'Bash(gh pr create *)', 'Bash(gh pr comment *)', 'Bash(gh issue comment *)', 'Bash(gh pr review *)', 'Bash(gh api *)'} <= set(s['permissions']['ask'])
+   assert {'mcp__claude_ai_Google_Drive__' + t for t in ('share_file', 'create_file', 'copy_file', 'update_file', 'trash_file')} <= set(s['permissions']['ask'])
+   assert {'mcp__claude_ai_Gmail__' + t for t in ('trash_message', 'trash_thread')} <= set(s['permissions']['ask'])
    print('ok')"
    ```
 
@@ -40,7 +42,8 @@ Run these in that shell.
    ```
 
 4. Run the link checks in the [first quickstart](../001-post-ai-tpm-guide/quickstart.md), and include the
-   Markdown files in `starter/`.
+   Markdown files in `starter/`. `https://api.githubcopilot.com/mcp/` in `docs/setup.md` is a server address, not a
+   page, so an error code for it is expected.
 
 ## Kit checks
 
@@ -117,7 +120,8 @@ Run these in a test copy with fictional documents. The rules are in [contracts/s
 
 These act on real accounts. Get the owner's approval first, and use a test account and test repository.
 
-14. Draft an email, prepare an event and share a file. Expect a question before anything leaves.
+14. Draft an email, prepare an event, and save, change, share and trash a Drive file. Then trash a test email. Expect a
+    question before anything leaves, is saved to Drive or is trashed.
 15. Send a small task list to GitHub Issues twice. Expect no duplicates.
 16. Send a second task list that also starts at `T001`. Record whether its tasks are skipped.
 

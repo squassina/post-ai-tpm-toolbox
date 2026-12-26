@@ -233,6 +233,15 @@ An audit on 2026-12-06 found two more problems.
   command anyway, so asking costs little.
 - **Alternatives considered**: Only `git push` would leave comments, which also publish, without a check.
 
+## 14. Approval for saving and trashing
+
+- **Decision**: The Google Drive tools `create_file`, `copy_file`, `update_file` and `trash_file`, and the Gmail tools
+  `trash_message` and `trash_thread`, are in `permissions.ask`. The owner chose this on 2026-12-25 (FR-008).
+- **Rationale**: A file saved in a shared folder reaches other people without a sharing step, and trashing can lose
+  customer material.
+- **Limits**: The names come from the connectors' tool list on 2026-12-25. T033 confirms that each one asks.
+  Drafting, labeling and marking email as spam, and deleting a draft, have no rule.
+
 ## Open items
 
 No clarification is open. The task ID risk in section 9 needs a test during implementation.
