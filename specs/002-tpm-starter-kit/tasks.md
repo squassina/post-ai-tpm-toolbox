@@ -32,8 +32,8 @@ about Docker are history. Pull request 9 closed the audit gaps and added the one
 install (T071, T073). Pull requests 10 and 11 added optional skills, and `/tpm-setup` offers them (T074, T076). To
 continue:
 
-1. OWNER: read the changes from T067. The GitHub workflow is off for now. Turn it on before you make the check required
-   on `main` (T068), or every pull request is blocked.
+1. OWNER: read the changes from T067. The GitHub workflow is on again. After it passes once, make the check
+   required on `main` (T068). From then on, every change to `main` needs a pull request.
 2. OWNER: ask a TPM who has not seen the guide for T039. The same person can do T026 of the
    [first feature](../001-post-ai-tpm-guide/tasks.md), if they do it before T039. T025 there is also open.
 

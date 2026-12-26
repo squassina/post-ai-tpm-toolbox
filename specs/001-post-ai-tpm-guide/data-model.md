@@ -27,10 +27,10 @@ F = full time, P = part time, S = support, - = not involved.
 | Phase | Customer | TPM | Dev Lead | Dev | SME |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | Game Plan | P | F | F | S | S |
-| Spike | - | S | S | F | S |
-| Shape | P | F | F | - | S |
-| Bet | F | F | F | P | - |
-| Build Sprint | P | S | S | F | S |
+| Spike | - | S | P | F | S |
+| Shape | P | F | P | - | S |
+| Bet | P | F | F | P | - |
+| Build Sprint | P | S | P | F | S |
 | Refresh | P | P | P | F | S |
 
 Rule: no role is F in two phases that run together (Spike with Game Plan, first Shape

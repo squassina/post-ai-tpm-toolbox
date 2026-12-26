@@ -39,7 +39,7 @@ flowchart LR
     subgraph start["Once, at the start"]
         GP["Game Plan"] --> S1["First Shape<br/>2 weeks"]
         S1 --> B1["First Bet<br/>1 week"]
-        SP["Spike<br/>until the first Build Sprint"] -->|answers| B1
+        SP["Spike<br/>from the Game Plan<br/>to the first Build Sprint"] -->|answers| B1
     end
     subgraph cycle["Repeats every three weeks"]
         BS["Build Sprint<br/>weeks 1-2"] --> R["Refresh<br/>week 3"]
@@ -81,10 +81,10 @@ A **bet** is a piece of work that the customer and the team agree to deliver in 
 | Phase | Customer | TPM | Dev Lead | Dev | SME |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | Game Plan | P | F | F | S | S |
-| Spike | - | S | S | F | S |
-| Shape | P | F | F | - | S |
-| Bet | F | F | F | P | - |
-| Build Sprint | P | S | S | F | S |
+| Spike | - | S | P | F | S |
+| Shape | P | F | P | - | S |
+| Bet | P | F | F | P | - |
+| Build Sprint | P | S | P | F | S |
 | Refresh | P | P | P | F | S |
 
 **F**: full time. **P**: part time. **S**: support when asked. **-**: not involved.

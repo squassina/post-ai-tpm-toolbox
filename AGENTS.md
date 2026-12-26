@@ -5,8 +5,8 @@ These are for people and AI assistants who change this repository. The rules are
 
 **The kit is only plain files** (principle VI). Do not add a container or an add-on to it.
 
-**Run the checks before you finish a change.** They need Python 3 and nothing else. The GitHub workflow that runs them
-is turned off for now, so nothing runs them for you. From the repository root:
+**Run the checks before you finish a change.** They need Python 3 and nothing else. GitHub also runs them on every
+pull request and every push to `main`. From the repository root:
 
 ```bash
 python3 check.py
