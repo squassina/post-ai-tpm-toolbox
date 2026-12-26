@@ -269,6 +269,17 @@ The results are in [quickstart.md](quickstart.md), under "Results of T033".
 - **Task numbers**: The risk in section 9 is confirmed. The way around it is to continue the numbers from the last issue.
 - **Source**: [permission patterns](https://code.claude.com/docs/en/permissions)
 
+## 17. Automatic checks
+
+- **Decision**: `check.py` replaces the commands in both quickstarts, and `.github/workflows/check.yml` runs it on every
+  pull request. The owner approved this on 2026-12-25.
+- **Rationale**: Nothing ran the checks unless someone remembered. Who accepts a document, the approval rules, versions and
+  step 1 of each skill are written in several places, and `docs/tools.md` already had an old caveman version.
+- **Limits**: It compares text, so a person still reads the full change. It tests approval rules with its own copy of
+  the pattern matching in Claude Code. A site that refuses robots or does not answer is not an error.
+- **Alternatives considered**: A link checker and a Markdown linter would be two more tools to pin, and neither covers
+  the copied facts.
+
 ## Open items
 
 No clarification is open. The task ID risk in section 9 is confirmed, and section 16 has the way around it.

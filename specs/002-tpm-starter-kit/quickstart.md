@@ -12,38 +12,9 @@ STORAGE_NAME=kit-check docker compose -f starter/compose.yaml run --rm -v "$PWD:
 
 ## Automatic checks
 
-Run these in that shell.
-
-1. The settings file is valid, and turns on no add-on. Expect `ok`:
-
-   ```bash
-   python3 -c "
-   import json
-   s = json.load(open('starter/.claude/settings.json'))
-   assert set(s) <= {'\$schema', 'permissions'}, set(s)
-   assert set(s['permissions']) == {'deny', 'ask'}
-   ask = set(s['permissions']['ask'])
-   assert {'Bash(git push *)', 'Bash(git * push*)', 'Bash(gh pr create *)', 'Bash(gh pr comment *)', 'Bash(gh issue comment *)', 'Bash(gh pr review *)', 'Bash(gh api *)'} <= ask
-   assert {'mcp__*__' + t for t in ('send_message', 'reply', 'forward', 'trash_message', 'trash_thread', 'create_event', 'update_event', 'delete_event', 'respond_to_event', 'share_file', 'create_file', 'copy_file', 'update_file', 'trash_file')} <= ask
-   assert {'mcp__github__' + t for t in ('add_*', 'create_*', 'delete_*', 'fork_*', 'merge_*', 'push_*', 'request_*', 'update_*', '*_write')} <= ask
-   print('ok')"
-   ```
-
-2. Word counts. Expect 2,000 or less, then 1,000 or less:
-
-   ```bash
-   wc -w README.md docs/setup.md
-   ```
-
-3. `README.md` names no product. Expect no output:
-
-   ```bash
-   grep -niE 'claude|spec-?kit|caveman|ponytail|fathom|gmail|fable|sonnet|opus|haiku' README.md
-   ```
-
-4. Run the link checks in the [first quickstart](../001-post-ai-tpm-guide/quickstart.md), and include the
-   Markdown files in `starter/`. `https://api.githubcopilot.com/mcp/` in `docs/setup.md` is a server address, not a
-   page, so an error code for it is expected.
+1 to 4. Run `python3 check.py` in that shell. Expect `ok`. GitHub runs it too, on every pull request. It covers the
+settings and approval rules, word counts, product names in `README.md`, links, who accepts each document, versions,
+and text that is repeated on purpose.
 
 ## Kit checks
 

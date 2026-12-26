@@ -40,7 +40,8 @@ spec-kit 1.4.7 with its `github` extension 1.0.7, caveman 5.1.0 and ponytail 5.3
 **Performance Goals**: From an empty folder to a first draft in 30 minutes or less
 
 **Constraints**: Pages need no build step. No scripts, except the one-line
-container entrypoint and `new-project.sh`, which the owner asked for on 2026-12-04. No third-party code in `starter/`. No core step needs Docker.
+container entrypoint, `new-project.sh`, which the owner asked for on 2026-12-04, and `check.py`, which the owner
+approved on 2026-12-25. No third-party code in `starter/`. No core step needs Docker.
 `README.md` has at most 2,000 words and names no product. No customer data
 
 **Scale/Scope**: 16 kit files, one new page, three changed pages, one root instruction file
@@ -104,6 +105,8 @@ docs/
 ├── setup.md                 # New: copy the kit, first draft, add-ons, steps to connect and remove
 ├── tools.md                 # Changed: choosing a model, other assistants, connection entries, kit link
 └── sprint-with-ai.md        # Changed only if its first step needs a link to the bet file
+check.py                     # New: the automatic checks
+.github/workflows/check.yml  # New: runs check.py on every pull request
 new-project.sh               # New: copies the kit, writes .env and commits
 README.md                    # Changed: one link to the setup page
 AGENTS.md                    # New: points people and assistants who change this repository to the rules
