@@ -1,22 +1,21 @@
 # Build with AI developer agents
 
 An **agent** is an AI assistant that does a whole development task by itself: it changes the code, runs the tests and
-proposes the result. A Dev who asks an assistant for help, step by step, is not using an agent.
+proposes the result. A Dev who asks an assistant for help, step by step, is not using one.
 
 This page is for the [Build Sprint](../README.md#build-sprint), after the [sprint package](sprint-with-ai.md) is accepted.
-Agents are optional. The advice on this page is my opinion, not a measured result.
+Agents are optional. This advice is my opinion, not a measured result.
 
-**Before you start:** confirm that the customer agreement allows AI on the code, not only on documents. Tell the customer
-that agents do part of the work. See the [data rules](tools.md#data-rules).
+**Before you start:** confirm that the customer agreement allows AI on the code, not only on documents. If it does not say,
+ask. If it says no, people do every task. Tell the customer that agents do part of the work. See the
+[data rules](tools.md#data-rules).
 
 ## Who does what
 
-| Role | With agents |
-| --- | --- |
-| Dev Lead | Sets the limits, accepts who does each task, and still accepts the code of the sprint |
-| Dev | Is responsible for each agent task they assign: checks the result, merges it and answers for it |
-| TPM | Follows the status and raises what is stuck |
-| Customer | Accepts or rejects the result of the sprint, as always |
+- **Dev Lead**: sets the limits, and accepts who does each task and the sprint's code.
+- **Dev**: answers for each agent task they assign, checks the result and merges it.
+- **TPM**: accepts the status, and raises what is stuck.
+- **Customer**: accepts or rejects the sprint's result.
 
 An agent is a worker, not a role. Each agent task has one responsible Dev.
 
@@ -27,26 +26,26 @@ The Dev Lead and the Devs fill in a [sprint board](../starter/tpm/templates/spri
 
 | Give it to an agent when | Keep it with a person when |
 | --- | --- |
-| The requirement is clear, and a test can show that it works | The result is unclear or a matter of taste |
+| The requirement is clear and testable | The result is unclear or a matter of taste |
 | It changes a few files that you know | It touches sign-in, payments, personal data or live systems |
 | A Dev can review it in one sitting | Nobody on the team could explain the change |
 | A mistake is easy to undo | It adds a dependency or changes the design |
 
-If one line on the right fits, a person does the task.
+If one line on the right fits, choose a person.
 
-**Two workers never change the same files at the same time.** Do such tasks one after the other. Each agent gets its own
-branch and copy of the files.
+**Two workers never change the same files at the same time.** Do such tasks in turn. Each agent gets its own branch and
+copy of the files.
 
 ## Set the limits
 
 - **May do without asking**: work on its own branch, run tests, open a pull request.
 - **Must not do**: merge, release, change the main branch, change its own permissions, use real credentials or customer data.
 
-An agent that needs a password, real data or a new dependency stops and asks. A **pull request** is a proposed change that
-others can review before it joins the main branch.
+An agent that needs a password, real data or a new dependency stops and asks. The Dev Lead decides about a new dependency.
+A **pull request** proposes a change for review before it is merged.
 
-**A limit in a prompt is not a wall.** Protect the main branch, so that every change needs a person's approval, and give the
-agent access to that one repository only.
+**A limit in a prompt is not a wall.** Protect the main branch, so that every change needs a person's approval. Give
+agents access to one repository only.
 
 ## Assign a task
 
@@ -67,8 +66,8 @@ and what you are not sure about.
 
 ## Review the result
 
-**A person reviews and merges every change. Passing tests do not replace a review**, because the same agent may have written
-the tests. The responsible Dev checks:
+**A person reviews and merges every change. Passing tests do not replace a review**, because the agent may
+have written them. The responsible Dev checks:
 
 1. Does it do what the requirement says, and nothing else?
 2. Do the tests check the requirement? Would they fail if the code were wrong?
@@ -76,7 +75,7 @@ the tests. The responsible Dev checks:
 4. Does it contain credentials, personal data or a new dependency?
 5. Can I explain this change to the team? If not, I do not accept it.
 
-Another assistant can help you look, but cannot accept the work:
+Another assistant can help, but cannot accept the work:
 
 ```text
 Compare this pull request with requirement [number] in [specification]. List what is missing, what nobody asked for, and
@@ -85,48 +84,48 @@ which tests would still pass if the code were wrong. Quote the lines. Do not cha
 
 ## Follow the work and stop it
 
-The TPM reads the sprint board at the daily check-in. **Only "Accepted" means done.** "Waiting for review" is not progress
-until a person has looked.
+The TPM reads the sprint board at the daily check-in. **Only "Accepted" means done.**
 
 - **Too much waits for review**: start no new agent tasks until the Devs catch up. I start with one waiting task for each Dev.
 - **The agent failed the task twice**: stop it. A person takes the task or rewrites it.
-- **The agent went outside its limits**: stop it at once, tell the Dev Lead, and check what it changed.
+- **The agent went outside its limits**: stop it, tell the Dev Lead, and check what it changed.
 - **The responsible Dev is away**: another Dev takes the task over, or it waits.
 
 ## Example: the tool library
 
-These are the nine made-up tasks from [the sprint package example](sprint-with-ai.md#4-tasks), for a team with two Devs.
+The made-up tasks from [the sprint package example](sprint-with-ai.md#4-tasks), for two Devs.
 
 | Task | Worker | Responsible Dev | Why |
 | --- | --- | --- | --- |
-| T001 | Agent A | Dev 1 | One small, clear change |
-| T002 | Agent A | Dev 1 | The requirement lists the cases to test |
-| T003 | Agent A | Dev 1 | The tests from T002 show if it works |
-| T004 | Dev 1 | Dev 1 | It sends email to real members |
-| T005 | Agent A | Dev 1 | Easy to check and to undo |
-| T006 | Agent B | Dev 2 | The requirement lists the cases to test |
-| T007 | Agent B | Dev 2 | The tests from T006 show if it works |
-| T008 | Dev 2 | Dev 2 | It needs sign-in and shows phone numbers |
-| T009 | Dev 2 | Dev 2 | It uses a copy of real data |
+| T001 | Agent A | Dev 1 | Small and clear |
+| T002 | Agent A | Dev 1 | Its cases are listed |
+| T003 | Agent A | Dev 1 | T002 tests it |
+| T004 | Dev 1 | Dev 1 | It emails real members |
+| T005 | Agent A | Dev 1 | Easy to check and undo |
+| T006 | Agent B | Dev 2 | Its cases are listed |
+| T007 | Agent B | Dev 2 | T006 tests it |
+| T008 | Dev 2 | Dev 2 | It has sign-in and phone numbers |
+| T009 | Dev 2 | Dev 2 | It uses real data |
 
-T003 and T007 both change the loan queries, so Agent B starts T007 after T003 is merged.
+T003 and T007 change the loan queries, so T007 waits until T003 is merged.
 
 **Review of T003 by Dev 1:** The tests pass, but the query finds only loans due in **exactly** two days. The task says
-"within". *Returned. The agent also adds a test for a loan due in one day.*
+"within". *Returned. The agent adds a test for a loan due in one day.*
 
 ## With Claude Code
 
-Start each agent in its own copy of the files, called a [worktree](https://code.claude.com/docs/en/worktrees), and paste the
-prompt:
+Give each agent its own [worktree](https://code.claude.com/docs/en/worktrees), a copy of the files. Paste the prompt:
 
 ```bash
 claude --worktree t003
 ```
 
 - **The starter kit asks before every push and every `gh` command**, so an agent stops there until a person approves. Keep
-  those rules. To let agents open pull requests by themselves, keep the code in a separate repository, without the kit. The
-  Dev Lead sets the [permissions](https://code.claude.com/docs/en/permission-modes) there.
+  those rules. The Dev Lead decides where and how agents may do this alone: only in a separate code repository without the
+  kit, with its own [permissions](https://code.claude.com/docs/en/permission-modes).
 - **On GitHub**, [protect the main branch](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
-  and require an approving review. Give agents their own account, because a Dev cannot approve a pull request opened
-  with the Dev's own account.
-- **Checked with**: the documentation, on 2026-12-25. TESTLINE
+  and require a review. Give agents their own account, because nobody can approve their own pull request.
+- **Checked with**: the documentation and Claude Code 2.1.358, on 2026-12-25. `--worktree` and each prompt were tried once,
+  on a made-up task in local repositories without a remote. The agent worked on its own branch, added tests that failed
+  before the change, and left the main branch alone. The review found both planted mistakes and an unrequested function.
+  Not tested: opening a pull request, branch protection, and the kit's approval questions.
