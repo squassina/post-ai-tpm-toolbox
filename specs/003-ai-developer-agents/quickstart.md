@@ -16,8 +16,8 @@
 Steps 4 and 5 ran once each on 2026-12-25, with Claude Code 2.1.358, on a made-up task in local repositories without a remote.
 
 - **Step 4**, with `claude --worktree` and the first prompt: the agent worked on its own branch, added tests that failed before
-  the change, and left the main branch alone. Not recorded: whether it changed anything that the task did not need.
-- **Step 5**, with the second prompt: the review found both planted mistakes and a function that nobody asked for. Not
-  recorded: whether it left the files unchanged.
+  the change, and left the main branch alone. It changed only the code file and its test file, as the task needed.
+- **Step 5**, with the second prompt: the review found both planted mistakes and a function that nobody asked for. It
+  changed no tracked file and made no commit. An untracked `__pycache__` folder was there afterwards.
 
 Not tested: opening a pull request, branch protection, and the approval questions of the kit.
