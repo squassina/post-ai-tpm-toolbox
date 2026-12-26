@@ -242,6 +242,19 @@ An audit on 2026-12-06 found two more problems.
 - **Limits**: The names come from the connectors' tool list on 2026-12-25. T033 confirms that each one asks.
   Drafting, labeling and marking email as spam, and deleting a draft, have no rule.
 
+## 15. Container optional
+
+- **Decision**: The kit is used with the reader's own Claude Code, and the container is an option. The owner chose this
+  on 2026-12-25. It replaces "every tool in Docker" in sections 5 and 11, whose container details still hold.
+- **Rationale**: The skills are text that reads `AGENTS.md` and `tpm/templates/`. Requiring Docker added a 2 GB build
+  and a second sign-in before the first draft.
+- **Add-ons**: `enabledPlugins` moved from the project settings to the user settings in the image. In the project, it
+  would name add-ons that most readers do not have.
+- **Limits**: Without the container, Claude can reach every file the reader can, and projects share a sign-in, personal
+  settings and one place for session history. `docs/setup.md` says so. `claude purge` deletes one project's history.
+- **Alternatives considered**: Removing the container would lose separation between customers and the environment for
+  this repository's checks.
+
 ## Open items
 
 No clarification is open. The task ID risk in section 9 needs a test during implementation.

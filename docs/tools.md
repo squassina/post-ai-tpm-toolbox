@@ -25,8 +25,8 @@ For another AI assistant, see [If you use another assistant](#if-you-use-another
 
 Start with Claude alone. Add another tool when you have the problem it solves.
 
-Run these tools in a container, not on your machine. [Set up a project](setup.md) shows how to start Claude
-Code and how to add or remove the others.
+The starter kit needs only Claude Code. Its optional [container](setup.md#optional-the-container) comes with the
+other three. Without it, install the ones you want from the source in each entry, and check that source first.
 
 ## Data rules
 
@@ -119,8 +119,8 @@ A Claude Code add-on that makes answers short and puts the answer first.
 - **Problem it solves**: long answers hide the part you need.
 - **Use it when**: you ask many quick questions and read the answers yourself.
 - **Do not use it when**: you write for a customer, or someone needs the full reasoning. It is
-  off in the starter kit. If you install it another way, it is on in every session.
-- **Example**: it comes with the [starter kit](setup.md#add-ons). Switch it on and off in Claude Code:
+  off in the kit's container. If you install it yourself, it is on in every session.
+- **Example**: it comes with the kit's [container](setup.md#optional-the-container). Switch it on and off in Claude Code:
 
   ```text
   /caveman
@@ -145,7 +145,7 @@ change or a whole project.
 - **Use it when**: the Devs build with AI, or you want a plain-language list of problems before a Game
   Plan or a Refresh.
 - **Do not use it when**: you need a formal security or compliance review. It does not replace one.
-- **Example**: it comes with the [starter kit](setup.md#add-ons). Audit the project in Claude Code:
+- **Example**: it comes with the kit's [container](setup.md#optional-the-container). Audit the project in Claude Code:
 
   ```text
   /ponytail-audit
@@ -263,7 +263,7 @@ This is what to expect:
 | `AGENTS.md` | Some assistants read it. If yours does not, paste it into the chat first |
 | Commands in `.claude/skills/` | May work if your assistant supports [Agent Skills](https://agentskills.io). If not, paste the steps |
 | `.claude/settings.json` | Does not work. **You lose the blocked files and the approval questions**, so set up the same limits in your assistant |
-| Container | Has Claude Code, spec-kit, and the caveman and ponytail add-ons for Claude Code. Add your assistant to `.docker/Dockerfile` |
+| Container (optional) | Has Claude Code, spec-kit, and the caveman and ponytail add-ons for Claude Code. Add your assistant to `.docker/Dockerfile` |
 | spec-kit | Supports other assistants. Replace `claude` in `--integration claude` |
 
 ## Keeping this page current

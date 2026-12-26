@@ -1,5 +1,5 @@
 #!/bin/sh
-# Creates a customer project from the starter kit and builds its container.
+# Creates a customer project from the starter kit.
 set -eu
 
 if [ $# -ne 1 ] || [ -z "$1" ]; then
@@ -23,16 +23,16 @@ cp -r -- "$(dirname -- "$0")/starter" "$1"
 # An exported CDPATH could lead to another project with the same folder name.
 CDPATH= cd -- "$1"
 
-# The process ID keeps two projects made in the same second from sharing a sign-in.
+# Only the optional container reads .env. The process ID keeps two projects made in the same second from sharing
+# a sign-in.
 echo "STORAGE_NAME=tpm-$(date +%s)-$$" > .env
 echo "HOST_UID=$(id -u)" >> .env
 
 git init -q
 git add -A
 git commit -qm "Add starter kit"
-docker compose build || { echo "The build failed. Fix the cause, then run \"docker compose build\" in $(pwd)." >&2; exit 1; }
 
 echo
 echo "Project ready in $(pwd)"
-echo "Next: fill in \"Project facts\" in AGENTS.md, save the customer's request as request.md, then run there:"
-echo "  docker compose run --rm claude"
+echo "Next: fill in \"Project facts\" in AGENTS.md, save the customer's request as request.md, then run \"claude\" there."
+echo "To use the optional container instead, see docs/setup.md in the toolbox."

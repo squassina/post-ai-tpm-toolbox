@@ -29,9 +29,9 @@ Fill these in before you use any command.
 
 ## Tools
 
-- Tools run in the container from `compose.yaml`. Never install a tool on the host, and never suggest it.
-- To add or update a tool, propose a change to `.docker/Dockerfile` with a fixed version. A person approves
-  and rebuilds it.
+- Never install a tool without a person's approval.
+- If the project runs in the container from `compose.yaml`, propose a change to `.docker/Dockerfile` with a fixed
+  version instead. A person approves and rebuilds it.
 
 ## How drafts work
 

@@ -24,13 +24,12 @@ fictional material.
 
 ## Where this stands (2026-12-25)
 
-Pull requests 2 and 3 are merged. A second audit on 2026-12-06 found two more problems. T054, T055, T057 and T058
-corrected them on the branch `003-second-audit`, which is merged. To continue:
+Pull requests 2, 3 and 4 are merged. A second audit on 2026-12-06 found two more problems. T054, T055, T057 and T058
+corrected them. Pull request 4 added T031, T032, T060 and T061 on 2026-12-25. To continue:
 
-1. T031 and T032 are done on the branch `004-notes-and-connections`, which is not merged.
-2. T060 and T061 record two decisions the owner made on 2026-12-25, on the same branch.
-3. OWNER: choose a test email account and a test GitHub repository for T033. Then do T034 to T037, and T059.
-4. OWNER: ask a TPM who has not seen the guide for T039. The same person can do T026 of the
+1. OWNER: read the changes from T062 to T066 on the branch `005-docker-optional`, then merge.
+2. OWNER: choose a test email account for T033. The test repository is `post-ai-tpm-toolbox-test`. Then do T034 to T037, and T059.
+3. OWNER: ask a TPM who has not seen the guide for T039. The same person can do T026 of the
    [first feature](../001-post-ai-tpm-guide/tasks.md), if they do it before T039. T025 there is also open.
 
 Not tested: macOS, Windows and ARM machines.
@@ -173,6 +172,12 @@ invitation. A person is asked before each one leaves
 - [X] T032 [US4] Add the connections to `docs/tools.md` (FR-012): Fathom, Google Drive, Gmail, Google Calendar and GitHub Issues, each with `Connection.purpose`, `Connection.what it can read`, `Connection.what it can send`, `Connection.when not to use it`, `Connection.example`, `Connection.version or date checked` and `Connection.source` from `data-model.md`. Put only the steps to connect and remove each one in `docs/setup.md` (FR-013), which keeps to 1,000 words (SC-006). Follow `research.md` sections 9 and 10, including a token limited to one repository and kept in `Container.Storage` from `data-model.md`. All commands run in the container
 - [X] T060 [US4] Add the Google Drive tools that save, change or trash a file, and the Gmail tools that trash email, to `starter/.claude/settings.json`, so it matches `Connection.Actions that need approval` in `data-model.md`. Add them to the assert in check 1 of `quickstart.md` and to `docs/tools.md` (FR-008)
 - [X] T061 [US4] Say in `docs/tools.md` that the named products are suggestions, and what to check when a TPM uses others (FR-012)
+- [X] T062 [US1] Change principle VI in `.specify/memory/constitution.md` so the kit is files first and the container is optional, and update `AGENTS.md`, `spec.md`, `plan.md`, `research.md` section 15 and `data-model.md` to match (FR-016, FR-018)
+- [X] T063 [US1] Move `enabledPlugins` from `starter/.claude/settings.json` to the user settings in `starter/.docker/Dockerfile`, and change the tool rule in `starter/AGENTS.md` (FR-009, FR-016)
+- [X] T064 [US1] Stop `new-project.sh` from building the container (FR-016)
+- [X] T065 [US1] Rewrite `docs/setup.md` for the reader's own Claude Code, with the container as an optional last section that keeps to 1,000 words in total. Update `docs/tools.md` and `docs/sprint-with-ai.md` (FR-013, FR-016, FR-017)
+- [X] T066 [US1] Run checks 1 to 5, 11, 12, 19, 26 and 27 in `quickstart.md`, and fix what fails
+  - Passed on 2026-12-25 on Linux. Check 27 ran with Claude Code 2.1.358 and an existing sign-in
 - [ ] T033 [US4] OWNER: approve the test accounts and a test repository, then run checks 14 to 16 in `quickstart.md` with the assistant. Also confirm that a plain `git push`, with no arguments, asks first, record whether `git -C <folder> push` asks, and record the names of the GitHub MCP tools from T055. Record the results in `specs/002-tpm-starter-kit/quickstart.md` (SC-004)
 - [ ] T034 [US4] Correct `starter/.claude/settings.json`, `docs/tools.md` and `docs/setup.md` from the results of T033. Add the GitHub MCP tools that T033 confirmed to `permissions.ask`. If a second sprint's tasks are skipped, document one tested way around it. Mark any connection that was not tested
 
@@ -184,14 +189,14 @@ invitation. A person is asked before each one leaves
 
 - [ ] T035 Compare phase names, owners and acceptance in `starter/` with `README.md`, the data rules in `starter/AGENTS.md` with `docs/tools.md`, and the Docker rule in `AGENTS.md` and `starter/AGENTS.md` with `.specify/memory/constitution.md`. Expect no differences in meaning (SC-005, FR-018)
 - [ ] T036 Search `starter/` and `docs/` for customer data, credentials and personal information. Expect none (FR-015)
-- [ ] T037 Run checks 1 to 13 and 19 to 26 in `quickstart.md` again on the final files, and fix what fails. `docs/setup.md` has at most 1,000 words (SC-006), and every step and check works with only Docker and Git (SC-007)
+- [ ] T037 Run checks 1 to 13 and 19 to 26 in `quickstart.md` again on the final files, and fix what fails. `docs/setup.md` has at most 1,000 words (SC-006), and every step and check works as SC-007 says
 - [X] T038 OWNER: read the full change in `starter/`, `docs/`, `README.md`, `AGENTS.md` and `.specify/memory/constitution.md` before merge, as the constitution requires
   - Done for pull request 2. Changes from the tasks that are still open need their own reading before merge
 - [X] T051 OWNER: read the changes from T042 to T050 and T052 in `new-project.sh`, `starter/`, `docs/` and `specs/002-tpm-starter-kit/` before merge, as the constitution requires
   - Done on 2026-12-04 for the branch `002-audit-fixes`
 - [X] T053 OWNER: read the changes from T031 to T037 and T054, T055, T057 and T058 in `starter/`, `docs/` and `specs/002-tpm-starter-kit/` before merge, as the constitution requires
   - Done on 2026-12-06 for T054 to T058 on the branch `003-second-audit`. T059 covers T031 to T037
-- [ ] T059 OWNER: read the changes from T031 to T037, T060 and T061 in `starter/`, `docs/` and `specs/002-tpm-starter-kit/` before merge, as the constitution requires
+- [ ] T059 OWNER: read the changes from T031 to T037 and T060 to T066 in `starter/`, `docs/`, `.specify/memory/constitution.md` and `specs/002-tpm-starter-kit/` before merge, as the constitution requires
 - [ ] T039 OWNER: ask a TPM to follow `docs/setup.md`, and record the time to a first draft in `specs/002-tpm-starter-kit/quickstart.md` (SC-001)
 
 ---
@@ -203,7 +208,7 @@ T001-T030, T038, T040, T041 (done)
     └── Audit fixes: T042-T046, T048 → T047 → T049 → T050 (owner), T052 → T051 (owner)
             └── Second audit: T054, T055 → T057 → T058
                     ├── US3: T031
-                    └── US4: T032 → T060, T061 → T033 (owner) → T034
+                    └── US4: T032 → T060, T061 → T062-T066 → T033 (owner) → T034
 All stories → T035-T037 → T059, T039 (owner)
 ```
 

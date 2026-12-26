@@ -10,7 +10,7 @@ RUN sed -i -e 's|http://deb.debian.org/debian-security|http://snapshot.debian.or
 RUN npm install -g @anthropic-ai/claude-code@2.1.335
 RUN PIPX_HOME=/opt/pipx PIPX_BIN_DIR=/usr/local/bin pipx install specify-cli==1.4.7
 
-# Add-ons. .claude/settings.json turns them on, and the modes keep them quiet until someone asks.
+# Add-ons. The user settings below turn them on, and the modes keep them quiet until someone asks.
 RUN export CLAUDE_CONFIG_DIR=/tmp/build CLAUDE_CODE_PLUGIN_CACHE_DIR=/opt/claude-seed CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1 \
   && claude plugin marketplace add JuliusBrussee/caveman#v5.1.0 \
   && claude plugin install caveman@caveman \
@@ -34,7 +34,9 @@ ARG HOST_UID=1000
 # session would not show the add-ons.
 RUN usermod -u "$HOST_UID" node \
   && install -d -o node -g node /home/node/.claude /home/node/.claude/plugins /project \
-  && install -o node -g node -m 644 /opt/claude-seed/known_marketplaces.json /home/node/.claude/plugins/
+  && install -o node -g node -m 644 /opt/claude-seed/known_marketplaces.json /home/node/.claude/plugins/ \
+  && echo '{"enabledPlugins": {"caveman@caveman": true, "ponytail@ponytail": true}}' > /home/node/.claude/settings.json \
+  && chown node:node /home/node/.claude/settings.json
 
 USER node
 WORKDIR /project
