@@ -30,7 +30,7 @@ Docker optional (T062 to T066). Pull request 6 added T033 to T037, with the test
 request 7 added automatic checks (T067). Pull request 8 removed the container (T069), so earlier tasks
 about Docker are history. Pull request 9 closed the audit gaps and added the one-line install (T071, T073). To continue:
 
-1. OWNER: read the changes from T067. The GitHub workflow is off for now. Turn it on before you make the check required
+1. OWNER: read and merge T074 (T075), and read the changes from T067. The GitHub workflow is off for now. Turn it on before you make the check required
    on `main` (T068), or every pull request is blocked.
 2. OWNER: ask a TPM who has not seen the guide for T039. The same person can do T026 of the
    [first feature](../001-post-ai-tpm-guide/tasks.md), if they do it before T039. T025 there is also open.
@@ -213,6 +213,8 @@ invitation. A person is asked before each one leaves
 - [X] T073 Add the one-line install to `README.md` and `docs/setup.md`, with `starter/.claude/skills/tpm-setup/SKILL.md` for the files that the installer does not copy (FR-002, FR-013)
 - [X] T072 OWNER: read the changes from T071 and T073 before merge, as the constitution requires
   - Done on 2026-12-25 for pull request 9
+- [X] T074 Suggest four optional skills by other people in `docs/tools.md`, with their limits, licenses and install lines. The kit does not include them, because `plan.md` allows no third-party code in `starter/` (FR-012, FR-013)
+- [ ] T075 OWNER: read the changes from T074 before merge, as the constitution requires
 - [ ] T039 OWNER: ask a TPM to follow `docs/setup.md`, and record the time to a first draft in `specs/002-tpm-starter-kit/quickstart.md` (SC-001)
 
 ---
