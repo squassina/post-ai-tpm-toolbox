@@ -14,7 +14,7 @@ Without AI, copy only `starter/tpm/templates/` and fill in the templates yoursel
 2. Create a new folder for each customer, in one of two ways.
 
    **With Node.js 22.20 or later**, install the commands, start Claude Code and type `/tpm-setup`. It copies the rest of
-   the kit and replaces no file. Then restart Claude Code, so that it loads the settings:
+   the kit, replaces no file, and asks which [extra skills](tools.md#extra-skills) you want. Then restart Claude Code, so that it loads the settings:
 
    ```bash
    mkdir my-project && cd my-project && git init

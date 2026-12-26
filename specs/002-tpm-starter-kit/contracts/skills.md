@@ -2,7 +2,7 @@
 
 | Command | Argument | Reads | Writes |
 | --- | --- | --- | --- |
-| `/tpm-setup` | None | Which kit files the folder has, then those that differ from the kit | The missing kit files |
+| `/tpm-setup` | None | Which kit files the folder has, then those that differ from the kit | The missing kit files, and the extra skills that the user chooses |
 | `/tpm-notes` | Transcript file, or a named meeting | That transcript | One notes file |
 | `/tpm-game-plan` | Customer request, as text or file | Request, accepted notes | `tpm/game-plan.md` |
 | `/tpm-shape` | Need, as text or file | Game plan, accepted notes, spikes, refresh | One pitch |
@@ -28,7 +28,7 @@ File names, fields and acceptance are in [data-model.md](../data-model.md).
 ## Extra rules
 
 - `/tpm-setup`: drafts nothing. It replaces no file, names what an existing file lacks, and leaves "Project facts" to a
-  person.
+  person. It installs an extra skill only after the user chooses it. The other commands never mention extra skills.
 - `/tpm-notes`: every item has an exact quote. Contact details and unrelated personal remarks are left
   out. It asks whether the participants agreed to the recording before it
   opens the transcript.
