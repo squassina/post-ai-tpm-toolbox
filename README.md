@@ -35,7 +35,7 @@ the other commands need. For the details, or to set up without Node.js, see [Set
 ## The cycle
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph start["Once, at the start"]
         GP["Game Plan"] --> S1["First Shape<br/>2 weeks"]
         S1 --> B1["First Bet<br/>1 week"]
