@@ -10,7 +10,7 @@ from pathlib import Path
 errors = []
 unchecked = []
 text = {p: p.read_text() for p in [
-    Path("README.md"), Path("AGENTS.md"), Path("history.md"), Path(".specify/memory/constitution.md"), *Path("docs").glob("*.md"),
+    Path("README.md"), Path("AGENTS.md"), Path("history.md"), Path("SECURITY.md"), Path(".specify/memory/constitution.md"), *Path("docs").glob("*.md"),
     *Path("starter").rglob("*.md"), *Path("specs").rglob("*.md")]}
 README, SETUP, TOOLS, AGENTS = (text[Path(p)] for p in ("README.md", "docs/setup.md", "docs/tools.md", "docs/build-with-agents.md"))
 MODEL = text[Path("specs/002-tpm-starter-kit/data-model.md")]

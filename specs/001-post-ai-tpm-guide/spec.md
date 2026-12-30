@@ -133,6 +133,8 @@ the changes.
 - **FR-013**: The new content MUST NOT repeat the problems listed in the `history.md` audit.
 - **FR-014**: The guide MUST credit Shape Up, the Microsoft engineering playbook and Agile with
   working links.
+- **FR-015**: The guide MUST show one real use of the process, with what went wrong, who decided and what it does not
+  prove. Each claim MUST link to its evidence. (Added 2026-12-29)
 
 ### Key Entities
 

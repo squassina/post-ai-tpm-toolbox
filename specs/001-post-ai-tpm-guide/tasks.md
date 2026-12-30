@@ -114,6 +114,13 @@ summary of changes
 - [ ] T025 Owner: view `README.md` on GitHub in light and dark themes, and read the full change before merge
 - [ ] T026 Owner: ask a TPM who has not seen the guide to do the reader checks in `quickstart.md`, and record the result there (SC-002, SC-003)
 
+### Case study (2026-12-29)
+
+- [X] T027 [US4] Write `docs/case-study.md` from the design notes and the pull requests, and link it from `README.md` (FR-015)
+- [X] T028 [P] Open `README.md` with what the guide offers, within 2,000 words. Add `SECURITY.md` and monthly updates of the
+  GitHub actions
+- [ ] T029 Owner: read the change before merge. Confirm that the first-person text in `docs/case-study.md` says what you mean
+
 ---
 
 ## Dependencies & Execution Order

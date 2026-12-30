@@ -1,11 +1,17 @@
 # Post-AI TPM Toolbox
 
-A guide for Technical Project Managers (TPMs) who deliver customer projects with a small development
-team and AI.
+[![Check](https://github.com/squassina/post-ai-tpm-toolbox/actions/workflows/check.yml/badge.svg)](https://github.com/squassina/post-ai-tpm-toolbox/actions/workflows/check.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-AI makes drafts cheap: a design option, a specification or a task list can be ready for review soon
-after you ask for it. Deciding what is worth building, and agreeing on it with the customer, is still
-work for people. This guide is built on that split: **AI drafts, people decide.**
+**AI drafts, people decide.** A way to deliver customer projects when drafts are cheap and agreement is not.
+
+AI makes drafts cheap: a design option, a specification or a task list can be ready for review soon after you ask.
+Deciding what is worth building, and agreeing on it with the customer, is still work for people. This guide helps
+Technical Project Managers (TPMs) with a small development team run projects on that split:
+
+- **[The cycle](#the-cycle)**: six phases, each with an owner, an exit condition and a prompt.
+- **[A starter kit](docs/setup.md)**: templates and commands that wait until you confirm the customer allows AI.
+- **[A case study](docs/case-study.md)**: what broke when I built this toolbox by its own rule, and what I decided.
 
 The process mixes ideas from three sources:
 
@@ -17,9 +23,6 @@ The process mixes ideas from three sources:
 
 The three-week cycle is my proposal, and what I say about saving time with AI is my opinion. Neither is
 a measured result. Try the process, then adjust it to your project.
-The playbook also notes that some teams
-[plan in shorter or continuous cycles](https://microsoft.github.io/code-with-engineering-playbook/agile-development/ceremonies/)
-to match the speed of AI tools, and tells teams to always validate AI drafts together.
 
 ## Install the commands
 
