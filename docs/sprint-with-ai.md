@@ -1,3 +1,5 @@
+[English](sprint-with-ai.md) · [Português (Brasil)](sprint-with-ai.pt-BR.md)
+
 # From bet to sprint with AI
 
 This page shows how the TPM and the Dev Lead turn an approved bet into a **sprint package**: a
@@ -29,7 +31,7 @@ Type each command in Claude Code. Do not start a step until the one before it is
 | 4. Split the work | `/speckit-tasks` | `tasks.md`: the ordered task list | Dev Lead, with the Devs |
 | 5. Check consistency | `/speckit-analyze` | A report. It changes no files | Dev Lead |
 
-The commands were checked with spec-kit 1.4.7.
+The commands below were checked with spec-kit CLI 1.4.7. The latest release is v1.5.1; this workflow has not been re-tested against it.
 
 ### What to check
 

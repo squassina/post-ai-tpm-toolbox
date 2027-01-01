@@ -1,3 +1,5 @@
+[English](tools.md) · [Português (Brasil)](tools.pt-BR.md)
+
 # Tools and data rules
 
 The [process](../README.md) works with any AI assistant, or with none. This page covers four tools I
@@ -110,7 +112,7 @@ list.
 
   For all the steps, see [From bet to sprint with AI](sprint-with-ai.md).
 - **Data**: it runs through your AI assistant, so the same data goes to the same provider.
-- **Checked with**: spec-kit 1.4.7
+- **Checked with**: spec-kit 1.4.7 (CLI). The latest published release checked on 2027-01-01 is v1.5.1 (released 2026-12-15); the workflow shown here has not been re-tested against v1.5.1.
 - **Source**: [repository](https://github.com/github/spec-kit)
 
 ## caveman
@@ -324,8 +326,8 @@ accepts a local file. [Set up a project](setup.md#connections) shows how to conn
 - **From the second sprint on, continue the task numbers.** The command skips a task when an issue, open or closed,
   already has its number, and every new task list starts again at `T001`. If the last issue is `T012`, change the new
   list to start at `T013` before you run the command. Then compare the issues with `tasks.md`.
-- **Checked with**: spec-kit's `github` extension 1.0.7. Tested on 2026-12-25 in a
-  private test repository: the first run created one issue per task, and the second created none
+- **Version check**: the GitHub extension manifest in Spec Kit v1.5.1 declares version 1.0.9. The workflow test below was run with extension 1.0.7 on 2026-12-25; it has not been re-tested with 1.0.9.
+- **Test**: in a private test repository on 2026-12-25, the first run created one issue per task, and the second created none.
 - **Sources**: [extension](https://github.com/github/spec-kit/tree/v1.4.7/extensions/github) and
   [GitHub's server](https://github.com/github/github-mcp-server)
 

@@ -1,3 +1,5 @@
+[English](README.md) · [Português (Brasil)](README.pt-BR.md)
+
 # Post-AI TPM Toolbox
 
 [![Check](https://github.com/squassina/post-ai-tpm-toolbox/actions/workflows/check.yml/badge.svg)](https://github.com/squassina/post-ai-tpm-toolbox/actions/workflows/check.yml)

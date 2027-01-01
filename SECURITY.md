@@ -1,3 +1,5 @@
+[English](SECURITY.md) · [Português (Brasil)](SECURITY.pt-BR.md)
+
 # Security
 
 The [starter kit](starter) has settings that stop AI from opening common credential files, and that ask a person before AI
