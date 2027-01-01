@@ -9,7 +9,7 @@ O [processo](../README.pt-BR.md) funciona com qualquer assistente de IA ou sem n
 - Verifique o que a nova ferramenta consegue ler e enviar e se o contrato com o cliente permite seu uso.
 - Configure por conta própria as perguntas de aprovação. As regras do kit inicial funcionam apenas para os produtos citados aqui.
 
-Para outro assistente de IA, consulte [Se você utiliza outro assistente](#se-voce-utiliza-outro-assistente).
+Para outro assistente de IA, consulte [Se você utiliza outro assistente](#se-você-utiliza-outro-assistente).
 
 ## Qual ferramenta para cada trabalho
 
@@ -97,7 +97,7 @@ Conjunto de comandos que orienta um assistente de IA desde uma descrição até 
 
   Para todas as etapas, consulte [Do Bet ao sprint com IA](sprint-with-ai.pt-BR.md).
 - **Dados:** funciona por meio do seu assistente de IA; portanto, os mesmos dados são enviados ao mesmo provedor.
-- **Verificado com:** spec-kit 1.4.7.
+- **Testado com:** spec-kit 1.4.7. A versão estável mais recente verificada em 01/01/2027 é a v1.5.1 (lançada em 15/12/2026); o fluxo descrito aqui ainda não foi testado novamente com a v1.5.1.
 - **Fonte:** [repositório](https://github.com/github/spec-kit).
 
 ## caveman
@@ -206,7 +206,7 @@ Quatro skills de outras pessoas que preenchem lacunas do kit inicial. Todas são
 
 ## Conexões
 
-Uma **conexão** permite que Claude utilize outro serviço em seu nome. Todas são opcionais, pois cada comando também aceita um arquivo local. [Configurar um projeto](setup.pt-BR.md#conexoes) mostra como conectar e remover cada uma.
+Uma **conexão** permite que Claude utilize outro serviço em seu nome. Todas são opcionais, pois cada comando também aceita um arquivo local. [Configurar um projeto](setup.pt-BR.md#conexões) mostra como conectar e remover cada uma.
 
 - **Podem acessar mais de um cliente.** Fathom e as conexões Google veem tudo o que sua conta consegue abrir, em todos os projetos em que você usa essa conta Claude. Identifique a reunião, o arquivo ou o cliente exato em cada solicitação.
 - **Precisam de login no claude.ai**, exceto GitHub. As outras quatro não funcionam com uma chave de API.
@@ -281,7 +281,7 @@ Uma **conexão** permite que Claude utilize outro serviço em seu nome. Todas s�
   ```
 
 - **A partir do segundo sprint, continue a numeração das tarefas.** O comando ignora uma tarefa quando uma issue aberta ou fechada já possui seu número, mas toda nova lista de tarefas começa novamente em `T001`. Se a última issue for `T012`, altere a nova lista para começar em `T013` antes de executar o comando. Depois compare as issues com `tasks.md`.
-- **Verificado com:** extensão `github` do spec-kit 1.0.7. Testada em 25/12/2026 em um repositório privado de teste: a primeira execução criou uma issue por tarefa e a segunda não criou nenhuma.
+- **Verificado com:** extensão GitHub do spec-kit 1.0.7 (versão da extensão, não da CLI do Spec Kit). Testada em 25/12/2026 em um repositório privado de teste: a primeira execução criou uma issue por tarefa e a segunda não criou nenhuma.
 - **Fontes:** [extensão](https://github.com/github/spec-kit/tree/v1.4.7/extensions/github) e [servidor do GitHub](https://github.com/github/github-mcp-server).
 
 ## Se você utiliza outro assistente
