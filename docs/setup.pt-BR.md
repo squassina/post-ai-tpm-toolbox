@@ -76,7 +76,7 @@ Para um Spike, preencha `tpm/templates/spike.md`. Depois do Bet, consulte [Do Be
 
 ## Conexões
 
-Opcional. Primeiro, leia [o que cada conexão pode acessar e enviar](tools.pt-BR.md#conexoes).
+Opcional. Primeiro, leia [o que cada conexão pode acessar e enviar](tools.pt-BR.md#conexões).
 
 - **Fathom, Google Drive, Gmail e Google Calendar:** conecte ou desconecte em `claude.ai/customize/connectors` e reinicie Claude Code. `/mcp` desativa uma conexão apenas para este projeto.
 - **GitHub Issues:** crie um [token de acesso granular](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) exclusivo para este repositório, com permissão “Issues: read and write”. Execute no diretório do projeto, cole o token e pressione Enter:
