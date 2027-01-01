@@ -281,7 +281,8 @@ Uma **conexão** permite que Claude utilize outro serviço em seu nome. Todas s�
   ```
 
 - **A partir do segundo sprint, continue a numeração das tarefas.** O comando ignora uma tarefa quando uma issue aberta ou fechada já possui seu número, mas toda nova lista de tarefas começa novamente em `T001`. Se a última issue for `T012`, altere a nova lista para começar em `T013` antes de executar o comando. Depois compare as issues com `tasks.md`.
-- **Verificado com:** extensão GitHub do spec-kit 1.0.7 (versão da extensão, não da CLI do Spec Kit). Testada em 25/12/2026 em um repositório privado de teste: a primeira execução criou uma issue por tarefa e a segunda não criou nenhuma.
+- **Verificação de versão:** o manifesto da extensão GitHub no Spec Kit v1.5.1 declara a versão 1.0.9. O teste do fluxo abaixo foi executado com a extensão 1.0.7 em 25/12/2026; ele ainda não foi repetido com a versão 1.0.9.
+- **Teste:** em um repositório privado de teste, em 25/12/2026, a primeira execução criou uma issue por tarefa e a segunda não criou nenhuma.
 - **Fontes:** [extensão](https://github.com/github/spec-kit/tree/v1.4.7/extensions/github) e [servidor do GitHub](https://github.com/github/github-mcp-server).
 
 ## Se você utiliza outro assistente
