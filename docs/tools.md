@@ -1,3 +1,5 @@
+[English](tools.md) · [Português (Brasil)](tools.pt-BR.md)
+
 # Tools and data rules
 
 The [process](../README.md) works with any AI assistant, or with none. This page covers four tools I
