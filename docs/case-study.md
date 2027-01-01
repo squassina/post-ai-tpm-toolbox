@@ -1,3 +1,5 @@
+[English](case-study.md) · [Português (Brasil)](case-study.pt-BR.md)
+
 # Case study: the toolbox built with its own rule
 
 This toolbox was rewritten in December 2026 with AI, under the rule it teaches: **AI drafts, people decide.** This page
