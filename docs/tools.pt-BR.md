@@ -97,7 +97,7 @@ Conjunto de comandos que orienta um assistente de IA desde uma descrição até 
 
   Para todas as etapas, consulte [Do Bet ao sprint com IA](sprint-with-ai.pt-BR.md).
 - **Dados:** funciona por meio do seu assistente de IA; portanto, os mesmos dados são enviados ao mesmo provedor.
-- **Testado com:** spec-kit 1.4.7. A versão estável mais recente verificada em 01/01/2027 é a v1.5.1 (lançada em 15/12/2026); o fluxo descrito aqui ainda não foi testado novamente com a v1.5.1.
+- **Verificado com:** spec-kit CLI 1.4.7. A versão estável mais recente verificada em 01/01/2027 é a v1.5.1 (lançada em 15/12/2026); o fluxo descrito aqui ainda não foi testado novamente com a v1.5.1.
 - **Fonte:** [repositório](https://github.com/github/spec-kit).
 
 ## caveman
