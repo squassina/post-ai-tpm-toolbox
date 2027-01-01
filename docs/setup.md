@@ -1,3 +1,5 @@
+[English](setup.md) · [Português (Brasil)](setup.pt-BR.md)
+
 # Set up a project
 
 The [starter kit](../starter) is a folder you copy for each customer project. It has templates for the
