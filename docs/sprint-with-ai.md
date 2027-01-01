@@ -1,3 +1,5 @@
+[English](sprint-with-ai.md) · [Português (Brasil)](sprint-with-ai.pt-BR.md)
+
 # From bet to sprint with AI
 
 This page shows how the TPM and the Dev Lead turn an approved bet into a **sprint package**: a
