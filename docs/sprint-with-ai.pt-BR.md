@@ -26,7 +26,7 @@ Digite cada comando no Claude Code. Não comece uma etapa até que a anterior se
 | 4. Dividir o trabalho | `/speckit-tasks` | `tasks.md`: lista ordenada de tarefas | Dev Lead, com os desenvolvedores |
 | 5. Verificar consistência | `/speckit-analyze` | Relatório. Não altera arquivos | Dev Lead |
 
-Os comandos foram verificados com spec-kit 1.4.7.
+Os comandos abaixo foram verificados com spec-kit CLI 1.4.7. A versão mais recente é a v1.5.1; este fluxo ainda não foi testado novamente com ela.
 
 ### O que verificar
 
