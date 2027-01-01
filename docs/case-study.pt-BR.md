@@ -28,7 +28,7 @@ Os 10 itens foram [corrigidos ou deixaram de ser relevantes](../history.md#what-
 
 Remover o contêiner tornou o kit mais fácil de iniciar e menos seguro. Dentro dele, os comandos não conseguiam acessar os logins e outros projetos no computador. Sem o contêiner, “use apenas o material deste cliente” é uma instrução, não uma barreira.
 
-Escolhi o kit mais simples porque ele é um conjunto de arquivos de texto, e nenhum deles usa contêiner. A página de [configuração](setup.pt-BR.md#informacoes-importantes) explica o que foi perdido e o que fazer quando um cliente precisa de separação real. A IA pode listar opções como essas. Não pode decidir qual risco é aceitável nem responder por ele.
+Escolhi o kit mais simples porque ele é um conjunto de arquivos de texto, e nenhum deles usa contêiner. A página de [configuração](setup.pt-BR.md#informações-importantes) explica o que foi perdido e o que fazer quando um cliente precisa de separação real. A IA pode listar opções como essas. Não pode decidir qual risco é aceitável nem responder por ele.
 
 ## O que eu diria a outra equipe
 
