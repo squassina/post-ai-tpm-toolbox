@@ -20,7 +20,7 @@ Para outro assistente de IA, consulte [Se você utiliza outro assistente](#se-vo
 | Obter respostas curtas durante o trabalho | caveman |
 | Manter pequeno o código escrito por IA ou encontrar problemas em uma base de código | ponytail |
 | Fazer uma pergunta ao cliente por escrito, testar uma ideia ou pitch ou criar um protótipo rápido | Uma [skill extra](#skills-extras) |
-| Utilizar transcrição de reunião, documento compartilhado, e-mail, calendário ou tracker de issues | Uma [conexão](#conexoes) |
+| Utilizar transcrição de reunião, documento compartilhado, e-mail, calendário ou tracker de issues | Uma [conexão](#conexões) |
 | Negociar escopo, dar más notícias ou assumir compromisso | Nenhuma ferramenta. Converse com a pessoa. |
 
 Comece apenas com Claude. Adicione outra ferramenta quando surgir o problema que ela resolve.
