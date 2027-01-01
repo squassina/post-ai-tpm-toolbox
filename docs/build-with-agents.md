@@ -1,3 +1,5 @@
+[English](build-with-agents.md) · [Português (Brasil)](build-with-agents.pt-BR.md)
+
 # Build with AI developer agents
 
 An **agent** is an AI assistant that does a whole development task by itself: it changes the code, runs the tests and
