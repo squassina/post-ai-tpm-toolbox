@@ -112,7 +112,7 @@ list.
 
   For all the steps, see [From bet to sprint with AI](sprint-with-ai.md).
 - **Data**: it runs through your AI assistant, so the same data goes to the same provider.
-- **Checked with**: spec-kit CLI 1.4.7. The latest published release checked on 2027-01-01 is v1.5.1 (released 2026-12-15); the workflow shown here has not been re-tested against v1.5.1.
+- **Checked with**: spec-kit 1.4.7 (CLI). The latest published release checked on 2027-01-01 is v1.5.1 (released 2026-12-15); the workflow shown here has not been re-tested against v1.5.1.
 - **Source**: [repository](https://github.com/github/spec-kit)
 
 ## caveman
